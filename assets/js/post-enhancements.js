@@ -453,16 +453,107 @@
     }
   }
 
+  function copyTextWithFallback(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return legacyCopy(text);
+      });
+    }
+    return Promise.resolve().then(function () { return legacyCopy(text); });
+  }
+
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    ta.style.pointerEvents = 'none';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+  }
+
+  function initCodeBlocks() {
+    try {
+      var blocks = document.querySelectorAll(
+        'article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge, ' +
+        'article:not(.card-wrapper) .content figure.highlight'
+      );
+      blocks.forEach(function (block) {
+        if (block.querySelector(':scope > .code-header')) return;
+        var highlight = block.querySelector(':scope > .highlight') || block.querySelector('.highlight');
+        if (!highlight) return;
+
+        var header = document.createElement('div');
+        header.className = 'code-header';
+
+        var labelSpan = document.createElement('span');
+        var codeIcon = document.createElement('i');
+        codeIcon.className = 'fas fa-code small';
+        codeIcon.setAttribute('aria-hidden', 'true');
+        labelSpan.appendChild(codeIcon);
+
+        var copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.setAttribute('aria-label', 'Copy code');
+        copyBtn.setAttribute('title', 'Copy code');
+        var btnIcon = document.createElement('i');
+        btnIcon.className = 'far fa-clipboard';
+        btnIcon.setAttribute('aria-hidden', 'true');
+        copyBtn.appendChild(btnIcon);
+
+        var resetTimer = null;
+        copyBtn.addEventListener('click', function () {
+          var codePre = block.querySelector('td.rouge-code pre') || highlight.querySelector('pre');
+          var raw = codePre ? codePre.textContent.replace(/\n$/, '') : '';
+          copyTextWithFallback(raw).then(function () {
+            btnIcon.className = 'fas fa-check';
+            copyBtn.classList.add('is-copied');
+            if (resetTimer) clearTimeout(resetTimer);
+            resetTimer = setTimeout(function () {
+              btnIcon.className = 'far fa-clipboard';
+              copyBtn.classList.remove('is-copied');
+            }, 1800);
+          });
+        });
+
+        header.appendChild(labelSpan);
+        header.appendChild(copyBtn);
+        block.insertBefore(header, highlight);
+      });
+    } catch (e) {
+      console.error('Code header init error:', e);
+    }
+
+    try {
+      var tables = document.querySelectorAll('article:not(.card-wrapper) .content table:not(.rouge-table)');
+      tables.forEach(function (table) {
+        if (!table.parentElement || table.parentElement.classList.contains('table-wrapper')) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'table-wrapper';
+        table.parentNode.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      });
+    } catch (e) {
+      console.error('Table wrapper init error:', e);
+    }
+  }
+
   if (document.readyState !== 'loading') {
+    initCodeBlocks();
     renderSpoilersAndUnderlines();
     movePostTaxonomyToHeader();
   } else {
     document.addEventListener('DOMContentLoaded', function () {
+      initCodeBlocks();
       renderSpoilersAndUnderlines();
       movePostTaxonomyToHeader();
     });
   }
   window.addEventListener('load', function () {
+    initCodeBlocks();
     renderSpoilersAndUnderlines();
     movePostTaxonomyToHeader();
   });

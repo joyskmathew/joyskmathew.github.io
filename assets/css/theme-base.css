@@ -271,7 +271,6 @@ html[data-bs-theme="light"] {
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
-  transition: background-color 0.2s ease;
 }
 
 /* Inner scrollable elements start transparent and reveal on hover/active/scroll */

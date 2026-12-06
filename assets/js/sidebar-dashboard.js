@@ -1052,6 +1052,13 @@
         box.appendChild(list);
         nav.appendChild(box);
 
+        box.addEventListener('mouseenter', function () {
+          list.classList.add('is-hovered');
+        });
+        box.addEventListener('mouseleave', function () {
+          list.classList.remove('is-hovered');
+        });
+
         if ('ResizeObserver' in window && !nav.getAttribute('data-cat-resize-obs')) {
           nav.setAttribute('data-cat-resize-obs', '1');
           try {

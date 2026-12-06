@@ -103,20 +103,26 @@
 
   function scorePostMatch(post, bodyContent, tokens) {
     var titleLower = (post.title || '').toLowerCase();
+    var kindTerms = post.kind === 'flashcard'
+      ? 'flashcard flashcards study cards'
+      : (post.kind === 'quiz' ? 'quiz quizzes drill test' : 'post write-up write-ups writeup blog');
+    var urlLower = (post.url || '').toLowerCase();
     var catsLower = (Array.isArray(post.categories) ? post.categories.join(' ') : '').toLowerCase();
     var tagsLower = (Array.isArray(post.tags) ? post.tags.join(' ') : '').toLowerCase();
     var descLower = (post.desc || '').toLowerCase();
     var bodyLower = (bodyContent || '').toLowerCase();
 
-    var combined = titleLower + ' ' + catsLower + ' ' + tagsLower + ' ' + descLower + ' ' + bodyLower;
+    var combined = titleLower + ' ' + kindTerms + ' ' + urlLower + ' ' + catsLower + ' ' + tagsLower + ' ' + descLower + ' ' + bodyLower;
     if (!tokens.every(function (t) { return combined.indexOf(t) !== -1; })) return -1;
 
     var score = 0;
     tokens.forEach(function (t) {
       if (titleLower.indexOf(t) !== -1) score += 10;
+      if (kindTerms.indexOf(t) !== -1) score += 8;
       if (catsLower.indexOf(t) !== -1) score += 7;
       if (tagsLower.indexOf(t) !== -1) score += 6;
       if (descLower.indexOf(t) !== -1) score += 4;
+      if (urlLower.indexOf(t) !== -1) score += 3;
       if (bodyLower.indexOf(t) !== -1) score += 1;
     });
     return score;
@@ -380,7 +386,7 @@
 
         var scored = [];
         postsData.forEach(function (post) {
-          var bodyText = bodyMap[normalizePath(post.url)] || post.searchExtra || '';
+          var bodyText = [bodyMap[normalizePath(post.url)] || '', post.searchExtra || ''].filter(Boolean).join(' ').trim();
           var score = scorePostMatch(post, bodyText, tokens);
           if (score >= 0) {
             scored.push({ post: post, bodyText: bodyText, score: score });

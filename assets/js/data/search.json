@@ -7,6 +7,7 @@ permalink: /assets/js/data/search.json
   {%- for item in all_searchable -%}
   {
     "title": {{ item.title | jsonify }},
+    "kind": {{ item.collection | default: 'posts' | jsonify }},
     "url": {{ item.url | relative_url | jsonify }},
     "categories": {{ item.categories | join: ', ' | jsonify }},
     "tags": {{ item.tags | join: ', ' | jsonify }},

@@ -170,6 +170,12 @@ article:not(.card-wrapper) .content mark {
 
 article:not(.card-wrapper) .content :not(pre) > code {
   color: var(--t-accent) !important;
+  background-color: var(--t-accent-soft) !important;
+  border: 1px solid var(--t-tag-border) !important;
+  border-radius: 4px !important;
+  padding: 0.12em 0.42em !important;
+  font-size: 0.875em !important;
+  word-break: break-word;
 }
 
 article:not(.card-wrapper) .content img + em,
@@ -487,7 +493,8 @@ article:not(.card-wrapper) .content .code-header button i {
 }
 
 article:not(.card-wrapper) .content .code-header button:hover,
-article:not(.card-wrapper) .content .code-header button:active {
+article:not(.card-wrapper) .content .code-header button:active,
+article:not(.card-wrapper) .content .code-header button.is-copied {
   color: var(--t-accent-hover) !important;
   border-color: var(--t-accent) !important;
   background-color: var(--t-accent-med) !important;
@@ -498,12 +505,35 @@ article:not(.card-wrapper) .content .highlight,
 article:not(.card-wrapper) .content figure.highlight .highlight {
   background-color: transparent !important;
   margin: 0 !important;
-  padding: 0.7rem 0 !important;
+  padding: 0.72rem 0 !important;
   border-radius: 0 !important;
+  overflow-x: auto !important;
+}
+
+article:not(.card-wrapper) .content .highlight pre,
+article:not(.card-wrapper) .content figure.highlight .highlight pre {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  font-size: 0.875rem !important;
+  line-height: 1.55 !important;
+  color: var(--t-text-strong) !important;
+  overflow: visible !important;
+  white-space: pre !important;
+}
+
+article:not(.card-wrapper) .content .highlight pre > code {
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  font-size: inherit !important;
+  color: inherit !important;
 }
 
 article:not(.card-wrapper) .content .highlight table.rouge-table {
   width: 100%;
+  margin: 0 !important;
   border-collapse: collapse;
 }
 
@@ -516,6 +546,8 @@ article:not(.card-wrapper) .content figure.highlight .highlight td.rouge-gutter 
   padding: 0 0.75rem 0 0.9rem !important;
   border-right: 1px solid var(--t-border) !important;
   vertical-align: top;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 article:not(.card-wrapper) .content div[class^="language-"] .highlight td.rouge-gutter .lineno,
@@ -524,12 +556,125 @@ article:not(.card-wrapper) .content figure.highlight .highlight td.rouge-gutter 
   color: var(--t-text-muted) !important;
   opacity: 0.78;
   text-align: right !important;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 article:not(.card-wrapper) .content .highlight td.rouge-code {
   padding: 0 1.25rem 0 0.95rem !important;
   vertical-align: top;
 }
+
+/* Rouge Syntax Highlighting (Dark Terminal Default) */
+article:not(.card-wrapper) .content .highlight .c,
+article:not(.card-wrapper) .content .highlight .cm,
+article:not(.card-wrapper) .content .highlight .cp,
+article:not(.card-wrapper) .content .highlight .c1,
+article:not(.card-wrapper) .content .highlight .cs { color: #6b7f75; font-style: italic; }
+article:not(.card-wrapper) .content .highlight .k,
+article:not(.card-wrapper) .content .highlight .kc,
+article:not(.card-wrapper) .content .highlight .kd,
+article:not(.card-wrapper) .content .highlight .kn,
+article:not(.card-wrapper) .content .highlight .kp,
+article:not(.card-wrapper) .content .highlight .kr,
+article:not(.card-wrapper) .content .highlight .ow { color: #f472b6; font-weight: 500; }
+article:not(.card-wrapper) .content .highlight .kt,
+article:not(.card-wrapper) .content .highlight .nc { color: #fbbf24; }
+article:not(.card-wrapper) .content .highlight .nb,
+article:not(.card-wrapper) .content .highlight .bp,
+article:not(.card-wrapper) .content .highlight .nf,
+article:not(.card-wrapper) .content .highlight .fm { color: #38bdf8; }
+article:not(.card-wrapper) .content .highlight .s,
+article:not(.card-wrapper) .content .highlight .sa,
+article:not(.card-wrapper) .content .highlight .sb,
+article:not(.card-wrapper) .content .highlight .sc,
+article:not(.card-wrapper) .content .highlight .dl,
+article:not(.card-wrapper) .content .highlight .sd,
+article:not(.card-wrapper) .content .highlight .s2,
+article:not(.card-wrapper) .content .highlight .s1,
+article:not(.card-wrapper) .content .highlight .sx,
+article:not(.card-wrapper) .content .highlight .sh,
+article:not(.card-wrapper) .content .highlight .sr,
+article:not(.card-wrapper) .content .highlight .ss { color: #86efac; }
+article:not(.card-wrapper) .content .highlight .se,
+article:not(.card-wrapper) .content .highlight .si { color: #34d399; }
+article:not(.card-wrapper) .content .highlight .m,
+article:not(.card-wrapper) .content .highlight .mb,
+article:not(.card-wrapper) .content .highlight .mf,
+article:not(.card-wrapper) .content .highlight .mh,
+article:not(.card-wrapper) .content .highlight .mi,
+article:not(.card-wrapper) .content .highlight .il,
+article:not(.card-wrapper) .content .highlight .mo { color: #fb923c; }
+article:not(.card-wrapper) .content .highlight .na,
+article:not(.card-wrapper) .content .highlight .nd { color: #a78bfa; }
+article:not(.card-wrapper) .content .highlight .nt,
+article:not(.card-wrapper) .content .highlight .no { color: #4ade80; }
+article:not(.card-wrapper) .content .highlight .nv,
+article:not(.card-wrapper) .content .highlight .vc,
+article:not(.card-wrapper) .content .highlight .vg,
+article:not(.card-wrapper) .content .highlight .vi,
+article:not(.card-wrapper) .content .highlight .vm,
+article:not(.card-wrapper) .content .highlight .nn { color: #e2e8f0; }
+article:not(.card-wrapper) .content .highlight .o,
+article:not(.card-wrapper) .content .highlight .p { color: #94a3b8; }
+article:not(.card-wrapper) .content .highlight .err { color: #f87171; background-color: rgba(248, 113, 113, 0.14); }
+article:not(.card-wrapper) .content .highlight .gd { color: #f87171; background-color: rgba(248, 113, 113, 0.12); }
+article:not(.card-wrapper) .content .highlight .gi { color: #4ade80; background-color: rgba(74, 222, 128, 0.12); }
+
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .c,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .cm,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .cp,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .c1,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .cs { color: #64748b; }
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .k,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .kc,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .kd,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .kn,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .kp,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .kr,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .ow { color: #be185d; }
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .kt,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .nc { color: #b45309; }
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .nb,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .bp,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .nf,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .fm { color: #0369a1; }
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .s,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .sa,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .sb,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .sc,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .dl,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .sd,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .s2,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .s1,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .sx,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .sh,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .sr,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .ss { color: #15803d; }
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .se,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .si { color: #047857; }
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .m,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .mb,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .mf,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .mh,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .mi,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .il,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .mo { color: #c2410c; }
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .na,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .nd { color: #6d28d9; }
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .nt,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .no { color: #166534; }
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .nv,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .vc,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .vg,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .vi,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .vm,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .nn { color: #1e293b; }
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .o,
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .p { color: #475569; }
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .err { color: #b91c1c; background-color: rgba(185, 28, 28, 0.1); }
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .gd { color: #b91c1c; background-color: rgba(185, 28, 28, 0.09); }
+html[data-mode="light"] article:not(.card-wrapper) .content .highlight .gi { color: #15803d; background-color: rgba(21, 128, 61, 0.1); }
 
 @media (max-width: 575.98px) {
   article:not(.card-wrapper) .content div[class^="language-"] .highlight td.rouge-gutter,
@@ -615,6 +760,19 @@ article:not(.card-wrapper) .content .table-wrapper > table tbody td:not(:last-ch
 
 article:not(.card-wrapper) .content .table-wrapper > table tbody tr:last-child td {
   border-bottom: none !important;
+}
+
+article:not(.card-wrapper) .content blockquote {
+  margin: 1.35rem 0;
+  padding: 0.75rem 1.1rem;
+  border-left: 3px solid var(--t-accent);
+  background-color: var(--t-accent-soft);
+  border-radius: 0 6px 6px 0;
+  color: var(--t-text);
+}
+
+article:not(.card-wrapper) .content blockquote > :last-child {
+  margin-bottom: 0;
 }
 
 article header .post-meta time,

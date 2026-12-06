@@ -64,12 +64,24 @@ body[sidebar-display] #mask {
 
 #avatar {
   display: block;
-  width: 112px;
-  height: 112px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
   overflow: hidden;
-  border: 2px solid var(--t-accent-border);
-  box-shadow: 0 0 18px var(--t-accent-glow);
+  border: none;
+  text-decoration: none !important;
+  box-shadow: 0 0 0 2px rgba(203, 213, 225, 0.28);
+}
+
+html[data-mode="light"] #avatar {
+  box-shadow: 0 0 0 2px rgba(21, 128, 61, 0.26);
+}
+
+@media (min-width: 1650px) {
+  #avatar {
+    width: 132px;
+    height: 132px;
+  }
 }
 
 #avatar img {
@@ -77,6 +89,7 @@ body[sidebar-display] #mask {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  image-rendering: auto;
   transition: transform 0.4s ease;
 }
 

@@ -24,9 +24,13 @@
   margin-left: auto !important;
   margin-right: auto !important;
   margin-bottom: 0.15rem !important;
+  text-decoration: none !important;
 }
 
-#sidebar .site-title {
+#sidebar .site-title,
+#sidebar .site-title:hover,
+#sidebar .site-title:focus,
+#sidebar .site-title:active {
   width: 100% !important;
   text-align: center !important;
   margin-top: 0.75rem !important;
@@ -35,6 +39,7 @@
   font-size: 1.38rem !important;
   line-height: 1.25 !important;
   white-space: nowrap !important;
+  text-decoration: none !important;
 }
 
 #sidebar .term-title-fx {
@@ -46,6 +51,7 @@
   font-weight: 700 !important;
   letter-spacing: 0.02em;
   white-space: nowrap !important;
+  text-decoration: none !important;
   color: var(--t-accent) !important;
   text-shadow: 0 0 12px var(--t-title-glow);
   transition: text-shadow 0.2s ease, letter-spacing 0.2s ease;
@@ -175,7 +181,9 @@
     scrollbar-color: transparent transparent;
   }
 
+  #sidebar-categories-box:hover .sidebar-cat-list,
   .sidebar-cat-list:hover,
+  .sidebar-cat-list.is-hovered,
   .sidebar-cat-list:active,
   .sidebar-cat-list.is-scrolling {
     scrollbar-color: var(--t-scroll-thumb) transparent;
@@ -203,19 +211,22 @@
 }
 
 .sidebar-cat-list::-webkit-scrollbar-thumb {
-  background: transparent;
+  background-color: transparent;
   border-radius: 999px;
   border: none;
 }
 
+#sidebar-categories-box:hover .sidebar-cat-list::-webkit-scrollbar-thumb,
 .sidebar-cat-list:hover::-webkit-scrollbar-thumb,
+.sidebar-cat-list.is-hovered::-webkit-scrollbar-thumb,
 .sidebar-cat-list:active::-webkit-scrollbar-thumb,
 .sidebar-cat-list.is-scrolling::-webkit-scrollbar-thumb {
-  background: var(--t-scroll-thumb);
+  background-color: var(--t-scroll-thumb) !important;
 }
 
+#sidebar-categories-box:hover .sidebar-cat-list::-webkit-scrollbar-thumb:hover,
 .sidebar-cat-list:hover::-webkit-scrollbar-thumb:hover {
-  background: var(--t-accent);
+  background-color: var(--t-accent) !important;
 }
 
 .sidebar-cat-item {
