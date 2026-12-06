@@ -1,191 +1,236 @@
 <div class="wp-root">
-  <!-- Bento Hero -->
-  <section class="wp-card wp-hero" aria-label="Profile Overview">
-    <div class="wp-hero-grid">
-      <div class="wp-hero-main">
-        {% if page.availability and page.availability != '' %}
-          <div class="wp-avail-badge">
-            <span class="wp-pulse-dot" aria-hidden="true"></span>
-            <span>{{ page.availability }}</span>
-          </div>
+  <!-- Clean Centered Hero Banner -->
+  <section class="wp-surface wp-hero" aria-label="Profile Overview">
+    {% if site.avatar and site.avatar != '' %}
+      {% capture avatar_url %}
+        {% if site.avatar contains '://' %}{{ site.avatar }}{% else %}{{ site.avatar | relative_url }}{% endif %}
+      {% endcapture %}
+      <div class="wp-avatar-wrap">
+        <img src="{{ avatar_url | strip }}" width="84" height="84" alt="{{ page.full_name | default: site.title }}" class="wp-avatar" loading="eager">
+      </div>
+    {% endif %}
+
+    {% if page.availability and page.availability != '' %}
+      <div class="wp-avail-badge wp-mono">
+        <span class="wp-pulse-dot" aria-hidden="true"></span>
+        <span>{{ page.availability }}</span>
+      </div>
+    {% endif %}
+
+    <h1 class="wp-name">{{ page.full_name | default: site.title }}</h1>
+
+    {% if page.role_title and page.role_title != '' %}
+      <p class="wp-role">{{ page.role_title }}</p>
+    {% endif %}
+
+    <div class="wp-action-row">
+      {% if page.email and page.email != '' %}
+        <a class="wp-btn wp-btn-primary wp-mono" href="mailto:{{ page.email }}">
+          <i class="fas fa-envelope" aria-hidden="true"></i>
+          <span>{{ page.email }}</span>
+        </a>
+      {% endif %}
+
+      {% if page.linkedin and page.linkedin != '' %}
+        {% if page.linkedin contains '://' %}
+          {% assign linkedin_href = page.linkedin %}
+        {% else %}
+          {% assign linkedin_href = page.linkedin | prepend: 'https://' %}
         {% endif %}
+        {% assign linkedin_display = linkedin_href | remove: 'https://' | remove: 'http://' | remove: 'www.' %}
+        <a class="wp-btn wp-mono" href="{{ linkedin_href }}" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-linkedin" aria-hidden="true"></i>
+          <span>{{ linkedin_display }}</span>
+          <i class="fas fa-arrow-up-right-from-square wp-ext-icon" aria-hidden="true"></i>
+        </a>
+      {% endif %}
 
-        <h1 class="wp-name">{{ page.full_name | default: site.title }}</h1>
+      {% if page.phone and page.phone != '' %}
+        {% assign tel_clean = page.phone | remove: ' ' %}
+        <a class="wp-btn wp-mono" href="tel:{{ tel_clean }}">
+          <i class="fas fa-phone-alt" aria-hidden="true"></i>
+          <span>{{ page.phone }}</span>
+        </a>
+      {% endif %}
 
-        {% if page.role_title and page.role_title != '' %}
-          <p class="wp-role">{{ page.role_title }}</p>
+      {% if page.location and page.location != '' %}
+        <span class="wp-btn is-static wp-mono">
+          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+          <span>{{ page.location }}</span>
+        </span>
+      {% endif %}
+    </div>
+
+    {% if page.projects.size > 0 or page.experience.size > 0 or page.certifications.size > 0 or page.trainings.size > 0 %}
+      <div class="wp-metrics-strip">
+        {% if page.projects and page.projects.size > 0 %}
+          <button type="button" class="wp-metric-item" data-wp-jump="projects">
+            <span class="wp-metric-num wp-mono">{{ page.projects.size }}</span>
+            <span class="wp-metric-label">Homelab Projects</span>
+          </button>
         {% endif %}
-
-        {% if page.summary and page.summary != '' %}
-          <p class="wp-summary">{{ page.summary }}</p>
+        {% if page.experience and page.experience.size > 0 %}
+          <button type="button" class="wp-metric-item" data-wp-jump="experience">
+            <span class="wp-metric-num wp-mono">{{ page.experience.size }}</span>
+            <span class="wp-metric-label">Experience Roles</span>
+          </button>
         {% endif %}
+        {% if page.certifications and page.certifications.size > 0 %}
+          <button type="button" class="wp-metric-item" data-wp-jump="credentials">
+            <span class="wp-metric-num wp-mono">{{ page.certifications.size }}</span>
+            <span class="wp-metric-label">Certifications</span>
+          </button>
+        {% endif %}
+        {% if page.trainings and page.trainings.size > 0 %}
+          <button type="button" class="wp-metric-item" data-wp-jump="credentials">
+            <span class="wp-metric-num wp-mono">{{ page.trainings.size }}</span>
+            <span class="wp-metric-label">Hands-On Trainings</span>
+          </button>
+        {% endif %}
+      </div>
+    {% endif %}
 
-        <div class="wp-action-row">
-          {% if page.email and page.email != '' %}
-            <a class="wp-btn wp-btn-primary" href="mailto:{{ page.email }}">
-              <i class="fas fa-envelope" aria-hidden="true"></i>
-              <span>{{ page.email }}</span>
-            </a>
-          {% endif %}
-
-          {% if page.linkedin and page.linkedin != '' %}
-            {% if page.linkedin contains '://' %}
-              {% assign linkedin_href = page.linkedin %}
-            {% else %}
-              {% assign linkedin_href = page.linkedin | prepend: 'https://' %}
-            {% endif %}
-            {% assign linkedin_display = linkedin_href | remove: 'https://' | remove: 'http://' | remove: 'www.' %}
-            <a class="wp-btn" href="{{ linkedin_href }}" target="_blank" rel="noopener noreferrer">
-              <i class="fab fa-linkedin" aria-hidden="true"></i>
-              <span>{{ linkedin_display }}</span>
+    {% if page.platforms and page.platforms.size > 0 %}
+      <div class="wp-platforms-bar" aria-label="Cybersecurity Platforms">
+        {% for platform in page.platforms %}
+          {% if platform.url and platform.url != '' %}
+            <a class="wp-platform-chip is-link wp-mono" href="{{ platform.url }}" target="_blank" rel="noopener noreferrer">
+              <span>{{ platform.name }}</span>
               <i class="fas fa-arrow-up-right-from-square wp-ext-icon" aria-hidden="true"></i>
             </a>
+          {% else %}
+            <span class="wp-platform-chip wp-mono">{{ platform.name }}</span>
           {% endif %}
-
-          {% if page.phone and page.phone != '' %}
-            {% assign tel_clean = page.phone | remove: ' ' %}
-            <a class="wp-btn" href="tel:{{ tel_clean }}">
-              <i class="fas fa-phone-alt" aria-hidden="true"></i>
-              <span>{{ page.phone }}</span>
-            </a>
-          {% endif %}
-
-          {% if page.location and page.location != '' %}
-            <span class="wp-btn is-static">
-              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-              <span>{{ page.location }}</span>
-            </span>
-          {% endif %}
-        </div>
-      </div>
-
-      <aside class="wp-hero-aside" aria-label="Portfolio Snapshot">
-        <div class="wp-aside-panel">
-          <div class="wp-aside-label">
-            <i class="fas fa-shield-halved" aria-hidden="true"></i>
-            <span>Operator Snapshot</span>
-          </div>
-
-          <div class="wp-stat-grid">
-            {% if page.projects and page.projects.size > 0 %}
-              <a class="wp-stat-tile" href="#wp-projects">
-                <span class="wp-stat-num">{{ page.projects.size }}</span>
-                <span class="wp-stat-text">Homelab Projects</span>
-              </a>
-            {% endif %}
-            {% if page.experience and page.experience.size > 0 %}
-              <a class="wp-stat-tile" href="#wp-experience">
-                <span class="wp-stat-num">{{ page.experience.size }}</span>
-                <span class="wp-stat-text">Experience Roles</span>
-              </a>
-            {% endif %}
-            {% if page.certifications and page.certifications.size > 0 %}
-              <a class="wp-stat-tile" href="#wp-credentials">
-                <span class="wp-stat-num">{{ page.certifications.size }}</span>
-                <span class="wp-stat-text">Certifications</span>
-              </a>
-            {% endif %}
-            {% if page.trainings and page.trainings.size > 0 %}
-              <a class="wp-stat-tile" href="#wp-credentials">
-                <span class="wp-stat-num">{{ page.trainings.size }}</span>
-                <span class="wp-stat-text">Trainings</span>
-              </a>
-            {% endif %}
-          </div>
-
-          {% if page.platforms and page.platforms.size > 0 %}
-            <div class="wp-platforms-block">
-              <div class="wp-platforms-heading">Labs &amp; Platforms</div>
-              <div class="wp-platforms-list">
-                {% for platform in page.platforms %}
-                  {% if platform.url and platform.url != '' %}
-                    <a class="wp-platform-chip is-link" href="{{ platform.url }}" target="_blank" rel="noopener noreferrer">
-                      <i class="fas fa-terminal" aria-hidden="true"></i>
-                      <span>{{ platform.name }}</span>
-                      <i class="fas fa-arrow-up-right-from-square wp-ext-icon" aria-hidden="true"></i>
-                    </a>
-                  {% else %}
-                    <span class="wp-platform-chip">
-                      <i class="fas fa-terminal" aria-hidden="true"></i>
-                      <span>{{ platform.name }}</span>
-                    </span>
-                  {% endif %}
-                {% endfor %}
-              </div>
-            </div>
-          {% endif %}
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- Quick Section Navigation -->
-  <nav class="wp-jump-bar" aria-label="Portfolio Sections">
-    {% if page.skills and page.skills.size > 0 %}
-      <a class="wp-jump-pill" href="#wp-skills">Skills</a>
-    {% endif %}
-    {% if page.projects and page.projects.size > 0 %}
-      <a class="wp-jump-pill" href="#wp-projects">Projects</a>
-    {% endif %}
-    {% if page.experience and page.experience.size > 0 %}
-      <a class="wp-jump-pill" href="#wp-experience">Experience</a>
-    {% endif %}
-    {% if page.certifications.size > 0 or page.trainings.size > 0 %}
-      <a class="wp-jump-pill" href="#wp-credentials">Certifications &amp; Trainings</a>
-    {% endif %}
-    {% if page.education and page.education.size > 0 %}
-      <a class="wp-jump-pill" href="#wp-education">Education</a>
-    {% endif %}
-  </nav>
-
-  <!-- Technical Skills -->
-  {% if page.skills and page.skills.size > 0 %}
-    <section id="wp-skills" class="wp-section">
-      <div class="wp-section-head">
-        <div class="wp-section-heading-group">
-          <span class="wp-section-kicker">01 // CAPABILITIES</span>
-          <h2 class="wp-section-title">Technical Arsenal</h2>
-        </div>
-      </div>
-
-      <div class="wp-skills-grid">
-        {% for group in page.skills %}
-          <article class="wp-card wp-skill-card">
-            <div class="wp-skill-head">
-              <h3 class="wp-skill-title">{{ group.category }}</h3>
-              {% if group.items %}
-                <span class="wp-count-chip">{{ group.items.size }}</span>
-              {% endif %}
-            </div>
-            {% if group.items and group.items.size > 0 %}
-              <ul class="wp-tag-list">
-                {% for skill in group.items %}
-                  <li class="wp-tag">{{ skill }}</li>
-                {% endfor %}
-              </ul>
-            {% endif %}
-          </article>
         {% endfor %}
       </div>
-    </section>
-  {% endif %}
+    {% endif %}
+  </section>
 
-  <!-- Projects & Homelabs -->
-  {% if page.projects and page.projects.size > 0 %}
-    <section id="wp-projects" class="wp-section">
-      <div class="wp-section-head">
-        <div class="wp-section-heading-group">
-          <span class="wp-section-kicker">02 // HOMELABS &amp; BUILDS</span>
-          <h2 class="wp-section-title">Featured Projects</h2>
+  <!-- Interactive Portfolio Tabs -->
+  <div class="wp-tabs-wrap">
+    <div class="wp-tablist" role="tablist" aria-label="Portfolio Sections">
+      <button type="button" class="wp-tab-btn is-active" role="tab" id="tab-btn-overview" aria-controls="panel-overview" aria-selected="true" data-wp-tab="overview">
+        <i class="fas fa-user-shield" aria-hidden="true"></i>
+        <span>Overview</span>
+      </button>
+
+      {% if page.projects and page.projects.size > 0 %}
+        <button type="button" class="wp-tab-btn" role="tab" id="tab-btn-projects" aria-controls="panel-projects" aria-selected="false" data-wp-tab="projects">
+          <i class="fas fa-flask" aria-hidden="true"></i>
+          <span>Projects</span>
+          <span class="wp-tab-count wp-mono">{{ page.projects.size }}</span>
+        </button>
+      {% endif %}
+
+      {% if page.experience and page.experience.size > 0 %}
+        <button type="button" class="wp-tab-btn" role="tab" id="tab-btn-experience" aria-controls="panel-experience" aria-selected="false" data-wp-tab="experience">
+          <i class="fas fa-briefcase" aria-hidden="true"></i>
+          <span>Experience</span>
+          <span class="wp-tab-count wp-mono">{{ page.experience.size }}</span>
+        </button>
+      {% endif %}
+
+      {% if page.certifications.size > 0 or page.trainings.size > 0 or page.education.size > 0 %}
+        <button type="button" class="wp-tab-btn" role="tab" id="tab-btn-credentials" aria-controls="panel-credentials" aria-selected="false" data-wp-tab="credentials">
+          <i class="fas fa-award" aria-hidden="true"></i>
+          <span>Credentials</span>
+        </button>
+      {% endif %}
+    </div>
+
+    <!-- TAB 1: OVERVIEW -->
+    <section id="panel-overview" class="wp-tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-overview" data-wp-panel="overview">
+      {% if page.summary and page.summary != '' %}
+        <div class="wp-surface wp-about-card">
+          <div class="wp-panel-kicker wp-mono">SUMMARY</div>
+          <p class="wp-summary-text">{{ page.summary }}</p>
         </div>
-      </div>
+      {% endif %}
 
-      <div class="wp-projects-grid">
-        {% for project in page.projects %}
-          <article class="wp-card wp-project-card">
-            <div class="wp-project-top">
-              <div class="wp-project-meta">
-                <span class="wp-lab-index">LAB // 0{{ forloop.index }}</span>
+      {% if page.skills and page.skills.size > 0 %}
+        <div class="wp-subblock">
+          <div class="wp-block-header">
+            <h2 class="wp-block-title">Technical Arsenal</h2>
+            <span class="wp-block-meta wp-mono">{{ page.skills.size }} Domains</span>
+          </div>
+
+          <div class="wp-skills-grid">
+            {% for group in page.skills %}
+              <article class="wp-surface wp-skill-card">
+                <div class="wp-skill-head">
+                  <h3 class="wp-skill-title">{{ group.category }}</h3>
+                  {% if group.items %}
+                    <span class="wp-mini-count wp-mono">{{ group.items.size }}</span>
+                  {% endif %}
+                </div>
+                {% if group.items and group.items.size > 0 %}
+                  <ul class="wp-tag-list">
+                    {% for skill in group.items %}
+                      <li class="wp-tag wp-mono">{{ skill }}</li>
+                    {% endfor %}
+                  </ul>
+                {% endif %}
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      {% if page.education and page.education.size > 0 %}
+        <div class="wp-subblock">
+          <div class="wp-block-header">
+            <h2 class="wp-block-title">Education</h2>
+            <span class="wp-block-meta wp-mono">Academic Background</span>
+          </div>
+
+          <div class="wp-edu-grid">
+            {% for edu in page.education %}
+              <article class="wp-surface wp-edu-card">
+                <div class="wp-edu-top">
+                  <div class="wp-edu-icon" aria-hidden="true">
+                    <i class="fas fa-graduation-cap"></i>
+                  </div>
+                  {% if edu.period and edu.period != '' %}
+                    <span class="wp-pill wp-mono">{{ edu.period }}</span>
+                  {% endif %}
+                </div>
+                <h3 class="wp-card-title">{{ edu.degree }}</h3>
+                <div class="wp-edu-meta">
+                  <span class="wp-edu-school">{{ edu.institution }}</span>
+                  {% if edu.location and edu.location != '' %}
+                    <span class="wp-edu-loc">
+                      <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                      <span>{{ edu.location }}</span>
+                    </span>
+                  {% endif %}
+                </div>
+              </article>
+            {% endfor %}
+          </div>
+        </div>
+      {% endif %}
+
+      {% assign stripped_content = content | strip %}
+      {% if stripped_content != '' %}
+        <div class="wp-surface content wp-extra-content">
+          {{ content }}
+        </div>
+      {% endif %}
+    </section>
+
+    <!-- TAB 2: PROJECTS -->
+    {% if page.projects and page.projects.size > 0 %}
+      <section id="panel-projects" class="wp-tab-panel" role="tabpanel" aria-labelledby="tab-btn-projects" data-wp-panel="projects" hidden>
+        <div class="wp-block-header">
+          <h2 class="wp-block-title">Cybersecurity Homelabs &amp; Builds</h2>
+          <span class="wp-block-meta wp-mono">{{ page.projects.size }} Featured Labs</span>
+        </div>
+
+        <div class="wp-projects-grid">
+          {% for project in page.projects %}
+            <article class="wp-surface wp-project-card">
+              <div class="wp-project-head">
+                <span class="wp-lab-tag wp-mono">LAB 0{{ forloop.index }}</span>
                 {% if project.badge_label and project.badge_label != '' %}
                   {% if project.badge_url and project.badge_url != '' %}
                     {% if project.badge_url contains '://' or project.badge_url contains '/' %}
@@ -193,192 +238,168 @@
                     {% else %}
                       {% assign badge_href = project.badge_url | relative_url %}
                     {% endif %}
-                    <a class="wp-badge is-link" href="{{ badge_href }}" target="_blank" rel="noopener noreferrer">
-                      <i class="fas fa-file-alt" aria-hidden="true"></i>
+                    <a class="wp-pill is-link wp-mono" href="{{ badge_href }}" target="_blank" rel="noopener noreferrer">
                       <span>{{ project.badge_label }}</span>
                       <i class="fas fa-arrow-up-right-from-square wp-ext-icon" aria-hidden="true"></i>
                     </a>
                   {% else %}
-                    <span class="wp-badge">
-                      <i class="fas fa-file-alt" aria-hidden="true"></i>
-                      <span>{{ project.badge_label }}</span>
-                    </span>
+                    <span class="wp-pill wp-mono">{{ project.badge_label }}</span>
                   {% endif %}
                 {% endif %}
               </div>
-              <h3 class="wp-entry-title">{{ project.title }}</h3>
-            </div>
 
-            {% if project.highlights and project.highlights.size > 0 %}
-              <ul class="wp-bullets">
-                {% for point in project.highlights %}
-                  <li>{{ point }}</li>
-                {% endfor %}
-              </ul>
-            {% endif %}
-          </article>
-        {% endfor %}
-      </div>
-    </section>
-  {% endif %}
+              <h3 class="wp-card-title">{{ project.title }}</h3>
 
-  <!-- Work Experience Timeline -->
-  {% if page.experience and page.experience.size > 0 %}
-    <section id="wp-experience" class="wp-section">
-      <div class="wp-section-head">
-        <div class="wp-section-heading-group">
-          <span class="wp-section-kicker">03 // CAREER TRACK</span>
-          <h2 class="wp-section-title">Work Experience</h2>
-        </div>
-      </div>
-
-      <div class="wp-timeline">
-        {% for job in page.experience %}
-          <div class="wp-tl-item{% if forloop.first %} is-current{% endif %}">
-            <span class="wp-tl-node" aria-hidden="true"></span>
-            <article class="wp-card wp-tl-card">
-              <header class="wp-entry-head">
-                <div class="wp-entry-heading-group">
-                  <h3 class="wp-entry-title">{{ job.role }}</h3>
-                  <div class="wp-entry-org">
-                    <span>{{ job.organization }}</span>
-                    {% if job.location and job.location != '' %}
-                      <span class="wp-dot-sep" aria-hidden="true">&bull;</span>
-                      <span class="wp-entry-loc">{{ job.location }}</span>
-                    {% endif %}
-                  </div>
-                </div>
-                {% if job.period and job.period != '' %}
-                  <span class="wp-date-pill">{{ job.period }}</span>
-                {% endif %}
-              </header>
-
-              {% if job.highlights and job.highlights.size > 0 %}
+              {% if project.highlights and project.highlights.size > 0 %}
                 <ul class="wp-bullets">
-                  {% for point in job.highlights %}
+                  {% for point in project.highlights %}
                     <li>{{ point }}</li>
                   {% endfor %}
                 </ul>
               {% endif %}
             </article>
-          </div>
-        {% endfor %}
-      </div>
-    </section>
-  {% endif %}
-
-  <!-- Certifications & Trainings -->
-  {% if page.certifications.size > 0 or page.trainings.size > 0 %}
-    <section id="wp-credentials" class="wp-section">
-      <div class="wp-section-head">
-        <div class="wp-section-heading-group">
-          <span class="wp-section-kicker">04 // CREDENTIALS</span>
-          <h2 class="wp-section-title">Certifications &amp; Trainings</h2>
+          {% endfor %}
         </div>
-      </div>
+      </section>
+    {% endif %}
 
-      <div class="wp-dual-grid">
-        {% if page.certifications and page.certifications.size > 0 %}
-          <div class="wp-cred-column">
-            <h3 class="wp-subhead">
-              <i class="fas fa-certificate" aria-hidden="true"></i>
-              <span>Certifications</span>
-            </h3>
-            <div class="wp-cert-stack">
-              {% for cert in page.certifications %}
-                <div class="wp-card wp-cert-card">
-                  <div class="wp-cert-main">
-                    <span class="wp-cred-name">{{ cert.name }}</span>
-                    {% if cert.issuer and cert.issuer != '' %}
-                      <span class="wp-cred-org">{{ cert.issuer }}</span>
-                    {% endif %}
-                  </div>
-                  {% if cert.date and cert.date != '' %}
-                    <span class="wp-date-pill">{{ cert.date }}</span>
-                  {% endif %}
-                </div>
-              {% endfor %}
-            </div>
-          </div>
-        {% endif %}
+    <!-- TAB 3: EXPERIENCE -->
+    {% if page.experience and page.experience.size > 0 %}
+      <section id="panel-experience" class="wp-tab-panel" role="tabpanel" aria-labelledby="tab-btn-experience" data-wp-panel="experience" hidden>
+        <div class="wp-block-header">
+          <h2 class="wp-block-title">Work Experience</h2>
+          <button type="button" class="wp-subtle-action wp-mono" data-wp-expand-all>Expand all roles</button>
+        </div>
 
-        {% if page.trainings and page.trainings.size > 0 %}
-          <div class="wp-cred-column">
-            <h3 class="wp-subhead">
-              <i class="fas fa-laptop-code" aria-hidden="true"></i>
-              <span>Hands-On Trainings</span>
-            </h3>
-            <div class="wp-card wp-ledger-card">
-              <ul class="wp-ledger-list">
-                {% for training in page.trainings %}
-                  <li class="wp-ledger-item">
-                    <div class="wp-cert-main">
-                      <span class="wp-cred-name">{{ training.name }}</span>
-                      {% if training.provider and training.provider != '' %}
-                        <span class="wp-cred-org">{{ training.provider }}</span>
+        <div class="wp-timeline">
+          {% for job in page.experience %}
+            {% assign is_open_default = false %}
+            {% if forloop.index <= 2 %}{% assign is_open_default = true %}{% endif %}
+            <div class="wp-tl-item{% if forloop.first %} is-current{% endif %}">
+              <span class="wp-tl-node" aria-hidden="true"></span>
+              <article class="wp-surface wp-tl-card{% if is_open_default %} is-open{% endif %}">
+                <button type="button" class="wp-tl-trigger" aria-expanded="{% if is_open_default %}true{% else %}false{% endif %}" data-wp-tl-toggle>
+                  <div class="wp-tl-head-left">
+                    <h3 class="wp-card-title">{{ job.role }}</h3>
+                    <div class="wp-tl-org-row">
+                      <span class="wp-tl-org">{{ job.organization }}</span>
+                      {% if job.location and job.location != '' %}
+                        <span class="wp-dot-sep" aria-hidden="true">&bull;</span>
+                        <span class="wp-tl-loc">{{ job.location }}</span>
                       {% endif %}
                     </div>
-                    {% if training.date and training.date != '' %}
-                      <span class="wp-date-pill{% if training.date == 'Ongoing' %} is-active{% endif %}">
-                        {% if training.date == 'Ongoing' %}
-                          <span class="wp-pulse-dot wp-pulse-dot-sm" aria-hidden="true"></span>
-                        {% endif %}
-                        <span>{{ training.date }}</span>
-                      </span>
+                  </div>
+
+                  <div class="wp-tl-head-right">
+                    {% if job.period and job.period != '' %}
+                      <span class="wp-pill wp-mono">{{ job.period }}</span>
                     {% endif %}
-                  </li>
-                {% endfor %}
-              </ul>
-            </div>
-          </div>
-        {% endif %}
-      </div>
-    </section>
-  {% endif %}
+                    <i class="fas fa-chevron-down wp-tl-chevron" aria-hidden="true"></i>
+                  </div>
+                </button>
 
-  <!-- Education -->
-  {% if page.education and page.education.size > 0 %}
-    <section id="wp-education" class="wp-section">
-      <div class="wp-section-head">
-        <div class="wp-section-heading-group">
-          <span class="wp-section-kicker">05 // ACADEMICS</span>
-          <h2 class="wp-section-title">Education</h2>
+                {% if job.highlights and job.highlights.size > 0 %}
+                  <div class="wp-tl-body"{% unless is_open_default %} hidden{% endunless %}>
+                    <ul class="wp-bullets">
+                      {% for point in job.highlights %}
+                        <li>{{ point }}</li>
+                      {% endfor %}
+                    </ul>
+                  </div>
+                {% endif %}
+              </article>
+            </div>
+          {% endfor %}
         </div>
-      </div>
+      </section>
+    {% endif %}
 
-      <div class="wp-edu-grid">
-        {% for edu in page.education %}
-          <article class="wp-card wp-edu-card">
-            <div class="wp-edu-top">
-              <div class="wp-edu-icon" aria-hidden="true">
-                <i class="fas fa-graduation-cap"></i>
+    <!-- TAB 4: CREDENTIALS -->
+    {% if page.certifications.size > 0 or page.trainings.size > 0 or page.education.size > 0 %}
+      <section id="panel-credentials" class="wp-tab-panel" role="tabpanel" aria-labelledby="tab-btn-credentials" data-wp-panel="credentials" hidden>
+        <div class="wp-cred-grid">
+          <div class="wp-cred-col">
+            {% if page.certifications and page.certifications.size > 0 %}
+              <div class="wp-subblock">
+                <div class="wp-block-header">
+                  <h2 class="wp-block-title">Certifications</h2>
+                  <span class="wp-block-meta wp-mono">{{ page.certifications.size }} Verified</span>
+                </div>
+                <div class="wp-cert-stack">
+                  {% for cert in page.certifications %}
+                    <article class="wp-surface wp-cert-card">
+                      <div class="wp-cert-info">
+                        <span class="wp-cert-name">{{ cert.name }}</span>
+                        {% if cert.issuer and cert.issuer != '' %}
+                          <span class="wp-cert-org">{{ cert.issuer }}</span>
+                        {% endif %}
+                      </div>
+                      {% if cert.date and cert.date != '' %}
+                        <span class="wp-pill wp-mono">{{ cert.date }}</span>
+                      {% endif %}
+                    </article>
+                  {% endfor %}
+                </div>
               </div>
-              {% if edu.period and edu.period != '' %}
-                <span class="wp-date-pill">{{ edu.period }}</span>
-              {% endif %}
-            </div>
-            <h3 class="wp-entry-title">{{ edu.degree }}</h3>
-            <div class="wp-edu-meta">
-              <span class="wp-edu-school">{{ edu.institution }}</span>
-              {% if edu.location and edu.location != '' %}
-                <span class="wp-edu-loc">
-                  <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                  <span>{{ edu.location }}</span>
-                </span>
-              {% endif %}
-            </div>
-          </article>
-        {% endfor %}
-      </div>
-    </section>
-  {% endif %}
+            {% endif %}
 
-  {% assign stripped_content = content | strip %}
-  {% if stripped_content != '' %}
-    <section class="wp-section">
-      <div class="wp-card content">
-        {{ content }}
-      </div>
-    </section>
-  {% endif %}
+            {% if page.education and page.education.size > 0 %}
+              <div class="wp-subblock">
+                <div class="wp-block-header">
+                  <h2 class="wp-block-title">Education</h2>
+                  <span class="wp-block-meta wp-mono">Degrees</span>
+                </div>
+                <div class="wp-cert-stack">
+                  {% for edu in page.education %}
+                    <article class="wp-surface wp-cert-card">
+                      <div class="wp-cert-info">
+                        <span class="wp-cert-name">{{ edu.degree }}</span>
+                        <span class="wp-cert-org">{{ edu.institution }}{% if edu.location and edu.location != '' %} · {{ edu.location }}{% endif %}</span>
+                      </div>
+                      {% if edu.period and edu.period != '' %}
+                        <span class="wp-pill wp-mono">{{ edu.period }}</span>
+                      {% endif %}
+                    </article>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+          </div>
+
+          {% if page.trainings and page.trainings.size > 0 %}
+            <div class="wp-cred-col">
+              <div class="wp-subblock">
+                <div class="wp-block-header">
+                  <h2 class="wp-block-title">Hands-On Trainings</h2>
+                  <span class="wp-block-meta wp-mono">{{ page.trainings.size }} Completed / Active</span>
+                </div>
+                <div class="wp-surface wp-ledger-card">
+                  <ul class="wp-ledger-list">
+                    {% for training in page.trainings %}
+                      <li class="wp-ledger-item">
+                        <div class="wp-cert-info">
+                          <span class="wp-cert-name">{{ training.name }}</span>
+                          {% if training.provider and training.provider != '' %}
+                            <span class="wp-cert-org">{{ training.provider }}</span>
+                          {% endif %}
+                        </div>
+                        {% if training.date and training.date != '' %}
+                          <span class="wp-pill wp-mono{% if training.date == 'Ongoing' %} is-live{% endif %}">
+                            {% if training.date == 'Ongoing' %}
+                              <span class="wp-pulse-dot wp-pulse-dot-sm" aria-hidden="true"></span>
+                            {% endif %}
+                            <span>{{ training.date }}</span>
+                          </span>
+                        {% endif %}
+                      </li>
+                    {% endfor %}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </section>
+    {% endif %}
+  </div>
 </div>
