@@ -11,7 +11,7 @@ content:
     type: collection
     path: _posts
     format: yaml-frontmatter
-    filename: "{year}-{month}-{day}-{fields.title}.md"
+    filename: "{fields.title}.md"
     view:
       fields: [title, date, categories, pin]
       default:
@@ -88,6 +88,7 @@ content:
           - name: path
             label: Image
             type: image
+            description: "In the media picker, create or open a folder named after this blog title inside assets/img/posts so images stay grouped per blog."
             options:
               media: images
           - name: alt
@@ -204,6 +205,7 @@ content:
           - name: path
             label: Image
             type: image
+            description: "In the media picker, create or open a folder named after this blog title inside assets/img/posts so images stay grouped per blog."
             options:
               media: images
           - name: alt
@@ -313,6 +315,7 @@ content:
           - name: path
             label: Image
             type: image
+            description: "In the media picker, create or open a folder named after this blog title inside assets/img/posts so images stay grouped per blog."
             options:
               media: images
           - name: alt
