@@ -1,158 +1,216 @@
-<div class="whoami-portfolio">
-  <!-- Terminal Hero Card -->
-  <section class="whoami-card whoami-hero" aria-label="Profile Overview">
-    <div class="whoami-terminal-bar">
-      <span class="whoami-dots" aria-hidden="true">
-        <span class="dot-red"></span>
-        <span class="dot-amber"></span>
-        <span class="dot-green"></span>
-      </span>
-      <span class="whoami-cmd">0xCyNj4X@CyberSec:~$ whoami --verbose</span>
-      {% if page.availability and page.availability != '' %}
-        <span class="whoami-status-pill">
-          <span class="whoami-status-dot" aria-hidden="true"></span>
-          {{ page.availability }}
-        </span>
-      {% endif %}
-    </div>
-
-    <div class="whoami-hero-body">
-      <h1 class="whoami-name">{{ page.full_name | default: site.title }}</h1>
-
-      {% if page.role_title and page.role_title != '' %}
-        <p class="whoami-role">{{ page.role_title }}</p>
-      {% endif %}
-
-      <div class="whoami-contact-row">
-        {% if page.location and page.location != '' %}
-          <span class="whoami-contact-chip">
-            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-            <span>{{ page.location }}</span>
-          </span>
+<div class="wp-root">
+  <!-- Bento Hero -->
+  <section class="wp-card wp-hero" aria-label="Profile Overview">
+    <div class="wp-hero-grid">
+      <div class="wp-hero-main">
+        {% if page.availability and page.availability != '' %}
+          <div class="wp-avail-badge">
+            <span class="wp-pulse-dot" aria-hidden="true"></span>
+            <span>{{ page.availability }}</span>
+          </div>
         {% endif %}
 
-        {% if page.phone and page.phone != '' %}
-          {% assign tel_clean = page.phone | remove: ' ' %}
-          <a class="whoami-contact-chip is-link" href="tel:{{ tel_clean }}">
-            <i class="fas fa-phone-alt" aria-hidden="true"></i>
-            <span>{{ page.phone }}</span>
-          </a>
+        <h1 class="wp-name">{{ page.full_name | default: site.title }}</h1>
+
+        {% if page.role_title and page.role_title != '' %}
+          <p class="wp-role">{{ page.role_title }}</p>
         {% endif %}
 
-        {% if page.email and page.email != '' %}
-          <a class="whoami-contact-chip is-link" href="mailto:{{ page.email }}">
-            <i class="fas fa-envelope" aria-hidden="true"></i>
-            <span>{{ page.email }}</span>
-          </a>
+        {% if page.summary and page.summary != '' %}
+          <p class="wp-summary">{{ page.summary }}</p>
         {% endif %}
 
-        {% if page.linkedin and page.linkedin != '' %}
-          {% if page.linkedin contains '://' %}
-            {% assign linkedin_href = page.linkedin %}
-          {% else %}
-            {% assign linkedin_href = page.linkedin | prepend: 'https://' %}
+        <div class="wp-action-row">
+          {% if page.email and page.email != '' %}
+            <a class="wp-btn wp-btn-primary" href="mailto:{{ page.email }}">
+              <i class="fas fa-envelope" aria-hidden="true"></i>
+              <span>{{ page.email }}</span>
+            </a>
           {% endif %}
-          {% assign linkedin_display = linkedin_href | remove: 'https://' | remove: 'http://' | remove: 'www.' %}
-          <a class="whoami-contact-chip is-link" href="{{ linkedin_href }}" target="_blank" rel="noopener noreferrer">
-            <i class="fab fa-linkedin" aria-hidden="true"></i>
-            <span>{{ linkedin_display }}</span>
-          </a>
-        {% endif %}
+
+          {% if page.linkedin and page.linkedin != '' %}
+            {% if page.linkedin contains '://' %}
+              {% assign linkedin_href = page.linkedin %}
+            {% else %}
+              {% assign linkedin_href = page.linkedin | prepend: 'https://' %}
+            {% endif %}
+            {% assign linkedin_display = linkedin_href | remove: 'https://' | remove: 'http://' | remove: 'www.' %}
+            <a class="wp-btn" href="{{ linkedin_href }}" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-linkedin" aria-hidden="true"></i>
+              <span>{{ linkedin_display }}</span>
+              <i class="fas fa-arrow-up-right-from-square wp-ext-icon" aria-hidden="true"></i>
+            </a>
+          {% endif %}
+
+          {% if page.phone and page.phone != '' %}
+            {% assign tel_clean = page.phone | remove: ' ' %}
+            <a class="wp-btn" href="tel:{{ tel_clean }}">
+              <i class="fas fa-phone-alt" aria-hidden="true"></i>
+              <span>{{ page.phone }}</span>
+            </a>
+          {% endif %}
+
+          {% if page.location and page.location != '' %}
+            <span class="wp-btn is-static">
+              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+              <span>{{ page.location }}</span>
+            </span>
+          {% endif %}
+        </div>
       </div>
 
-      {% if page.platforms and page.platforms.size > 0 %}
-        <div class="whoami-platforms-row" aria-label="Cybersecurity Platforms">
-          {% for platform in page.platforms %}
-            {% if platform.url and platform.url != '' %}
-              <a class="whoami-platform-pill is-link" href="{{ platform.url }}" target="_blank" rel="noopener noreferrer">
-                <i class="fas fa-terminal" aria-hidden="true"></i>
-                <span>{{ platform.name }}</span>
-                <i class="fas fa-arrow-up-right-from-square whoami-ext-icon" aria-hidden="true"></i>
+      <aside class="wp-hero-aside" aria-label="Portfolio Snapshot">
+        <div class="wp-aside-panel">
+          <div class="wp-aside-label">
+            <i class="fas fa-shield-halved" aria-hidden="true"></i>
+            <span>Operator Snapshot</span>
+          </div>
+
+          <div class="wp-stat-grid">
+            {% if page.projects and page.projects.size > 0 %}
+              <a class="wp-stat-tile" href="#wp-projects">
+                <span class="wp-stat-num">{{ page.projects.size }}</span>
+                <span class="wp-stat-text">Homelab Projects</span>
               </a>
-            {% else %}
-              <span class="whoami-platform-pill">
-                <i class="fas fa-terminal" aria-hidden="true"></i>
-                <span>{{ platform.name }}</span>
-              </span>
             {% endif %}
-          {% endfor %}
+            {% if page.experience and page.experience.size > 0 %}
+              <a class="wp-stat-tile" href="#wp-experience">
+                <span class="wp-stat-num">{{ page.experience.size }}</span>
+                <span class="wp-stat-text">Experience Roles</span>
+              </a>
+            {% endif %}
+            {% if page.certifications and page.certifications.size > 0 %}
+              <a class="wp-stat-tile" href="#wp-credentials">
+                <span class="wp-stat-num">{{ page.certifications.size }}</span>
+                <span class="wp-stat-text">Certifications</span>
+              </a>
+            {% endif %}
+            {% if page.trainings and page.trainings.size > 0 %}
+              <a class="wp-stat-tile" href="#wp-credentials">
+                <span class="wp-stat-num">{{ page.trainings.size }}</span>
+                <span class="wp-stat-text">Trainings</span>
+              </a>
+            {% endif %}
+          </div>
+
+          {% if page.platforms and page.platforms.size > 0 %}
+            <div class="wp-platforms-block">
+              <div class="wp-platforms-heading">Labs &amp; Platforms</div>
+              <div class="wp-platforms-list">
+                {% for platform in page.platforms %}
+                  {% if platform.url and platform.url != '' %}
+                    <a class="wp-platform-chip is-link" href="{{ platform.url }}" target="_blank" rel="noopener noreferrer">
+                      <i class="fas fa-terminal" aria-hidden="true"></i>
+                      <span>{{ platform.name }}</span>
+                      <i class="fas fa-arrow-up-right-from-square wp-ext-icon" aria-hidden="true"></i>
+                    </a>
+                  {% else %}
+                    <span class="wp-platform-chip">
+                      <i class="fas fa-terminal" aria-hidden="true"></i>
+                      <span>{{ platform.name }}</span>
+                    </span>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            </div>
+          {% endif %}
         </div>
-      {% endif %}
+      </aside>
     </div>
   </section>
 
-  <!-- Summary -->
-  {% if page.summary and page.summary != '' %}
-    <section class="whoami-section">
-      <h2 class="whoami-section-title">
-        <span class="whoami-prompt-prefix" aria-hidden="true">&gt;</span>
-        Summary
-      </h2>
-      <div class="whoami-card whoami-summary-card">
-        <p>{{ page.summary }}</p>
-      </div>
-    </section>
-  {% endif %}
+  <!-- Quick Section Navigation -->
+  <nav class="wp-jump-bar" aria-label="Portfolio Sections">
+    {% if page.skills and page.skills.size > 0 %}
+      <a class="wp-jump-pill" href="#wp-skills">Skills</a>
+    {% endif %}
+    {% if page.projects and page.projects.size > 0 %}
+      <a class="wp-jump-pill" href="#wp-projects">Projects</a>
+    {% endif %}
+    {% if page.experience and page.experience.size > 0 %}
+      <a class="wp-jump-pill" href="#wp-experience">Experience</a>
+    {% endif %}
+    {% if page.certifications.size > 0 or page.trainings.size > 0 %}
+      <a class="wp-jump-pill" href="#wp-credentials">Certifications &amp; Trainings</a>
+    {% endif %}
+    {% if page.education and page.education.size > 0 %}
+      <a class="wp-jump-pill" href="#wp-education">Education</a>
+    {% endif %}
+  </nav>
 
-  <!-- Skills -->
+  <!-- Technical Skills -->
   {% if page.skills and page.skills.size > 0 %}
-    <section class="whoami-section">
-      <h2 class="whoami-section-title">
-        <span class="whoami-prompt-prefix" aria-hidden="true">&gt;</span>
-        Skills
-      </h2>
-      <div class="whoami-skills-grid">
+    <section id="wp-skills" class="wp-section">
+      <div class="wp-section-head">
+        <div class="wp-section-heading-group">
+          <span class="wp-section-kicker">01 // CAPABILITIES</span>
+          <h2 class="wp-section-title">Technical Arsenal</h2>
+        </div>
+      </div>
+
+      <div class="wp-skills-grid">
         {% for group in page.skills %}
-          <div class="whoami-card whoami-skill-card">
-            <h3 class="whoami-card-subtitle">{{ group.category }}</h3>
+          <article class="wp-card wp-skill-card">
+            <div class="wp-skill-head">
+              <h3 class="wp-skill-title">{{ group.category }}</h3>
+              {% if group.items %}
+                <span class="wp-count-chip">{{ group.items.size }}</span>
+              {% endif %}
+            </div>
             {% if group.items and group.items.size > 0 %}
-              <ul class="whoami-pill-list">
+              <ul class="wp-tag-list">
                 {% for skill in group.items %}
-                  <li class="whoami-skill-pill">{{ skill }}</li>
+                  <li class="wp-tag">{{ skill }}</li>
                 {% endfor %}
               </ul>
             {% endif %}
-          </div>
+          </article>
         {% endfor %}
       </div>
     </section>
   {% endif %}
 
-  <!-- Projects -->
+  <!-- Projects & Homelabs -->
   {% if page.projects and page.projects.size > 0 %}
-    <section class="whoami-section">
-      <h2 class="whoami-section-title">
-        <span class="whoami-prompt-prefix" aria-hidden="true">&gt;</span>
-        Projects
-      </h2>
-      <div class="whoami-stack">
+    <section id="wp-projects" class="wp-section">
+      <div class="wp-section-head">
+        <div class="wp-section-heading-group">
+          <span class="wp-section-kicker">02 // HOMELABS &amp; BUILDS</span>
+          <h2 class="wp-section-title">Featured Projects</h2>
+        </div>
+      </div>
+
+      <div class="wp-projects-grid">
         {% for project in page.projects %}
-          <article class="whoami-card whoami-entry-card">
-            <header class="whoami-entry-head">
-              <h3 class="whoami-entry-title">{{ project.title }}</h3>
-              {% if project.badge_label and project.badge_label != '' %}
-                {% if project.badge_url and project.badge_url != '' %}
-                  {% if project.badge_url contains '://' or project.badge_url contains '/' %}
-                    {% assign badge_href = project.badge_url %}
+          <article class="wp-card wp-project-card">
+            <div class="wp-project-top">
+              <div class="wp-project-meta">
+                <span class="wp-lab-index">LAB // 0{{ forloop.index }}</span>
+                {% if project.badge_label and project.badge_label != '' %}
+                  {% if project.badge_url and project.badge_url != '' %}
+                    {% if project.badge_url contains '://' or project.badge_url contains '/' %}
+                      {% assign badge_href = project.badge_url %}
+                    {% else %}
+                      {% assign badge_href = project.badge_url | relative_url %}
+                    {% endif %}
+                    <a class="wp-badge is-link" href="{{ badge_href }}" target="_blank" rel="noopener noreferrer">
+                      <i class="fas fa-file-alt" aria-hidden="true"></i>
+                      <span>{{ project.badge_label }}</span>
+                      <i class="fas fa-arrow-up-right-from-square wp-ext-icon" aria-hidden="true"></i>
+                    </a>
                   {% else %}
-                    {% assign badge_href = project.badge_url | relative_url %}
+                    <span class="wp-badge">
+                      <i class="fas fa-file-alt" aria-hidden="true"></i>
+                      <span>{{ project.badge_label }}</span>
+                    </span>
                   {% endif %}
-                  <a class="whoami-meta-badge is-link" href="{{ badge_href }}" target="_blank" rel="noopener noreferrer">
-                    <i class="fas fa-file-alt" aria-hidden="true"></i>
-                    <span>{{ project.badge_label }}</span>
-                    <i class="fas fa-arrow-up-right-from-square whoami-ext-icon" aria-hidden="true"></i>
-                  </a>
-                {% else %}
-                  <span class="whoami-meta-badge">
-                    <i class="fas fa-file-alt" aria-hidden="true"></i>
-                    <span>{{ project.badge_label }}</span>
-                  </span>
                 {% endif %}
-              {% endif %}
-            </header>
+              </div>
+              <h3 class="wp-entry-title">{{ project.title }}</h3>
+            </div>
 
             {% if project.highlights and project.highlights.size > 0 %}
-              <ul class="whoami-bullets">
+              <ul class="wp-bullets">
                 {% for point in project.highlights %}
                   <li>{{ point }}</li>
                 {% endfor %}
@@ -164,40 +222,46 @@
     </section>
   {% endif %}
 
-  <!-- Work Experience -->
+  <!-- Work Experience Timeline -->
   {% if page.experience and page.experience.size > 0 %}
-    <section class="whoami-section">
-      <h2 class="whoami-section-title">
-        <span class="whoami-prompt-prefix" aria-hidden="true">&gt;</span>
-        Work Experience
-      </h2>
-      <div class="whoami-stack">
-        {% for job in page.experience %}
-          <article class="whoami-card whoami-entry-card">
-            <header class="whoami-entry-head">
-              <div class="whoami-entry-heading-group">
-                <h3 class="whoami-entry-title">{{ job.role }}</h3>
-                <div class="whoami-entry-org">
-                  <span>{{ job.organization }}</span>
-                  {% if job.location and job.location != '' %}
-                    <span class="whoami-sep" aria-hidden="true">//</span>
-                    <span class="whoami-entry-loc">{{ job.location }}</span>
-                  {% endif %}
-                </div>
-              </div>
-              {% if job.period and job.period != '' %}
-                <span class="whoami-date-pill">{{ job.period }}</span>
-              {% endif %}
-            </header>
+    <section id="wp-experience" class="wp-section">
+      <div class="wp-section-head">
+        <div class="wp-section-heading-group">
+          <span class="wp-section-kicker">03 // CAREER TRACK</span>
+          <h2 class="wp-section-title">Work Experience</h2>
+        </div>
+      </div>
 
-            {% if job.highlights and job.highlights.size > 0 %}
-              <ul class="whoami-bullets">
-                {% for point in job.highlights %}
-                  <li>{{ point }}</li>
-                {% endfor %}
-              </ul>
-            {% endif %}
-          </article>
+      <div class="wp-timeline">
+        {% for job in page.experience %}
+          <div class="wp-tl-item{% if forloop.first %} is-current{% endif %}">
+            <span class="wp-tl-node" aria-hidden="true"></span>
+            <article class="wp-card wp-tl-card">
+              <header class="wp-entry-head">
+                <div class="wp-entry-heading-group">
+                  <h3 class="wp-entry-title">{{ job.role }}</h3>
+                  <div class="wp-entry-org">
+                    <span>{{ job.organization }}</span>
+                    {% if job.location and job.location != '' %}
+                      <span class="wp-dot-sep" aria-hidden="true">&bull;</span>
+                      <span class="wp-entry-loc">{{ job.location }}</span>
+                    {% endif %}
+                  </div>
+                </div>
+                {% if job.period and job.period != '' %}
+                  <span class="wp-date-pill">{{ job.period }}</span>
+                {% endif %}
+              </header>
+
+              {% if job.highlights and job.highlights.size > 0 %}
+                <ul class="wp-bullets">
+                  {% for point in job.highlights %}
+                    <li>{{ point }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </article>
+          </div>
         {% endfor %}
       </div>
     </section>
@@ -205,86 +269,104 @@
 
   <!-- Certifications & Trainings -->
   {% if page.certifications.size > 0 or page.trainings.size > 0 %}
-    <div class="whoami-dual-grid">
-      {% if page.certifications and page.certifications.size > 0 %}
-        <section class="whoami-section">
-          <h2 class="whoami-section-title">
-            <span class="whoami-prompt-prefix" aria-hidden="true">&gt;</span>
-            Certifications
-          </h2>
-          <div class="whoami-card whoami-cred-card">
-            <ul class="whoami-cred-list">
+    <section id="wp-credentials" class="wp-section">
+      <div class="wp-section-head">
+        <div class="wp-section-heading-group">
+          <span class="wp-section-kicker">04 // CREDENTIALS</span>
+          <h2 class="wp-section-title">Certifications &amp; Trainings</h2>
+        </div>
+      </div>
+
+      <div class="wp-dual-grid">
+        {% if page.certifications and page.certifications.size > 0 %}
+          <div class="wp-cred-column">
+            <h3 class="wp-subhead">
+              <i class="fas fa-certificate" aria-hidden="true"></i>
+              <span>Certifications</span>
+            </h3>
+            <div class="wp-cert-stack">
               {% for cert in page.certifications %}
-                <li class="whoami-cred-item">
-                  <div class="whoami-cred-info">
-                    <span class="whoami-cred-name">{{ cert.name }}</span>
+                <div class="wp-card wp-cert-card">
+                  <div class="wp-cert-main">
+                    <span class="wp-cred-name">{{ cert.name }}</span>
                     {% if cert.issuer and cert.issuer != '' %}
-                      <span class="whoami-cred-org">{{ cert.issuer }}</span>
+                      <span class="wp-cred-org">{{ cert.issuer }}</span>
                     {% endif %}
                   </div>
                   {% if cert.date and cert.date != '' %}
-                    <span class="whoami-date-pill">{{ cert.date }}</span>
+                    <span class="wp-date-pill">{{ cert.date }}</span>
                   {% endif %}
-                </li>
+                </div>
               {% endfor %}
-            </ul>
+            </div>
           </div>
-        </section>
-      {% endif %}
+        {% endif %}
 
-      {% if page.trainings and page.trainings.size > 0 %}
-        <section class="whoami-section">
-          <h2 class="whoami-section-title">
-            <span class="whoami-prompt-prefix" aria-hidden="true">&gt;</span>
-            Trainings
-          </h2>
-          <div class="whoami-card whoami-cred-card">
-            <ul class="whoami-cred-list">
-              {% for training in page.trainings %}
-                <li class="whoami-cred-item">
-                  <div class="whoami-cred-info">
-                    <span class="whoami-cred-name">{{ training.name }}</span>
-                    {% if training.provider and training.provider != '' %}
-                      <span class="whoami-cred-org">{{ training.provider }}</span>
+        {% if page.trainings and page.trainings.size > 0 %}
+          <div class="wp-cred-column">
+            <h3 class="wp-subhead">
+              <i class="fas fa-laptop-code" aria-hidden="true"></i>
+              <span>Hands-On Trainings</span>
+            </h3>
+            <div class="wp-card wp-ledger-card">
+              <ul class="wp-ledger-list">
+                {% for training in page.trainings %}
+                  <li class="wp-ledger-item">
+                    <div class="wp-cert-main">
+                      <span class="wp-cred-name">{{ training.name }}</span>
+                      {% if training.provider and training.provider != '' %}
+                        <span class="wp-cred-org">{{ training.provider }}</span>
+                      {% endif %}
+                    </div>
+                    {% if training.date and training.date != '' %}
+                      <span class="wp-date-pill{% if training.date == 'Ongoing' %} is-active{% endif %}">
+                        {% if training.date == 'Ongoing' %}
+                          <span class="wp-pulse-dot wp-pulse-dot-sm" aria-hidden="true"></span>
+                        {% endif %}
+                        <span>{{ training.date }}</span>
+                      </span>
                     {% endif %}
-                  </div>
-                  {% if training.date and training.date != '' %}
-                    <span class="whoami-date-pill{% if training.date == 'Ongoing' %} is-active{% endif %}">{{ training.date }}</span>
-                  {% endif %}
-                </li>
-              {% endfor %}
-            </ul>
+                  </li>
+                {% endfor %}
+              </ul>
+            </div>
           </div>
-        </section>
-      {% endif %}
-    </div>
+        {% endif %}
+      </div>
+    </section>
   {% endif %}
 
   <!-- Education -->
   {% if page.education and page.education.size > 0 %}
-    <section class="whoami-section">
-      <h2 class="whoami-section-title">
-        <span class="whoami-prompt-prefix" aria-hidden="true">&gt;</span>
-        Education
-      </h2>
-      <div class="whoami-edu-grid">
+    <section id="wp-education" class="wp-section">
+      <div class="wp-section-head">
+        <div class="wp-section-heading-group">
+          <span class="wp-section-kicker">05 // ACADEMICS</span>
+          <h2 class="wp-section-title">Education</h2>
+        </div>
+      </div>
+
+      <div class="wp-edu-grid">
         {% for edu in page.education %}
-          <article class="whoami-card whoami-entry-card">
-            <header class="whoami-entry-head">
-              <div class="whoami-entry-heading-group">
-                <h3 class="whoami-entry-title">{{ edu.degree }}</h3>
-                <div class="whoami-entry-org">
-                  <span>{{ edu.institution }}</span>
-                  {% if edu.location and edu.location != '' %}
-                    <span class="whoami-sep" aria-hidden="true">//</span>
-                    <span class="whoami-entry-loc">{{ edu.location }}</span>
-                  {% endif %}
-                </div>
+          <article class="wp-card wp-edu-card">
+            <div class="wp-edu-top">
+              <div class="wp-edu-icon" aria-hidden="true">
+                <i class="fas fa-graduation-cap"></i>
               </div>
               {% if edu.period and edu.period != '' %}
-                <span class="whoami-date-pill">{{ edu.period }}</span>
+                <span class="wp-date-pill">{{ edu.period }}</span>
               {% endif %}
-            </header>
+            </div>
+            <h3 class="wp-entry-title">{{ edu.degree }}</h3>
+            <div class="wp-edu-meta">
+              <span class="wp-edu-school">{{ edu.institution }}</span>
+              {% if edu.location and edu.location != '' %}
+                <span class="wp-edu-loc">
+                  <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                  <span>{{ edu.location }}</span>
+                </span>
+              {% endif %}
+            </div>
           </article>
         {% endfor %}
       </div>
@@ -293,8 +375,8 @@
 
   {% assign stripped_content = content | strip %}
   {% if stripped_content != '' %}
-    <section class="whoami-section">
-      <div class="whoami-card content">
+    <section class="wp-section">
+      <div class="wp-card content">
         {{ content }}
       </div>
     </section>

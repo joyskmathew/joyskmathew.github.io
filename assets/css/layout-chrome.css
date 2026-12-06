@@ -346,13 +346,22 @@
   transition: color 0.18s ease;
 }
 
+#sidebar .sidebar-bottom a#sidebar-whoami .whoami-cmd {
+  flex: 0 0 auto !important;
+  font-size: inherit !important;
+  font-weight: inherit !important;
+  color: inherit !important;
+  letter-spacing: inherit !important;
+}
+
 #sidebar .sidebar-bottom a#sidebar-whoami .whoami-cursor {
   display: inline-block;
+  flex-shrink: 0;
   width: 0.5rem;
   height: 1.05em;
   background-color: var(--t-accent);
-  margin-left: 0.28rem;
-  vertical-align: text-bottom;
+  margin-left: 0.32rem;
+  align-self: center;
   animation: term-blink 1s step-end infinite;
   transition: background-color 0.18s ease;
 }
@@ -382,9 +391,9 @@
   position: sticky !important;
   top: 0 !important;
   height: auto !important;
-  min-height: 3.1rem !important;
-  padding-top: 0.45rem !important;
-  padding-bottom: 0.45rem !important;
+  min-height: 0 !important;
+  padding-top: 0.52rem !important;
+  padding-bottom: 0.52rem !important;
   background-color: var(--t-topbar-bg) !important;
   border-bottom: 1px solid var(--t-topbar-border) !important;
   box-shadow: var(--t-topbar-shadow) !important;
@@ -543,8 +552,8 @@ article header p.post-desc {
     min-width: 0 !important;
     width: auto !important;
     font-size: 0.9rem !important;
-    line-height: 1.55 !important;
-    padding-top: 0.35rem !important;
+    line-height: 1.5 !important;
+    padding-top: 0 !important;
     padding-right: 1rem !important;
     white-space: normal !important;
     overflow: visible !important;
@@ -581,10 +590,10 @@ article header p.post-desc {
 #breadcrumb .term-cursor {
   display: inline-block;
   width: 0.5rem;
-  height: 1.05em;
+  height: 1.08em;
   background-color: var(--t-accent);
-  margin-left: 0.25rem;
-  vertical-align: text-bottom;
+  margin-left: 0.35rem;
+  vertical-align: -0.15em;
   animation: term-blink 1s step-end infinite;
 }
 

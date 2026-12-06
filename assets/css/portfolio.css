@@ -1,223 +1,404 @@
 /* ==========================================================================
-   WHOAMI / PORTFOLIO PAGE (Terminal Aesthetic matching 0xCyNj4X)
+   WHOAMI / PORTFOLIO PAGE — Modern Bento & Timeline Layout (.wp-*)
+   Scoped .wp-* prefixes avoid colliding with #sidebar-whoami (.whoami-cmd).
    ========================================================================== */
 
-.whoami-portfolio {
+.wp-root {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
-  margin-top: 0.35rem;
-  margin-bottom: 2.5rem;
+  gap: 2.25rem;
+  margin-top: 0.45rem;
+  margin-bottom: 3rem;
 }
 
-/* Solid opaque card surfaces so cybergrid never bleeds through */
-.whoami-card {
+/* Base Card Surface: 100% opaque so cybergrid never bleeds through */
+.wp-card {
+  position: relative;
   background-color: var(--t-surface) !important;
-  border: 2px dotted var(--t-accent-border);
-  border-radius: 10px;
-  padding: 1.2rem 1.35rem;
+  border: 1.5px solid var(--t-border);
+  border-radius: 14px;
+  padding: 1.35rem 1.45rem;
   box-shadow: var(--t-img-shadow);
-  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
 }
 
-.whoami-entry-card:hover,
-.whoami-skill-card:hover,
-.whoami-summary-card:hover,
-.whoami-cred-card:hover {
-  border-color: var(--t-accent);
-  background-color: var(--t-surface-hover) !important;
-  box-shadow: 0 0 14px var(--t-accent-glow);
-}
-
-/* Hero Terminal Card */
-.whoami-hero {
-  padding: 0;
-  overflow: hidden;
-  border-style: solid;
-  border-width: 1.5px;
+.wp-skill-card:hover,
+.wp-project-card:hover,
+.wp-tl-card:hover,
+.wp-cert-card:hover,
+.wp-edu-card:hover {
   border-color: var(--t-accent-border);
+  background-color: var(--t-surface-hover) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.26), 0 0 16px var(--t-accent-glow);
+  transform: translateY(-2px);
 }
 
-.whoami-terminal-bar {
+/* Hero Bento Card */
+.wp-hero {
+  padding: 1.6rem;
+  border-color: var(--t-accent-border);
+  background-image: radial-gradient(640px circle at 0% 0%, var(--t-accent-soft), transparent 58%);
+  overflow: hidden;
+}
+
+.wp-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.wp-hero-main {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.65rem 1.2rem;
-  background-color: var(--t-surface);
-  background-image: linear-gradient(var(--t-accent-soft), var(--t-accent-soft));
-  border-bottom: 1.5px solid var(--t-accent-border);
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
 }
 
-.whoami-dots {
+.wp-avail-badge {
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-}
-
-.whoami-dots span {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  display: inline-block;
-}
-
-.whoami-dots .dot-red { background: #ef4444; }
-.whoami-dots .dot-amber { background: #f59e0b; }
-.whoami-dots .dot-green { background: #22c55e; }
-
-.whoami-cmd {
-  flex: 1 1 auto;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--t-accent);
-  letter-spacing: 0.02em;
-  overflow-wrap: anywhere;
-}
-
-.whoami-status-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.22rem 0.65rem;
-  border-radius: 999px;
-  background-color: var(--t-accent-soft);
+  gap: 0.52rem;
+  padding: 0.34rem 0.78rem;
+  margin-bottom: 0.9rem;
+  border-radius: 8px;
+  background-color: var(--t-tag-bg);
   border: 1px solid var(--t-accent-border);
   font-size: 0.74rem;
   font-weight: 600;
   color: var(--t-accent);
+  line-height: 1.4;
 }
 
-.whoami-status-dot {
+.wp-pulse-dot {
+  position: relative;
   flex-shrink: 0;
-  width: 7px;
-  height: 7px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
-  background: var(--t-accent);
+  background-color: var(--t-accent);
   box-shadow: 0 0 8px var(--t-accent);
 }
 
-.whoami-hero-body {
-  padding: 1.45rem 1.45rem 1.35rem;
+.wp-pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1.5px solid var(--t-accent);
+  opacity: 0;
+  animation: wp-radar 2.4s cubic-bezier(0.2, 0.7, 0.4, 1) infinite;
 }
 
-.whoami-name {
-  margin: 0 0 0.35rem !important;
-  font-size: clamp(1.65rem, 3vw, 2.2rem);
+.wp-pulse-dot-sm {
+  width: 6px;
+  height: 6px;
+}
+
+@keyframes wp-radar {
+  0% { transform: scale(0.7); opacity: 0.75; }
+  80%, 100% { transform: scale(2.1); opacity: 0; }
+}
+
+.wp-name {
+  margin: 0 0 0.3rem !important;
+  font-size: clamp(1.85rem, 3.1vw, 2.45rem);
   font-weight: 700;
-  line-height: 1.2;
-  color: var(--t-accent) !important;
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--t-text-strong) !important;
 }
 
-.whoami-role {
-  margin: 0 0 1.15rem;
-  font-size: 1.02rem;
+.wp-role {
+  margin: 0 0 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
-  color: var(--t-text-strong);
+  color: var(--t-accent);
   letter-spacing: 0.01em;
 }
 
-.whoami-contact-row,
-.whoami-platforms-row {
+.wp-summary {
+  margin: 0 0 1.2rem;
+  padding-left: 0.95rem;
+  border-left: 2px solid var(--t-accent-border);
+  font-size: 0.9rem;
+  line-height: 1.72;
+  color: var(--t-text);
+}
+
+.wp-action-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
 }
 
-.whoami-platforms-row {
-  margin-top: 0.75rem;
-  padding-top: 0.75rem;
-  border-top: 1px dotted var(--t-accent-border);
-}
-
-.whoami-contact-chip,
-.whoami-platform-pill {
+.wp-btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.42rem;
-  padding: 0.32rem 0.72rem;
-  border-radius: 6px;
+  gap: 0.44rem;
+  padding: 0.44rem 0.75rem;
+  border-radius: 8px;
   background-color: var(--t-tag-bg);
-  border: 1px solid var(--t-tag-border);
-  color: var(--t-text);
-  font-size: 0.8rem;
-  font-weight: 500;
+  border: 1px solid var(--t-border);
+  color: var(--t-text-strong) !important;
+  font-size: 0.74rem;
+  font-weight: 600;
   text-decoration: none !important;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-.whoami-contact-chip i,
-.whoami-platform-pill i {
+.wp-btn span {
+  overflow-wrap: anywhere;
+}
+
+.wp-btn i {
   color: var(--t-accent);
   font-size: 0.78rem;
 }
 
-.whoami-contact-chip.is-link:hover,
-.whoami-platform-pill.is-link:hover,
-.whoami-meta-badge.is-link:hover {
+.wp-btn.wp-btn-primary {
+  background-color: var(--t-accent-med);
+  border-color: var(--t-accent-border);
+  color: var(--t-accent-hover) !important;
+}
+
+.wp-btn:not(.is-static):hover,
+.wp-btn:not(.is-static):focus-visible {
   border-color: var(--t-accent);
   background-color: var(--t-surface-hover);
+  color: var(--t-accent) !important;
+  box-shadow: 0 0 12px var(--t-accent-glow);
+  transform: translateY(-1px);
+}
+
+.wp-ext-icon {
+  font-size: 0.66rem !important;
+  opacity: 0.75;
+}
+
+/* Right Aside Snapshot Panel */
+.wp-hero-aside {
+  display: flex;
+  min-width: 0;
+}
+
+.wp-aside-panel {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 1rem;
+  padding: 1.15rem;
+  border-radius: 12px;
+  background-color: var(--t-bg);
+  border: 1px solid var(--t-border);
+}
+
+.wp-aside-label {
+  display: flex;
+  align-items: center;
+  gap: 0.48rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--t-accent);
+}
+
+.wp-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.wp-stat-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.72rem 0.82rem;
+  border-radius: 9px;
+  background-color: var(--t-surface);
+  border: 1px solid var(--t-border);
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wp-stat-tile:hover {
+  border-color: var(--t-accent-border);
+  background-color: var(--t-surface-hover);
+  box-shadow: 0 0 10px var(--t-accent-glow);
+}
+
+.wp-stat-num {
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--t-accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.wp-stat-text {
+  font-size: 0.71rem;
+  color: var(--t-text-muted);
+  line-height: 1.3;
+}
+
+.wp-platforms-block {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--t-border);
+}
+
+.wp-platforms-heading {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--t-text-muted);
+  margin-bottom: 0.55rem;
+}
+
+.wp-platforms-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.wp-platform-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.26rem 0.58rem;
+  border-radius: 6px;
+  background-color: var(--t-surface);
+  border: 1px solid var(--t-tag-border);
+  color: var(--t-text);
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.wp-platform-chip i {
+  font-size: 0.68rem;
+  color: var(--t-accent);
+}
+
+.wp-platform-chip.is-link:hover {
+  border-color: var(--t-accent);
   color: var(--t-accent-hover) !important;
   box-shadow: 0 0 10px var(--t-accent-glow);
 }
 
-.whoami-ext-icon {
-  font-size: 0.68rem !important;
-  opacity: 0.8;
+/* Quick Section Navigation */
+.wp-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.55rem;
+  border-radius: 12px;
+  background-color: var(--t-surface) !important;
+  border: 1px solid var(--t-border);
+}
+
+.wp-jump-pill {
+  flex: 1 1 auto;
+  text-align: center;
+  padding: 0.44rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--t-text-muted) !important;
+  text-decoration: none !important;
+  transition: color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.wp-jump-pill:hover,
+.wp-jump-pill:focus-visible {
+  color: var(--t-accent-hover) !important;
+  background-color: var(--t-accent-soft);
+  box-shadow: inset 0 0 0 1px var(--t-accent-border);
 }
 
 /* Section Headers */
-.whoami-section {
+.wp-section {
+  scroll-margin-top: 4.5rem;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 1.05rem;
 }
 
-.whoami-section-title {
-  margin: 0 !important;
-  font-size: 1.12rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--t-accent) !important;
+.wp-section-head {
   display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1.5px dotted var(--t-accent-border);
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--t-border);
 }
 
-.whoami-prompt-prefix {
-  color: var(--t-accent);
+.wp-section-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.wp-section-kicker {
+  font-size: 0.7rem;
   font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--t-accent);
 }
 
-/* Summary */
-.whoami-summary-card p {
-  margin: 0;
-  font-size: 0.96rem;
-  line-height: 1.72;
-  color: var(--t-text);
+.wp-section-title {
+  margin: 0 !important;
+  font-size: 1.28rem;
+  font-weight: 700;
+  color: var(--t-text-strong) !important;
+  line-height: 1.25;
 }
 
-/* Skills Grid */
-.whoami-skills-grid {
+/* Skills Bento Grid */
+.wp-skills-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.95rem;
 }
 
-.whoami-card-subtitle {
-  margin: 0 0 0.72rem !important;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--t-accent) !important;
-  letter-spacing: 0.03em;
+.wp-skill-card {
+  padding: 1.15rem 1.2rem;
+  border-top: 2px solid var(--t-accent-border);
 }
 
-.whoami-pill-list {
+.wp-skill-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.wp-skill-title {
+  margin: 0 !important;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--t-accent) !important;
+  line-height: 1.35;
+}
+
+.wp-count-chip {
+  flex-shrink: 0;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background-color: var(--t-accent-soft);
+  border: 1px solid var(--t-accent-border);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--t-accent);
+}
+
+.wp-tag-list {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -226,41 +407,85 @@
   gap: 0.42rem;
 }
 
-.whoami-skill-pill {
-  padding: 0.24rem 0.58rem;
-  border-radius: 5px;
-  background-color: var(--t-tag-bg);
-  border: 1px solid var(--t-tag-border);
-  font-size: 0.78rem;
+.wp-tag {
+  padding: 0.25rem 0.58rem;
+  border-radius: 6px;
+  background-color: var(--t-bg);
+  border: 1px solid var(--t-border);
+  font-size: 0.76rem;
   line-height: 1.35;
-  color: var(--t-text-strong);
+  color: var(--t-text);
+  transition: border-color 0.16s ease, color 0.16s ease;
 }
 
-/* Projects & Experience Entries */
-.whoami-stack {
+.wp-skill-card:hover .wp-tag {
+  border-color: var(--t-tag-border);
+}
+
+/* Featured Projects 2-Col Showcase */
+.wp-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.05rem;
+}
+
+.wp-project-card {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-}
-
-.whoami-entry-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
   gap: 0.85rem;
-  margin-bottom: 0.75rem;
 }
 
-.whoami-entry-card:not(:has(.whoami-bullets)) .whoami-entry-head {
-  margin-bottom: 0;
+.wp-project-top {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
 }
 
-.whoami-entry-heading-group {
-  min-width: 0;
-  flex: 1 1 auto;
+.wp-project-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
 }
 
-.whoami-entry-title {
+.wp-lab-index {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--t-text-muted);
+}
+
+.wp-badge,
+.wp-date-pill {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: 6px;
+  background-color: var(--t-tag-bg);
+  border: 1px solid var(--t-tag-border);
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--t-accent);
+  white-space: nowrap;
+  text-decoration: none !important;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.wp-badge.is-link:hover {
+  border-color: var(--t-accent);
+  background-color: var(--t-accent-med);
+  color: var(--t-accent-hover) !important;
+  box-shadow: 0 0 10px var(--t-accent-glow);
+}
+
+.wp-date-pill.is-active {
+  border-color: var(--t-accent);
+  background-color: var(--t-accent-soft);
+}
+
+.wp-entry-title {
   margin: 0 !important;
   font-size: 1rem;
   font-weight: 700;
@@ -268,162 +493,308 @@
   color: var(--t-text-strong) !important;
 }
 
-.whoami-entry-org {
-  margin-top: 0.22rem;
-  font-size: 0.86rem;
-  font-weight: 600;
-  color: var(--t-accent);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.42rem;
-}
-
-.whoami-sep {
-  color: var(--t-text-muted);
-  opacity: 0.7;
-}
-
-.whoami-entry-loc {
-  color: var(--t-text-muted);
-  font-weight: 500;
-}
-
-.whoami-date-pill,
-.whoami-meta-badge {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-  padding: 0.24rem 0.62rem;
-  border-radius: 5px;
-  background-color: var(--t-tag-bg);
-  border: 1px solid var(--t-tag-border);
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: var(--t-accent);
-  white-space: nowrap;
-  text-decoration: none !important;
-  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.whoami-date-pill.is-active {
-  border-color: var(--t-accent);
-  background-color: var(--t-accent-soft);
-}
-
-.whoami-bullets {
+.wp-bullets {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.48rem;
+  gap: 0.5rem;
 }
 
-.whoami-bullets li {
+.wp-bullets li {
   position: relative;
-  padding-left: 1.1rem;
-  font-size: 0.91rem;
-  line-height: 1.6;
+  padding-left: 1rem;
+  font-size: 0.87rem;
+  line-height: 1.62;
   color: var(--t-text);
 }
 
-.whoami-bullets li::before {
-  content: '>';
+.wp-bullets li::before {
+  content: '';
   position: absolute;
   left: 0;
-  top: 0;
-  color: var(--t-accent);
-  font-weight: 700;
+  top: 0.58em;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background-color: var(--t-accent);
 }
 
-/* Certifications & Trainings Split */
-.whoami-dual-grid {
+/* Work Experience Vertical Timeline */
+.wp-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  padding-left: 1.65rem;
+}
+
+.wp-timeline::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 10px;
+  bottom: 10px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--t-accent), var(--t-accent-border) 60%, transparent);
+}
+
+.wp-tl-item {
+  position: relative;
+}
+
+.wp-tl-node {
+  position: absolute;
+  left: -1.65rem;
+  top: 1.45rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--t-surface);
+  border: 2.5px solid var(--t-accent);
+  box-shadow: 0 0 0 3px var(--t-bg);
+}
+
+.wp-tl-item.is-current .wp-tl-node {
+  background-color: var(--t-accent);
+  box-shadow: 0 0 0 3px var(--t-bg), 0 0 12px var(--t-accent);
+}
+
+.wp-entry-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 0.78rem;
+}
+
+.wp-entry-heading-group {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.wp-entry-org {
+  margin-top: 0.24rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--t-accent);
+}
+
+.wp-dot-sep {
+  color: var(--t-text-muted);
+  opacity: 0.7;
+}
+
+.wp-entry-loc {
+  color: var(--t-text-muted);
+  font-weight: 500;
+}
+
+/* Certifications & Trainings Split Ledger */
+.wp-dual-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.2rem;
   align-items: start;
 }
 
-.whoami-cred-card {
-  padding: 0.5rem 1.15rem;
+.wp-cred-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
 }
 
-.whoami-cred-list {
+.wp-subhead {
+  margin: 0 !important;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--t-text-strong) !important;
+}
+
+.wp-subhead i {
+  color: var(--t-accent);
+}
+
+.wp-cert-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.wp-cert-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1rem 1.15rem;
+}
+
+.wp-ledger-card {
+  padding: 0.35rem 1.15rem;
+}
+
+.wp-ledger-list {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.whoami-cred-item {
+.wp-ledger-item {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.75rem 0;
+  gap: 0.8rem;
+  padding: 0.8rem 0;
 }
 
-.whoami-cred-item + .whoami-cred-item {
-  border-top: 1px dotted var(--t-accent-border);
+.wp-ledger-item + .wp-ledger-item {
+  border-top: 1px dashed var(--t-border);
 }
 
-.whoami-cred-info {
+.wp-cert-main {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.16rem;
+  gap: 0.18rem;
 }
 
-.whoami-cred-name {
-  font-size: 0.88rem;
+.wp-cred-name {
+  font-size: 0.86rem;
   font-weight: 600;
   line-height: 1.4;
   color: var(--t-text-strong);
 }
 
-.whoami-cred-org {
+.wp-cred-org {
+  font-size: 0.76rem;
+  color: var(--t-text-muted);
+}
+
+/* Education Cards */
+.wp-edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.wp-edu-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.wp-edu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.wp-edu-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background-color: var(--t-accent-soft);
+  border: 1px solid var(--t-accent-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--t-accent);
+  font-size: 0.92rem;
+}
+
+.wp-edu-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: auto;
+}
+
+.wp-edu-school {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--t-accent);
+  line-height: 1.4;
+}
+
+.wp-edu-loc {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36rem;
   font-size: 0.78rem;
   color: var(--t-text-muted);
 }
 
-/* Education Grid */
-.whoami-edu-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.95rem;
+.wp-edu-loc i {
+  font-size: 0.72rem;
+  color: var(--t-accent);
+  opacity: 0.85;
 }
 
 /* Responsive Breakpoints */
+@media (max-width: 1199.98px) {
+  .wp-skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 991.98px) {
-  .whoami-skills-grid,
-  .whoami-dual-grid,
-  .whoami-edu-grid {
+  .wp-hero-grid,
+  .wp-projects-grid,
+  .wp-dual-grid,
+  .wp-edu-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 575.98px) {
-  .whoami-portfolio {
-    gap: 1.5rem;
+  .wp-root {
+    gap: 1.65rem;
   }
 
-  .whoami-card {
-    padding: 1rem 1rem;
+  .wp-card,
+  .wp-hero {
+    padding: 1.05rem;
   }
 
-  .whoami-hero {
-    padding: 0;
+  .wp-skills-grid {
+    grid-template-columns: 1fr;
   }
 
-  .whoami-hero-body {
-    padding: 1.15rem 1rem 1.1rem;
-  }
-
-  .whoami-entry-head,
-  .whoami-cred-item {
+  .wp-entry-head,
+  .wp-cert-card,
+  .wp-ledger-item {
     flex-direction: column;
     align-items: flex-start;
     gap: 0.45rem;
+  }
+
+  .wp-timeline {
+    padding-left: 1.25rem;
+  }
+
+  .wp-timeline::before {
+    left: 4px;
+  }
+
+  .wp-tl-node {
+    left: -1.25rem;
+    width: 11px;
+    height: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wp-pulse-dot::after {
+    animation: none;
   }
 }
