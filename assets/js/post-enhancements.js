@@ -142,32 +142,37 @@
         }
       });
 
-      /* Pass 4: Convert inline [tip]...[/tip], [warning]...[/warning], [note]...[/note] and standalone [!TIP/WARNING/NOTE] callouts */
+      /* Pass 4: Two-line callouts: Line 1 = Icon + HINT/WARNING/INFO label, Line 2 = callout body */
       var CALLOUT_META = {
-        tip: { label: 'Tip', icon: 'fas fa-lightbulb' },
-        warning: { label: 'Warning', icon: 'fas fa-triangle-exclamation' },
-        note: { label: 'Note', icon: 'fas fa-circle-info' }
+        tip: { cls: 'tip', label: 'Hint', icon: 'fas fa-lightbulb' },
+        hint: { cls: 'tip', label: 'Hint', icon: 'fas fa-lightbulb' },
+        warning: { cls: 'warning', label: 'Warning', icon: 'fas fa-triangle-exclamation' },
+        note: { cls: 'note', label: 'Info', icon: 'fas fa-circle-info' },
+        info: { cls: 'note', label: 'Info', icon: 'fas fa-circle-info' }
       };
 
-      function buildCalloutIconHtml(meta) {
-        return '<span class="term-callout-icon" role="img" aria-label="' + meta.label + '"><i class="' + meta.icon + '" aria-hidden="true"></i></span>';
+      function buildCalloutHeaderHtml(meta) {
+        return '<div class="term-callout-header">' +
+          '<span class="term-callout-icon" role="img" aria-label="' + meta.label + '"><i class="' + meta.icon + '" aria-hidden="true"></i></span>' +
+          '<span class="term-callout-label">' + meta.label + '</span>' +
+        '</div>';
       }
 
       content.querySelectorAll('p, li, td, th, blockquote').forEach(function (el) {
         if (!el.isConnected) return;
         var plain = getNonCodeText(el);
-        var hasInlineCallout = /\[(tip|warning|note)\][\s\S]+?\[\/\1\]/i.test(plain);
-        var blockMatch = el.tagName === 'P' ? plain.trim().match(/^\[!(TIP|WARNING|NOTE)\]\s*([\s\S]+)$/i) : null;
+        var hasInlineCallout = /\[(tip|hint|warning|note|info)\][\s\S]+?\[\/\1\]/i.test(plain);
+        var blockMatch = el.tagName === 'P' ? plain.trim().match(/^\[!(TIP|HINT|WARNING|NOTE|INFO)\]\s*([\s\S]+)$/i) : null;
         if (!hasInlineCallout && !blockMatch) return;
 
         if (blockMatch && !hasInlineCallout) {
           var kindB = blockMatch[1].toLowerCase();
           var metaB = CALLOUT_META[kindB];
-          var bodyHtml = el.innerHTML.replace(/^\s*\[!(?:TIP|WARNING|NOTE)\]\s*/i, '');
+          var bodyHtml = el.innerHTML.replace(/^\s*\[!(?:TIP|HINT|WARNING|NOTE|INFO)\]\s*/i, '');
           var box = document.createElement('div');
-          box.className = 'term-callout-block term-callout-' + kindB;
+          box.className = 'term-callout-block term-callout-' + metaB.cls;
           box.innerHTML =
-            buildCalloutIconHtml(metaB) +
+            buildCalloutHeaderHtml(metaB) +
             '<div class="term-callout-text">' + bodyHtml + '</div>';
           el.replaceWith(box);
           return;
@@ -182,19 +187,40 @@
         });
 
         /* Unwrap accidental TipTap auto-links wrapping callout tags like <a href="...">[/warning]</a> */
-        var htmlC = tmpC.innerHTML.replace(/<a\b[^>]*>(\[\/?(?:tip|warning|note)\])<\/a>/gi, '$1');
-        var replacedC = htmlC.replace(/\[(tip|warning|note)\]([\s\S]+?)\[\/\1\]/gi, function (_, kindRaw, innerHtml) {
+        var htmlC = tmpC.innerHTML.replace(/<a\b[^>]*>(\[\/?(?:tip|hint|warning|note|info)\])<\/a>/gi, '$1');
+        var restoreTokens = function (s) {
+          return s.replace(/__CLTOKEN_(\d+)__/g, function (_, n) { return savedC[parseInt(n, 10)]; });
+        };
+
+        var standaloneMatch = el.tagName === 'P'
+          ? htmlC.trim().match(/^\[(tip|hint|warning|note|info)\]([\s\S]+?)\[\/\1\]$/i)
+          : null;
+        if (standaloneMatch) {
+          var kindS = standaloneMatch[1].toLowerCase();
+          var metaS = CALLOUT_META[kindS];
+          if (metaS) {
+            var standaloneBox = document.createElement('div');
+            standaloneBox.className = 'term-callout-block term-callout-' + metaS.cls;
+            standaloneBox.innerHTML =
+              buildCalloutHeaderHtml(metaS) +
+              '<div class="term-callout-text">' + restoreTokens(standaloneMatch[2].trim()) + '</div>';
+            el.replaceWith(standaloneBox);
+            return;
+          }
+        }
+
+        var replacedC = htmlC.replace(/\[(tip|hint|warning|note|info)\]([\s\S]+?)\[\/\1\]/gi, function (_, kindRaw, innerHtml) {
           var kind = kindRaw.toLowerCase();
           var meta = CALLOUT_META[kind];
           if (!meta) return innerHtml;
-          return '<span class="term-callout-inline term-callout-' + kind + '">' +
-            buildCalloutIconHtml(meta) +
-            '<span class="term-callout-text">' + innerHtml + '</span>' +
+          return '<span class="term-callout-inline term-callout-' + meta.cls + '">' +
+            buildCalloutHeaderHtml(meta) +
+            '<span class="term-callout-text">' + innerHtml.trim() + '</span>' +
           '</span>';
         });
 
         if (replacedC !== tmpC.innerHTML) {
-          el.innerHTML = replacedC.replace(/__CLTOKEN_(\d+)__/g, function (_, n) { return savedC[parseInt(n, 10)]; });
+          el.innerHTML = restoreTokens(replacedC);
         }
       });
 

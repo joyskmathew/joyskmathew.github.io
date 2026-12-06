@@ -194,8 +194,8 @@ content:
       - name: duration
         label: Time to Complete
         type: string
-        default: "5 min"
-        description: "Estimated time to complete (e.g. 5 min)"
+        default: "5 mins"
+        description: "Estimated time to complete (e.g. 5 mins)"
 
       - name: image
         label: Preview Image
@@ -303,8 +303,8 @@ content:
       - name: duration
         label: Time to Complete
         type: string
-        default: "5 min"
-        description: "Estimated time to complete (e.g. 5 min)"
+        default: "5 mins"
+        description: "Estimated time to complete (e.g. 5 mins)"
 
       - name: image
         label: Preview Image

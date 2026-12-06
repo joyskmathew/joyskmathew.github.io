@@ -64,8 +64,22 @@
     {% assign read_mins = post_words | divided_by: 180 %}
     {% unless read_mins > 0 %}{% assign read_mins = 1 %}{% endunless %}
     {% assign display_duration = item.duration %}
-    {% if display_duration == nil or display_duration == "" %}
-      {% assign display_duration = read_mins | append: " min read" %}
+    {% if item_kind == "post" %}
+      {% if read_mins == 1 %}
+        {% assign display_duration = "1 min to read" %}
+      {% else %}
+        {% assign display_duration = read_mins | append: " mins to read" %}
+      {% endif %}
+    {% else %}
+      {% assign dur_raw = display_duration | default: "3 mins" | replace: "to complete", "" | replace: "complete", "" | strip %}
+      {% assign dur_num = dur_raw | split: " " | first | plus: 0 %}
+      {% if dur_raw == "1 min" %}
+        {% assign display_duration = "1 min to complete" %}
+      {% elsif dur_num > 1 and dur_raw contains "min" %}
+        {% assign display_duration = dur_num | append: " mins to complete" %}
+      {% else %}
+        {% assign display_duration = dur_raw | append: " to complete" %}
+      {% endif %}
     {% endif %}
     {% capture extra_search %}{% if item_kind == "flashcard" %}{% for c in item.cards %}{{ c.front }} {{ c.back }} {% endfor %}{{ item.content | strip_html | normalize_whitespace }}{% elsif item_kind == "quiz" %}{% for q in item.questions %}{{ q.question }} {% for o in q.options %}{{ o.text | default: o }} {{ o.explanation }} {% endfor %}{% endfor %}{{ item.content | strip_html | normalize_whitespace }}{% endif %}{% endcapture %}
     {

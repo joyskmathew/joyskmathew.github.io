@@ -79,8 +79,17 @@ layout: default
           </em>
         </span>
         <div>
+          {% assign dur_raw = page.duration | default: '3 mins' | replace: 'to complete', '' | replace: 'complete', '' | strip %}
+          {% assign dur_num = dur_raw | split: ' ' | first | plus: 0 %}
+          {% if dur_raw == '1 min' %}
+            {% assign dur_label = '1 min' %}
+          {% elsif dur_num > 1 and dur_raw contains 'min' %}
+            {% assign dur_label = dur_num | append: ' mins' %}
+          {% else %}
+            {% assign dur_label = dur_raw %}
+          {% endif %}
           <span class="readtime" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Estimated completion time">
-            <em>{{ page.duration | default: '3 min' }}</em> complete
+            <em>{{ dur_label }}</em> to complete
           </span>
         </div>
       </div>

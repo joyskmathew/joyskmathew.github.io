@@ -9,6 +9,16 @@
       .replace(/"/g, '&quot;');
   }
 
+  function markStudyCompleted() {
+    if (window.CyNj4xReadTracker) {
+      window.CyNj4xReadTracker.markRead(window.location.pathname);
+    }
+  }
+
+  function isStudyCompleted() {
+    return Boolean(window.CyNj4xReadTracker && window.CyNj4xReadTracker.isRead(window.location.pathname));
+  }
+
   function initFlashcardDeck(payload) {
     var root = document.getElementById('study-player-root');
     if (!root) return;
@@ -21,12 +31,25 @@
 
     var state = {
       idx: 0,
-      flipped: false
+      flipped: false,
+      visited: { 0: true },
+      flippedMap: {}
     };
 
+    function checkDeckCompleted() {
+      var visitedAll = Object.keys(state.visited).length >= cards.length;
+      if (visitedAll && (cards.length > 1 || state.flippedMap[0])) {
+        markStudyCompleted();
+      }
+    }
+
     function render() {
+      state.visited[state.idx] = true;
+      checkDeckCompleted();
+
       var card = cards[state.idx];
       var pct = Math.round(((state.idx + 1) / cards.length) * 100);
+      var completed = isStudyCompleted();
 
       root.innerHTML = '';
 
@@ -36,7 +59,9 @@
       progWrap.innerHTML =
         '<div class="study-progress-meta">' +
           '<span>Card <strong>' + (state.idx + 1) + '</strong> of <strong>' + cards.length + '</strong></span>' +
-          '<span>' + pct + '%</span>' +
+          (completed
+            ? '<span class="study-progress-done"><i class="fas fa-check"></i> Completed</span>'
+            : '<span>' + pct + '%</span>') +
         '</div>' +
         '<div class="study-progress-track"><div class="study-progress-fill" style="width:' + pct + '%"></div></div>';
       root.appendChild(progWrap);
@@ -63,10 +88,16 @@
           '</div>' +
         '</div>';
 
-      cardBtn.addEventListener('click', function () {
+      function handleFlip() {
         state.flipped = !state.flipped;
+        state.flippedMap[state.idx] = true;
         cardBtn.classList.toggle('is-flipped', state.flipped);
-      });
+        var wasCompleted = isStudyCompleted();
+        checkDeckCompleted();
+        if (!wasCompleted && isStudyCompleted()) render();
+      }
+
+      cardBtn.addEventListener('click', handleFlip);
 
       stage.appendChild(cardBtn);
       root.appendChild(stage);
@@ -92,10 +123,7 @@
       flipBtn.type = 'button';
       flipBtn.className = 'study-btn study-btn-primary';
       flipBtn.innerHTML = '<i class="fas fa-rotate"></i> Flip';
-      flipBtn.addEventListener('click', function () {
-        state.flipped = !state.flipped;
-        cardBtn.classList.toggle('is-flipped', state.flipped);
-      });
+      flipBtn.addEventListener('click', handleFlip);
 
       var nextBtn = document.createElement('button');
       nextBtn.type = 'button';
@@ -174,6 +202,26 @@
       var pickMap = getPickSet(state.idx);
       var isRevealed = Boolean(state.revealed[state.idx]);
 
+      function isAllCorrectPicked() {
+        var hasCorrectOpt = q.options.some(function (o) { return Boolean(o.is_correct); });
+        if (!hasCorrectOpt) {
+          return Object.keys(pickMap).some(function (k) { return Boolean(pickMap[k]); });
+        }
+        return q.options.every(function (o, idx) {
+          return !o.is_correct || Boolean(pickMap[idx]);
+        });
+      }
+
+      if (q.multiple && !isRevealed && isAllCorrectPicked()) {
+        state.revealed[state.idx] = true;
+        isRevealed = true;
+      }
+
+      if (questions.every(function (_, qIdx) { return Boolean(state.revealed[qIdx]); })) {
+        markStudyCompleted();
+      }
+      var completed = isStudyCompleted();
+
       root.innerHTML = '';
 
       /* Progress bar */
@@ -182,7 +230,9 @@
       progWrap.innerHTML =
         '<div class="study-progress-meta">' +
           '<span>Question <strong>' + (state.idx + 1) + '</strong> of <strong>' + questions.length + '</strong></span>' +
-          '<span class="study-progress-mode">' + (q.multiple ? 'Select all that apply' : 'Single choice') + '</span>' +
+          (completed
+            ? '<span class="study-progress-done"><i class="fas fa-check"></i> Completed</span>'
+            : '<span class="study-progress-mode">' + (q.multiple ? 'Select all that apply' : 'Single choice') + '</span>') +
         '</div>' +
         '<div class="study-progress-track"><div class="study-progress-fill" style="width:' + pct + '%"></div></div>';
       root.appendChild(progWrap);
@@ -198,21 +248,6 @@
 
       var optsEl = document.createElement('div');
       optsEl.className = 'study-quiz-options';
-
-      function isAllCorrectPicked() {
-        var hasCorrectOpt = q.options.some(function (o) { return Boolean(o.is_correct); });
-        if (!hasCorrectOpt) {
-          return Object.keys(pickMap).some(function (k) { return Boolean(pickMap[k]); });
-        }
-        return q.options.every(function (o, idx) {
-          return !o.is_correct || Boolean(pickMap[idx]);
-        });
-      }
-
-      if (q.multiple && !isRevealed && isAllCorrectPicked()) {
-        state.revealed[state.idx] = true;
-        isRevealed = true;
-      }
 
       q.options.forEach(function (opt, i) {
         var btn = document.createElement('button');

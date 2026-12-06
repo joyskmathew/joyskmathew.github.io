@@ -78,7 +78,7 @@ layout: default
           {% assign mins = words | divided_by: 180 %}
           {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
           <span class="readtime" title="{{ words }} words">
-            <em>{{ mins }} min</em> read
+            <em>{{ mins }} {% if mins == 1 %}min{% else %}mins{% endif %}</em> to read
           </span>
         </div>
       </div>
