@@ -402,57 +402,6 @@
     }
   }
 
-  function movePostTaxonomyToHeader() {
-    try {
-      var article = document.querySelector('article:not(.card-wrapper):not(.term-search-card):not(.study-article)');
-      if (!article) return;
-      var header = article.querySelector(':scope > header');
-      var tail = article.querySelector('.post-tail-wrapper');
-      if (!header || !tail || tail.getAttribute('data-taxonomy-moved')) return;
-      tail.setAttribute('data-taxonomy-moved', '1');
-
-      var h1 = header.querySelector('h1');
-      var desc = header.querySelector('.post-desc');
-      var headerMeta = header.querySelector('.post-meta');
-
-      /* Move category pills ONLY above the post title */
-      var catLinks = Array.prototype.slice.call(tail.querySelectorAll('.post-meta a'));
-      if (catLinks.length && h1 && !header.querySelector('.header-categories')) {
-        var catBox = document.createElement('div');
-        catBox.className = 'header-categories';
-        catLinks.forEach(function (a) {
-          var pill = document.createElement('a');
-          pill.href = a.getAttribute('href');
-          pill.className = 'header-cat-pill';
-          pill.innerHTML = '<i class="far fa-folder fa-fw" aria-hidden="true"></i>';
-          pill.appendChild(document.createTextNode(a.textContent.trim()));
-          catBox.appendChild(pill);
-        });
-        header.insertBefore(catBox, h1);
-      }
-
-      /* Move tag pills below description, above the dotted divider line (.post-meta) */
-      var tagLinks = Array.prototype.slice.call(tail.querySelectorAll('.post-tags .post-tag'));
-      if (tagLinks.length && !header.querySelector('.header-tags')) {
-        var tagBox = document.createElement('div');
-        tagBox.className = 'header-tags';
-        tagLinks.forEach(function (t) {
-          var pill = document.createElement('a');
-          pill.href = t.getAttribute('href');
-          pill.className = 'header-tag-pill';
-          pill.textContent = '#' + t.textContent.trim();
-          tagBox.appendChild(pill);
-        });
-        if (headerMeta) header.insertBefore(tagBox, headerMeta);
-        else if (desc) desc.insertAdjacentElement('afterend', tagBox);
-        else if (h1) h1.insertAdjacentElement('afterend', tagBox);
-        else header.appendChild(tagBox);
-      }
-    } catch (e) {
-      console.error('Header taxonomy move error:', e);
-    }
-  }
-
   function copyTextWithFallback(text) {
     if (navigator.clipboard && window.isSecureContext) {
       return navigator.clipboard.writeText(text).catch(function () {
@@ -544,18 +493,15 @@
   if (document.readyState !== 'loading') {
     initCodeBlocks();
     renderSpoilersAndUnderlines();
-    movePostTaxonomyToHeader();
   } else {
     document.addEventListener('DOMContentLoaded', function () {
       initCodeBlocks();
       renderSpoilersAndUnderlines();
-      movePostTaxonomyToHeader();
     });
   }
   window.addEventListener('load', function () {
     initCodeBlocks();
     renderSpoilersAndUnderlines();
-    movePostTaxonomyToHeader();
   });
 })();
 

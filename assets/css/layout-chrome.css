@@ -126,10 +126,6 @@
   overflow: hidden !important;
 }
 
-#sidebar ul.nav {
-  display: none !important;
-}
-
 #sidebar-categories-box {
   display: flex;
   flex-direction: column;
@@ -620,8 +616,6 @@ article header p.post-desc {
     margin-right: 0 !important;
     --bs-gutter-x: 0 !important;
   }
-
-  #panel-wrapper { display: none !important; }
 
   #main-wrapper > .container > .row > main,
   #main-wrapper > .container > .row > #tail-wrapper,

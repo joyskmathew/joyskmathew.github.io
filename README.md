@@ -19,7 +19,7 @@ Personal cybersecurity knowledge base, SOC triage write-ups, interactive flashca
 ├── _flashcards/         # Interactive flashcard decks
 ├── _quizzes/            # Single & multi-select quizzes
 ├── _tabs/               # Standalone pages (About, Archives, Categories, Tags)
-├── _includes/           # Custom head, topbar, search loader, site data
+├── _includes/           # Custom head, topbar, sidebar, search results, site data
 ├── _layouts/            # Flashcard and quiz page layouts
 ├── _plugins/            # Slug normalization and last-modified hooks
 ├── assets/              # Stylesheets, client scripts, media, 404 terminal page

@@ -106,8 +106,7 @@ article:not(.card-wrapper) .content h2,
 article:not(.card-wrapper) .content h3,
 article:not(.card-wrapper) .content h4,
 article:not(.card-wrapper) .content h5,
-article:not(.card-wrapper) .content h6,
-#related-posts h3 {
+article:not(.card-wrapper) .content h6 {
   color: var(--t-accent) !important;
 }
 
@@ -518,7 +517,7 @@ article:not(.card-wrapper) .content figure.highlight .highlight pre {
   border: none !important;
   font-size: 0.875rem !important;
   line-height: 1.55 !important;
-  color: var(--t-text-strong) !important;
+  color: var(--t-accent) !important;
   overflow: visible !important;
   white-space: pre !important;
 }
@@ -787,22 +786,9 @@ article header .post-meta .readtime em {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-#related-posts .card:hover,
-#related-posts .card:active {
-  border-color: var(--t-accent) !important;
-  box-shadow: 0 0 12px var(--t-accent-glow) !important;
-}
-
-#related-posts .card .card-body .text-muted,
-#related-posts .card .card-body time,
-#related-posts .card .card-body em {
-  font-size: 0.85rem !important;
-}
-
 a:hover,
 #breadcrumb a,
-.post-meta a,
-.post-tail-wrapper .post-meta a {
+.post-meta a {
   color: var(--t-accent) !important;
 }
 
@@ -867,82 +853,8 @@ article:not(.card-wrapper) .content > :last-child {
   margin-bottom: 0 !important;
 }
 
-.post-tail-wrapper .post-meta {
-  display: flex !important;
-  flex-wrap: wrap !important;
-  align-items: center !important;
-  gap: 0.45rem !important;
-  margin-top: 0 !important;
-  margin-bottom: 0.65rem !important;
-  font-size: 1.02rem !important;
-  line-height: 1.7 !important;
-}
-
-.post-tail-wrapper .post-meta a {
-  display: inline-flex !important;
-  align-items: center !important;
-  font-size: 0.92rem !important;
-  padding: 0.24rem 0.7rem !important;
-  line-height: 1.45 !important;
-  border-radius: 6px !important;
-  background-color: var(--t-tag-bg) !important;
-  border: 1px solid var(--t-tag-border) !important;
-  border-bottom: 1px solid var(--t-tag-border) !important;
-  text-decoration: none !important;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-}
-
-.post-tail-wrapper .post-meta a:hover,
-.post-tail-wrapper .post-meta a:active,
-.post-tail-wrapper .post-meta a:not([class]):hover,
-.post-tail-wrapper .post-meta a:not([class]):active {
-  color: var(--t-accent-hover) !important;
-  border-color: var(--t-accent) !important;
-  border-bottom-color: var(--t-accent) !important;
-  background-color: var(--t-accent-soft) !important;
-}
-
-.post-tail-wrapper .post-meta i,
-.post-tail-wrapper .post-tags i {
-  font-size: 1rem !important;
-}
-
-.post-tail-wrapper .post-tags {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
-  padding-bottom: 0 !important;
-  border-bottom: none !important;
-  font-size: 0.98rem !important;
-}
-
-.post-tail-wrapper .post-tags .post-tag {
-  display: inline-flex !important;
-  align-items: center !important;
-  font-size: 0.92rem !important;
-  padding: 0.24rem 0.7rem !important;
-  line-height: 1.45 !important;
-  border-radius: 6px !important;
-  color: var(--t-accent) !important;
-  background-color: var(--t-tag-bg) !important;
-  border: 1px solid var(--t-tag-border) !important;
-  text-decoration: none !important;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
-}
-
-.post-tail-wrapper .post-tags .post-tag:hover {
-  border-color: var(--t-accent) !important;
-  background-color: var(--t-accent-soft) !important;
-  color: var(--t-accent-hover) !important;
-}
-
-.post-tail-wrapper .post-tags .post-tag::before {
-  content: "#";
-}
-
 #main-wrapper:has(.post-tail-wrapper) #tail-wrapper,
-#main-wrapper:has(.post-tail-wrapper) #tail-wrapper > :first-child,
-#related-posts,
-#related-posts > h3 {
+#main-wrapper:has(.post-tail-wrapper) #tail-wrapper > :first-child {
   margin-top: 0 !important;
   padding-top: 0 !important;
 }

@@ -10,19 +10,16 @@
         {% include topbar.html lang=site.lang %}
 
         <div class="row flex-grow-1" id="main-row">
-          <main aria-label="Main Content" class="col-12 col-lg-11 col-xl-9 px-md-4">
+          <main aria-label="Main Content" class="col-12 px-md-4">
             {{ content }}
           </main>
-
-          <aside aria-label="Panel" id="panel-wrapper" class="col-xl-3 ps-2 text-muted"></aside>
         </div>
 
         <div class="row" id="tail-row">
-          <div id="tail-wrapper" class="col-12 col-lg-11 col-xl-9 px-md-4">
+          <div id="tail-wrapper" class="col-12 px-md-4">
             {% if page.layout == 'post' %}
               {% include post-nav.html %}
             {% endif %}
-            {% include footer.html %}
           </div>
         </div>
 
