@@ -1,0 +1,12 @@
+---
+layout: default
+---
+
+<article class="px-1">
+  {% if page.dynamic_title != false %}
+    <h1 class="dynamic-title">{{ page.title }}</h1>
+  {% endif %}
+  <div class="content">
+    {{ content }}
+  </div>
+</article>

@@ -1,0 +1,47 @@
+<!-- Compact post list paginator (prev / current/total / next). -->
+
+<nav aria-label="Page Navigation">
+  <ul class="pagination align-items-center mt-4 mb-0">
+    <!-- left arrow -->
+    <li class="page-item {% unless paginator.previous_page %}disabled{% endunless %}">
+      {% if paginator.previous_page %}
+        <a
+          class="page-link"
+          href="{{ paginator.previous_page_path | relative_url }}"
+          aria-label="previous-page"
+        >
+          <i class="fas fa-angle-left"></i>
+        </a>
+      {% else %}
+        <span class="page-link" aria-disabled="true" aria-label="previous-page">
+          <i class="fas fa-angle-left"></i>
+        </span>
+      {% endif %}
+    </li>
+
+    <!-- compact page index (current/total) -->
+    <li class="page-index" aria-current="page">
+      <span class="page-index-current">{{ paginator.page }}</span>
+      <span class="page-index-sep">/</span>
+      <span class="page-index-total">{{ paginator.total_pages }}</span>
+    </li>
+
+    <!-- right arrow -->
+    <li class="page-item {% unless paginator.next_page_path %}disabled{% endunless %}">
+      {% if paginator.next_page_path %}
+        <a
+          class="page-link"
+          href="{{ paginator.next_page_path | relative_url }}"
+          aria-label="next-page"
+        >
+          <i class="fas fa-angle-right"></i>
+        </a>
+      {% else %}
+        <span class="page-link" aria-disabled="true" aria-label="next-page">
+          <i class="fas fa-angle-right"></i>
+        </span>
+      {% endif %}
+    </li>
+  </ul>
+</nav>
+<!-- .pagination -->

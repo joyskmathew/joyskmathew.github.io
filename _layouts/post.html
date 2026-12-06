@@ -1,0 +1,101 @@
+---
+layout: default
+---
+
+<article class="px-1" data-toc="{{ page.toc | default: true }}">
+  <header>
+    {% if page.categories.size > 0 %}
+      <div class="header-categories">
+        {% for cat in page.categories %}
+          {% assign cat_slug = cat | slugify | url_encode %}
+          <a href="{{ '/categories/' | append: cat_slug | append: '/' | relative_url }}" class="header-cat-pill">
+            <i class="far fa-folder fa-fw" aria-hidden="true"></i>{{ cat }}
+          </a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <h1 data-toc-skip>{{ page.title }}</h1>
+
+    {% if page.description %}
+      <p class="post-desc fw-light mb-4">{{ page.description }}</p>
+    {% endif %}
+
+    {% if page.tags.size > 0 %}
+      <div class="header-tags">
+        {% for tg in page.tags %}
+          {% assign tg_slug = tg | slugify | url_encode %}
+          <a href="{{ '/tags/' | append: tg_slug | append: '/' | relative_url }}" class="header-tag-pill">#{{ tg }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    <div class="post-meta text-muted">
+      <span>
+        Posted
+        <time data-ts="{{ page.date | date: '%s' }}" data-df="ll">{{ page.date | date: "%b %-d, %Y" }}</time>
+      </span>
+
+      {% if page.last_modified_at %}
+        {% assign mod_ts = page.last_modified_at | date: '%s' | plus: 0 %}
+        {% assign pub_ts = page.date | date: '%s' | plus: 0 %}
+        {% if mod_ts > pub_ts %}
+          <span>
+            Updated
+            <time data-ts="{{ page.last_modified_at | date: '%s' }}" data-df="ll">{{ page.last_modified_at | date: "%b %-d, %Y" }}</time>
+          </span>
+        {% endif %}
+      {% endif %}
+
+      {% if page.image %}
+        {% assign src = page.image.path | default: page.image %}
+        {% unless src contains '://' %}
+          {% assign src = src | relative_url %}
+        {% endunless %}
+        {% assign alt = page.image.alt | xml_escape | default: page.title | escape %}
+
+        <div class="mt-3 mb-3">
+          <a href="{{ src }}" class="popup img-link preview-img shimmer">
+            <img src="{{ src }}" alt="{{ alt }}" loading="lazy">
+          </a>
+        </div>
+      {% endif %}
+
+      <div class="d-flex justify-content-between">
+        <span>
+          By
+          <em>
+            {% if site.social.links and site.social.links.size > 0 %}
+              <a href="{{ site.social.links[0] }}">{{ site.social.name | default: '0xCyNj4X' }}</a>
+            {% else %}
+              {{ site.social.name | default: '0xCyNj4X' }}
+            {% endif %}
+          </em>
+        </span>
+
+        <div>
+          {% assign words = content | strip_html | number_of_words %}
+          {% assign mins = words | divided_by: 180 %}
+          {% if mins < 1 %}{% assign mins = 1 %}{% endif %}
+          <span class="readtime" title="{{ words }} words">
+            <em>{{ mins }} min</em> read
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="content">
+    {{ content }}
+  </div>
+
+  <dialog id="toc-popup" class="p-0 border-0">
+    <div class="header">
+      <div class="label">Terminal</div>
+      <button id="toc-popup-close" type="button" class="btn-close" aria-label="Close"></button>
+    </div>
+    <div id="toc-popup-content" class="border-top"></div>
+  </dialog>
+
+  <div class="post-tail-wrapper d-none" aria-hidden="true"></div>
+</article>

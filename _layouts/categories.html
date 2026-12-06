@@ -1,0 +1,14 @@
+---
+layout: page
+---
+
+<div id="categories" class="list-unstyled">
+  {% for cat in site.categories %}
+    {% assign cat_name = cat | first %}
+    {% assign cat_slug = cat_name | slugify | url_encode %}
+    <div class="mb-2">
+      <a href="{{ '/categories/' | append: cat_slug | append: '/' | relative_url }}">{{ cat_name }}</a>
+      <span class="text-muted">({{ cat[1].size }})</span>
+    </div>
+  {% endfor %}
+</div>

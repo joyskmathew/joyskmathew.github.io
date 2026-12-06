@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'en' }}">
+  {% include head.html %}
+
+  <body>
+    {% include sidebar.html %}
+
+    <div id="main-wrapper" class="d-flex justify-content-center">
+      <div class="container d-flex flex-column px-xxl-5">
+        {% include topbar.html lang=site.lang %}
+
+        <div class="row flex-grow-1" id="main-row">
+          <main aria-label="Main Content" class="col-12 col-lg-11 col-xl-9 px-md-4">
+            {{ content }}
+          </main>
+
+          <aside aria-label="Panel" id="panel-wrapper" class="col-xl-3 ps-2 text-muted"></aside>
+        </div>
+
+        <div class="row" id="tail-row">
+          <div id="tail-wrapper" class="col-12 col-lg-11 col-xl-9 px-md-4">
+            {% if page.layout == 'post' %}
+              {% include post-nav.html %}
+            {% endif %}
+            {% include footer.html %}
+          </div>
+        </div>
+
+        {% include search-results.html %}
+      </div>
+    </div>
+
+    <aside aria-label="Scroll to Top">
+      <button id="back-to-top" type="button" class="btn btn-lg btn-box-shadow" aria-label="Back to Top">
+        <i class="fas fa-angle-up"></i>
+      </button>
+    </aside>
+
+    <div id="mask" class="d-none position-fixed w-100 h-100 z-1"></div>
+  </body>
+</html>

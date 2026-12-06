@@ -1,0 +1,21 @@
+tabs:
+  home: Home
+  categories: Categories
+  tags: Tags
+  archives: Archives
+  about: whoami
+
+search:
+  hint: Search
+  cancel: Cancel
+
+layout:
+  post: Write-Up
+  page: Page
+  category: Category
+  tag: Tag
+  archives: Archives
+  categories: Categories
+  tags: Tags
+  flashcard: Flashcard
+  quiz: Quiz

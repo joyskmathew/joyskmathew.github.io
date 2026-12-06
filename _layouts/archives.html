@@ -1,0 +1,14 @@
+---
+layout: page
+---
+
+<div id="archives">
+  <ul class="list-unstyled">
+    {% for post in site.posts %}
+      <li class="mb-2">
+        <span class="text-muted me-2">{{ post.date | date: "%Y-%m-%d" }}</span>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>

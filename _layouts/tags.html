@@ -1,0 +1,13 @@
+---
+layout: page
+---
+
+<div id="tags" class="d-flex flex-wrap gap-2">
+  {% for tg in site.tags %}
+    {% assign tg_name = tg | first %}
+    {% assign tg_slug = tg_name | slugify | url_encode %}
+    <a class="post-tag" href="{{ '/tags/' | append: tg_slug | append: '/' | relative_url }}">
+      #{{ tg_name }} ({{ tg[1].size }})
+    </a>
+  {% endfor %}
+</div>

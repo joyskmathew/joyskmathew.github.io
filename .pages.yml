@@ -1,0 +1,397 @@
+media:
+  - name: images
+    label: Post Images
+    input: assets/img/posts
+    output: /assets/img/posts
+    extensions: [png, jpg, jpeg, webp, gif, svg]
+
+content:
+  - name: write-ups
+    label: Blog Posts
+    type: collection
+    path: _posts
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{fields.title}.md"
+    view:
+      fields: [title, date, categories, pin]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+
+      - name: date
+        label: Publish Date
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd HH:mm:ss"
+
+      - name: categories
+        label: Categories
+        type: select
+        description: "Select existing categories or type a new one (up to 2)"
+        options:
+          multiple: true
+          creatable: true
+          max: 2
+          values:
+            - Testing
+            - Testing 2
+            - Testing 3
+            - Testing 4 Testing 4 Testing 4
+            - Testing 6
+            - Testing 7
+            - Testing 8
+            - Testing 9
+            - Testing 10
+            - Testing 11
+            - Testing 12
+            - Testing 13
+            - Testing 14
+            - Testing 15
+            - Testing 16
+            - Testing 17
+            - Testing 18
+            - Testing 19
+            - Testing 20
+
+      - name: tags
+        label: Tags
+        type: select
+        description: "Select existing tags to avoid duplicates, or type to add a new tag"
+        options:
+          multiple: true
+          creatable: true
+          values:
+            - Are you sure?
+            - Hello
+            - Hello My Dear
+            - Play Time
+            - Test
+            - Test Book
+            - World
+
+      - name: description
+        label: Summary / Description
+        type: text
+        description: "Short preview shown on the homepage and in search results"
+
+      - name: image
+        label: Preview Image
+        type: object
+        fields:
+          - name: path
+            label: Image
+            type: image
+            options:
+              media: images
+          - name: alt
+            label: Caption (Alt Text)
+            type: string
+            description: "Displayed as the caption below the header image"
+
+      - name: pin
+        label: Pin to Top
+        type: boolean
+        default: false
+
+      - name: math
+        label: Enable Math (MathJax)
+        type: boolean
+        default: false
+
+      - name: mermaid
+        label: Enable Mermaid Diagrams
+        type: boolean
+        default: false
+
+      - name: body
+        label: Content
+        type: rich-text
+        description: "Type / to insert a Checklist, Spoiler, or Inline Callout ([tip]..[/tip], [warning]..[/warning], [note]..[/note])."
+        options:
+          media: images
+          snippets:
+            - label: "☑️ Checklist"
+              source: "[ ] "
+            - label: "👁️ Inline Spoiler"
+              source: "%%hidden text%%"
+            - label: "📦 Spoiler Block"
+              source: |
+                %%
+                Hidden content (supports multiple lines, paragraphs, lists, and images).
+                %%
+            - label: "💡 Inline Tip"
+              source: "[tip]Helpful tip here[/tip]"
+            - label: "⚠️ Inline Warning"
+              source: "[warning]Important warning here[/warning]"
+            - label: "📝 Inline Note"
+              source: "[note]Key note here[/note]"
+
+  - name: flashcards
+    label: Flashcards
+    type: collection
+    path: _flashcards
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{fields.title}.md"
+    view:
+      fields: [title, date, categories, pin]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+
+      - name: date
+        label: Publish Date
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd HH:mm:ss"
+
+      - name: categories
+        label: Categories
+        type: select
+        options:
+          multiple: true
+          creatable: true
+          max: 2
+          values:
+            - SOC Operations
+            - Network Security
+            - Incident Response
+            - Malware Analysis
+            - Testing
+
+      - name: tags
+        label: Tags
+        type: select
+        options:
+          multiple: true
+          creatable: true
+          values:
+            - Ports
+            - Protocols
+            - Blue Team
+            - Phishing
+            - SIEM
+            - Logs
+
+      - name: description
+        label: Summary / Description
+        type: text
+        description: "Short preview shown in the blog feed and search results"
+
+      - name: duration
+        label: Time to Complete
+        type: string
+        default: "5 min"
+        description: "Estimated time to complete (e.g. 5 min)"
+
+      - name: image
+        label: Preview Image
+        type: object
+        fields:
+          - name: path
+            label: Image
+            type: image
+            options:
+              media: images
+          - name: alt
+            label: Caption (Alt Text)
+            type: string
+
+      - name: pin
+        label: Pin to Top
+        type: boolean
+        default: false
+
+      - name: cards
+        label: Flashcards
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{index}. {front}"
+        fields:
+          - name: front
+            label: Front (Question)
+            type: text
+            required: true
+          - name: back
+            label: Back (Answer)
+            type: text
+            required: true
+
+      - name: body
+        label: Additional Notes (Optional)
+        type: rich-text
+        options:
+          media: images
+          snippets:
+            - label: Checklist
+              source: "[ ] "
+            - label: Inline Spoiler
+              source: "%%hidden text%%"
+
+  - name: quizzes
+    label: Quizzes
+    type: collection
+    path: _quizzes
+    format: yaml-frontmatter
+    filename: "{year}-{month}-{day}-{fields.title}.md"
+    view:
+      fields: [title, date, categories, pin]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+
+      - name: date
+        label: Publish Date
+        type: date
+        required: true
+        options:
+          time: true
+          format: "yyyy-MM-dd HH:mm:ss"
+
+      - name: categories
+        label: Categories
+        type: select
+        options:
+          multiple: true
+          creatable: true
+          max: 2
+          values:
+            - SOC Operations
+            - Network Security
+            - Incident Response
+            - Malware Analysis
+            - Testing
+
+      - name: tags
+        label: Tags
+        type: select
+        options:
+          multiple: true
+          creatable: true
+          values:
+            - Phishing
+            - Logs
+            - SIEM
+            - Blue Team
+            - DFIR
+
+      - name: description
+        label: Summary / Description
+        type: text
+        description: "Short preview shown in the blog feed and search results"
+
+      - name: duration
+        label: Time to Complete
+        type: string
+        default: "5 min"
+        description: "Estimated time to complete (e.g. 5 min)"
+
+      - name: image
+        label: Preview Image
+        type: object
+        fields:
+          - name: path
+            label: Image
+            type: image
+            options:
+              media: images
+          - name: alt
+            label: Caption (Alt Text)
+            type: string
+
+      - name: pin
+        label: Pin to Top
+        type: boolean
+        default: false
+
+      - name: questions
+        label: Questions
+        type: object
+        list:
+          collapsible:
+            collapsed: false
+            summary: "{index}. {question}"
+        fields:
+          - name: question
+            label: Question
+            type: text
+            required: true
+          - name: multiple
+            label: Allow Multiple Answers? (Off = Single Answer, On = Multiple Answers)
+            type: boolean
+            default: false
+          - name: options
+            label: Answer Options
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{index}. {text}"
+            fields:
+              - name: text
+                label: Option Text
+                type: text
+                required: true
+              - name: is_correct
+                label: Correct Option?
+                type: boolean
+                default: false
+              - name: explanation
+                label: Explanation (Optional, shown inside this option)
+                type: text
+
+      - name: body
+        label: Additional Notes (Optional)
+        type: rich-text
+        options:
+          media: images
+          snippets:
+            - label: Checklist
+              source: "[ ] "
+            - label: Inline Spoiler
+              source: "%%hidden text%%"
+
+  - name: about
+    label: About Page
+    type: file
+    path: _tabs/about.md
+    format: yaml-frontmatter
+    fields:
+      - name: icon
+        label: Icon Class
+        type: string
+        default: fas fa-info-circle
+
+      - name: order
+        label: Tab Order
+        type: number
+        default: 4
+
+      - name: body
+        label: Content
+        type: rich-text
+        options:
+          media: images
+          snippets:
+            - label: Checklist
+              source: "[ ] "

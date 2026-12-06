@@ -1,0 +1,127 @@
+lang: en
+timezone:
+future: true
+
+# Site Identity & SEO Metadata
+title: 0xCyNj4X_Write-Ups
+tagline: SOC Analyst Intern @ Cybrot
+description: >-
+  Cybersecurity write-ups, SOC triage notes, interactive flashcards, and practical security drills by 0xCyNj4X.
+
+url: "https://joyskmathew.github.io"
+baseurl: ""
+
+github:
+  username: 0xCyNj4X
+
+twitter:
+  username:
+
+social:
+  name: 0xCyNj4X
+  email:
+  fediverse_handle:
+  links:
+    - /about/
+
+webmaster_verifications:
+  google:
+  bing:
+  alexa:
+  yandex:
+  baidu:
+  facebook:
+
+# Leave blank to follow system color scheme by default
+theme_mode:
+
+cdn:
+avatar: /assets/avatar.jpg
+social_preview_image:
+toc: true
+
+paginate: 5
+paginate_path: "/page:num"
+
+plugins:
+  - jekyll-paginate
+  - jekyll-archives
+  - jekyll-seo-tag
+  - jekyll-sitemap
+  - jekyll-include-cache
+
+kramdown:
+  footnote_backlink: "&#8617;&#xfe0e;"
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    span:
+      line_numbers: false
+    block:
+      line_numbers: true
+      start_line: 1
+
+collections:
+  tabs:
+    output: true
+    sort_by: order
+  flashcards:
+    output: true
+    permalink: /flashcards/:title/
+  quizzes:
+    output: true
+    permalink: /quizzes/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      toc: true
+      permalink: /write-ups/:title/
+  - scope:
+      path: ""
+      type: flashcards
+    values:
+      layout: flashcard
+      permalink: /flashcards/:title/
+  - scope:
+      path: ""
+      type: quizzes
+    values:
+      layout: quiz
+      permalink: /quizzes/:title/
+  - scope:
+      path: _drafts
+    values:
+      published: false
+  - scope:
+      path: ""
+      type: tabs
+    values:
+      layout: page
+      permalink: /:title/
+
+sass:
+  style: compressed
+
+exclude:
+  - "*.gem"
+  - "*.gemspec"
+  - docs
+  - tools
+  - README.md
+  - LICENSE
+  - purgecss.js
+  - "*.config.js"
+  - "package*.json"
+
+jekyll-archives:
+  enabled: [categories, tags]
+  layouts:
+    category: category
+    tag: tag
+  permalinks:
+    tag: /tags/:name/
+    category: /categories/:name/

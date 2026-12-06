@@ -1,0 +1,180 @@
+/* Standalone structural shell styles (replaces upstream gem layout stylesheet) */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--t-bg, #0a0d0c);
+  color: var(--t-text, #d1d5db);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sidebar */
+#sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 10050;
+  transform: translateX(-260px);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 850px) {
+  #sidebar {
+    z-index: 1020;
+    transform: translateX(0);
+  }
+}
+
+@media (min-width: 1650px) {
+  #sidebar {
+    width: 300px;
+  }
+}
+
+body[sidebar-display] #sidebar {
+  transform: translateX(0);
+}
+
+#mask {
+  position: fixed;
+  inset: 0;
+  z-index: 10040;
+  display: none;
+  background-color: rgba(0, 0, 0, 0.56);
+}
+
+body[sidebar-display] #mask {
+  display: block !important;
+}
+
+#avatar {
+  display: block;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--t-accent-border);
+  box-shadow: 0 0 18px var(--t-accent-glow);
+}
+
+#avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+#avatar:hover img {
+  transform: scale(1.04);
+}
+
+/* Main Content Wrapper */
+#main-wrapper {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin-left: 0;
+  display: flex;
+  justify-content: center;
+  background-color: var(--t-bg, #0a0d0c);
+}
+
+@media (min-width: 850px) {
+  #main-wrapper {
+    margin-left: 260px;
+  }
+}
+
+@media (min-width: 1650px) {
+  #main-wrapper {
+    margin-left: 300px;
+  }
+}
+
+#main-wrapper > .container {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+#topbar-wrapper {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+/* Mobile vs Desktop Topbar Controls */
+@media (max-width: 849.98px) {
+  #topbar search,
+  #topbar #search-cancel {
+    display: none;
+  }
+
+  #topbar search.d-flex {
+    display: flex !important;
+  }
+
+  #topbar #search-cancel.is-visible {
+    display: inline-flex !important;
+  }
+}
+
+@media (min-width: 850px) {
+  #sidebar-trigger,
+  #topbar-title,
+  #search-trigger,
+  #search-cancel {
+    display: none !important;
+  }
+}
+
+/* Post / card preview images */
+.preview-img {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.preview-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Back-to-top button visibility states (shape & ring styles in layout-chrome.css) */
+#back-to-top {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Search wrapper active state */
+#search-result-wrapper.d-none {
+  display: none !important;
+}
