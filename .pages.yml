@@ -511,10 +511,6 @@ content:
         label: Location
         type: string
 
-      - name: phone
-        label: Phone
-        type: string
-
       - name: email
         label: Email
         type: string
@@ -671,6 +667,10 @@ content:
           - name: period
             label: Date Period
             type: string
+          - name: highlights
+            label: Coursework / Focus Points (Optional)
+            type: string
+            list: true
 
       - name: body
         label: Additional Markdown Notes (Optional)

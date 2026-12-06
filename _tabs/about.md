@@ -8,7 +8,6 @@ full_name: Joys K Mathew
 role_title: "M.Sc. in Cybersecurity | SOC Analyst L1"
 availability: "Open to Relocation Across India · 24/7 Shifts · Immediate Joiner"
 location: "Kerala, India"
-phone: "+91 940052 8461"
 email: "joyskmathew@gmail.com"
 linkedin: "https://www.linkedin.com/in/joyskmathew"
 

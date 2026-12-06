@@ -1,405 +1,503 @@
-<div class="wp-root">
-  <!-- Clean Centered Hero Banner -->
-  <section class="wp-surface wp-hero" aria-label="Profile Overview">
-    {% if site.avatar and site.avatar != '' %}
-      {% capture avatar_url %}
-        {% if site.avatar contains '://' %}{{ site.avatar }}{% else %}{{ site.avatar | relative_url }}{% endif %}
-      {% endcapture %}
-      <div class="wp-avatar-wrap">
-        <img src="{{ avatar_url | strip }}" width="84" height="84" alt="{{ page.full_name | default: site.title }}" class="wp-avatar" loading="eager">
+<div class="tp-root">
+  <section class="tp-terminal" aria-label="Interactive Terminal Portfolio">
+    <!-- Terminal Window Chrome -->
+    <header class="tp-win-header">
+      <div class="tp-win-controls" aria-hidden="true">
+        <span class="tp-dot tp-dot-red"></span>
+        <span class="tp-dot tp-dot-amber"></span>
+        <span class="tp-dot tp-dot-green"></span>
       </div>
-    {% endif %}
-
-    {% if page.availability and page.availability != '' %}
-      <div class="wp-avail-badge wp-mono">
-        <span class="wp-pulse-dot" aria-hidden="true"></span>
-        <span>{{ page.availability }}</span>
-      </div>
-    {% endif %}
-
-    <h1 class="wp-name">{{ page.full_name | default: site.title }}</h1>
-
-    {% if page.role_title and page.role_title != '' %}
-      <p class="wp-role">{{ page.role_title }}</p>
-    {% endif %}
-
-    <div class="wp-action-row">
-      {% if page.email and page.email != '' %}
-        <a class="wp-btn wp-btn-primary wp-mono" href="mailto:{{ page.email }}">
-          <i class="fas fa-envelope" aria-hidden="true"></i>
-          <span>{{ page.email }}</span>
-        </a>
+      <div class="tp-win-title">0xCyNj4X@CyberSec:~/whoami</div>
+      {% if page.availability and page.availability != '' %}
+        <div class="tp-status-chip">
+          <span class="tp-pulse-dot" aria-hidden="true"></span>
+          <span>{{ page.availability }}</span>
+        </div>
       {% endif %}
+    </header>
 
-      {% if page.linkedin and page.linkedin != '' %}
-        {% if page.linkedin contains '://' %}
-          {% assign linkedin_href = page.linkedin %}
-        {% else %}
-          {% assign linkedin_href = page.linkedin | prepend: 'https://' %}
-        {% endif %}
-        {% assign linkedin_display = linkedin_href | remove: 'https://' | remove: 'http://' | remove: 'www.' %}
-        <a class="wp-btn wp-mono" href="{{ linkedin_href }}" target="_blank" rel="noopener noreferrer">
-          <i class="fab fa-linkedin" aria-hidden="true"></i>
-          <span>{{ linkedin_display }}</span>
-          <i class="fas fa-arrow-up-right-from-square wp-ext-icon" aria-hidden="true"></i>
-        </a>
-      {% endif %}
-
-      {% if page.phone and page.phone != '' %}
-        {% assign tel_clean = page.phone | remove: ' ' %}
-        <a class="wp-btn wp-mono" href="tel:{{ tel_clean }}">
-          <i class="fas fa-phone-alt" aria-hidden="true"></i>
-          <span>{{ page.phone }}</span>
-        </a>
-      {% endif %}
-
-      {% if page.location and page.location != '' %}
-        <span class="wp-btn is-static wp-mono">
-          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-          <span>{{ page.location }}</span>
-        </span>
-      {% endif %}
-    </div>
-
-    {% if page.projects.size > 0 or page.experience.size > 0 or page.certifications.size > 0 or page.trainings.size > 0 %}
-      <div class="wp-metrics-strip">
-        {% if page.projects and page.projects.size > 0 %}
-          <button type="button" class="wp-metric-item" data-wp-jump="projects">
-            <span class="wp-metric-num wp-mono">{{ page.projects.size }}</span>
-            <span class="wp-metric-label">Homelab Projects</span>
-          </button>
-        {% endif %}
-        {% if page.experience and page.experience.size > 0 %}
-          <button type="button" class="wp-metric-item" data-wp-jump="experience">
-            <span class="wp-metric-num wp-mono">{{ page.experience.size }}</span>
-            <span class="wp-metric-label">Experience Roles</span>
-          </button>
-        {% endif %}
-        {% if page.certifications and page.certifications.size > 0 %}
-          <button type="button" class="wp-metric-item" data-wp-jump="credentials">
-            <span class="wp-metric-num wp-mono">{{ page.certifications.size }}</span>
-            <span class="wp-metric-label">Certifications</span>
-          </button>
-        {% endif %}
-        {% if page.trainings and page.trainings.size > 0 %}
-          <button type="button" class="wp-metric-item" data-wp-jump="credentials">
-            <span class="wp-metric-num wp-mono">{{ page.trainings.size }}</span>
-            <span class="wp-metric-label">Hands-On Trainings</span>
-          </button>
-        {% endif %}
-      </div>
-    {% endif %}
-
-    {% if page.platforms and page.platforms.size > 0 %}
-      <div class="wp-platforms-bar" aria-label="Cybersecurity Platforms">
-        {% for platform in page.platforms %}
-          {% if platform.url and platform.url != '' %}
-            <a class="wp-platform-chip is-link wp-mono" href="{{ platform.url }}" target="_blank" rel="noopener noreferrer">
-              <span>{{ platform.name }}</span>
-              <i class="fas fa-arrow-up-right-from-square wp-ext-icon" aria-hidden="true"></i>
-            </a>
-          {% else %}
-            <span class="wp-platform-chip wp-mono">{{ platform.name }}</span>
-          {% endif %}
-        {% endfor %}
-      </div>
-    {% endif %}
-  </section>
-
-  <!-- Interactive Portfolio Tabs -->
-  <div class="wp-tabs-wrap">
-    <div class="wp-tablist" role="tablist" aria-label="Portfolio Sections">
-      <button type="button" class="wp-tab-btn is-active" role="tab" id="tab-btn-overview" aria-controls="panel-overview" aria-selected="true" data-wp-tab="overview">
-        <i class="fas fa-user-shield" aria-hidden="true"></i>
-        <span>Overview</span>
+    <!-- Terminal Window Tab Bar (Strictly scoped per section) -->
+    <nav class="tp-tablist" role="tablist" aria-label="Whoami Terminal Tabs">
+      <button type="button" class="tp-tab-btn is-active" role="tab" id="tp-tab-overview" aria-controls="tp-panel-overview" aria-selected="true" data-tp-tab="overview" data-tp-cmd="whoami" data-tp-mobile="whoami">
+        <span class="tp-tab-num">01</span>
+        <span>overview</span>
       </button>
 
+      {% if page.skills and page.skills.size > 0 %}
+        <button type="button" class="tp-tab-btn" role="tab" id="tp-tab-skills" aria-controls="tp-panel-skills" aria-selected="false" data-tp-tab="skills" data-tp-cmd="cat ~/whoami/skills.conf" data-tp-mobile="whoami/skills">
+          <span class="tp-tab-num">02</span>
+          <span>skills</span>
+        </button>
+      {% endif %}
+
       {% if page.projects and page.projects.size > 0 %}
-        <button type="button" class="wp-tab-btn" role="tab" id="tab-btn-projects" aria-controls="panel-projects" aria-selected="false" data-wp-tab="projects">
-          <i class="fas fa-flask" aria-hidden="true"></i>
-          <span>Projects</span>
-          <span class="wp-tab-count wp-mono">{{ page.projects.size }}</span>
+        <button type="button" class="tp-tab-btn" role="tab" id="tp-tab-projects" aria-controls="tp-panel-projects" aria-selected="false" data-tp-tab="projects" data-tp-cmd="ls -la ~/whoami/projects/" data-tp-mobile="whoami/projects">
+          <span class="tp-tab-num">03</span>
+          <span>projects</span>
         </button>
       {% endif %}
 
       {% if page.experience and page.experience.size > 0 %}
-        <button type="button" class="wp-tab-btn" role="tab" id="tab-btn-experience" aria-controls="panel-experience" aria-selected="false" data-wp-tab="experience">
-          <i class="fas fa-briefcase" aria-hidden="true"></i>
-          <span>Experience</span>
-          <span class="wp-tab-count wp-mono">{{ page.experience.size }}</span>
+        <button type="button" class="tp-tab-btn" role="tab" id="tp-tab-experience" aria-controls="tp-panel-experience" aria-selected="false" data-tp-tab="experience" data-tp-cmd="cat ~/whoami/experience.log" data-tp-mobile="whoami/experience">
+          <span class="tp-tab-num">04</span>
+          <span>experience</span>
         </button>
-      {% endif %}
-
-      {% if page.certifications.size > 0 or page.trainings.size > 0 or page.education.size > 0 %}
-        <button type="button" class="wp-tab-btn" role="tab" id="tab-btn-credentials" aria-controls="panel-credentials" aria-selected="false" data-wp-tab="credentials">
-          <i class="fas fa-award" aria-hidden="true"></i>
-          <span>Credentials</span>
-        </button>
-      {% endif %}
-    </div>
-
-    <!-- TAB 1: OVERVIEW -->
-    <section id="panel-overview" class="wp-tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-overview" data-wp-panel="overview">
-      {% if page.summary and page.summary != '' %}
-        <div class="wp-surface wp-about-card">
-          <div class="wp-panel-kicker wp-mono">SUMMARY</div>
-          <p class="wp-summary-text">{{ page.summary }}</p>
-        </div>
-      {% endif %}
-
-      {% if page.skills and page.skills.size > 0 %}
-        <div class="wp-subblock">
-          <div class="wp-block-header">
-            <h2 class="wp-block-title">Technical Arsenal</h2>
-            <span class="wp-block-meta wp-mono">{{ page.skills.size }} Domains</span>
-          </div>
-
-          <div class="wp-skills-grid">
-            {% for group in page.skills %}
-              <article class="wp-surface wp-skill-card">
-                <div class="wp-skill-head">
-                  <h3 class="wp-skill-title">{{ group.category }}</h3>
-                  {% if group.items %}
-                    <span class="wp-mini-count wp-mono">{{ group.items.size }}</span>
-                  {% endif %}
-                </div>
-                {% if group.items and group.items.size > 0 %}
-                  <ul class="wp-tag-list">
-                    {% for skill in group.items %}
-                      <li class="wp-tag wp-mono">{{ skill }}</li>
-                    {% endfor %}
-                  </ul>
-                {% endif %}
-              </article>
-            {% endfor %}
-          </div>
-        </div>
       {% endif %}
 
       {% if page.education and page.education.size > 0 %}
-        <div class="wp-subblock">
-          <div class="wp-block-header">
-            <h2 class="wp-block-title">Education</h2>
-            <span class="wp-block-meta wp-mono">Academic Background</span>
-          </div>
-
-          <div class="wp-edu-grid">
-            {% for edu in page.education %}
-              <article class="wp-surface wp-edu-card">
-                <div class="wp-edu-top">
-                  <div class="wp-edu-icon" aria-hidden="true">
-                    <i class="fas fa-graduation-cap"></i>
-                  </div>
-                  {% if edu.period and edu.period != '' %}
-                    <span class="wp-pill wp-mono">{{ edu.period }}</span>
-                  {% endif %}
-                </div>
-                <h3 class="wp-card-title">{{ edu.degree }}</h3>
-                <div class="wp-edu-meta">
-                  <span class="wp-edu-school">{{ edu.institution }}</span>
-                  {% if edu.location and edu.location != '' %}
-                    <span class="wp-edu-loc">
-                      <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                      <span>{{ edu.location }}</span>
-                    </span>
-                  {% endif %}
-                </div>
-              </article>
-            {% endfor %}
-          </div>
-        </div>
+        <button type="button" class="tp-tab-btn" role="tab" id="tp-tab-education" aria-controls="tp-panel-education" aria-selected="false" data-tp-tab="education" data-tp-cmd="cat ~/whoami/education.log" data-tp-mobile="whoami/education">
+          <span class="tp-tab-num">05</span>
+          <span>education</span>
+        </button>
       {% endif %}
 
-      {% assign stripped_content = content | strip %}
-      {% if stripped_content != '' %}
-        <div class="wp-surface content wp-extra-content">
-          {{ content }}
-        </div>
+      {% if page.certifications.size > 0 or page.trainings.size > 0 %}
+        <button type="button" class="tp-tab-btn" role="tab" id="tp-tab-credentials" aria-controls="tp-panel-credentials" aria-selected="false" data-tp-tab="credentials" data-tp-cmd="ls -la ~/whoami/credentials/" data-tp-mobile="whoami/creds">
+          <span class="tp-tab-num">06</span>
+          <span>credentials</span>
+        </button>
       {% endif %}
-    </section>
+    </nav>
 
-    <!-- TAB 2: PROJECTS -->
-    {% if page.projects and page.projects.size > 0 %}
-      <section id="panel-projects" class="wp-tab-panel" role="tabpanel" aria-labelledby="tab-btn-projects" data-wp-panel="projects" hidden>
-        <div class="wp-block-header">
-          <h2 class="wp-block-title">Cybersecurity Homelabs &amp; Builds</h2>
-          <span class="wp-block-meta wp-mono">{{ page.projects.size }} Featured Labs</span>
-        </div>
-
-        <div class="wp-projects-grid">
-          {% for project in page.projects %}
-            <article class="wp-surface wp-project-card">
-              <div class="wp-project-head">
-                <span class="wp-lab-tag wp-mono">LAB 0{{ forloop.index }}</span>
-                {% if project.badge_label and project.badge_label != '' %}
-                  {% if project.badge_url and project.badge_url != '' %}
-                    {% if project.badge_url contains '://' or project.badge_url contains '/' %}
-                      {% assign badge_href = project.badge_url %}
-                    {% else %}
-                      {% assign badge_href = project.badge_url | relative_url %}
-                    {% endif %}
-                    <a class="wp-pill is-link wp-mono" href="{{ badge_href }}" target="_blank" rel="noopener noreferrer">
-                      <span>{{ project.badge_label }}</span>
-                      <i class="fas fa-arrow-up-right-from-square wp-ext-icon" aria-hidden="true"></i>
-                    </a>
-                  {% else %}
-                    <span class="wp-pill wp-mono">{{ project.badge_label }}</span>
-                  {% endif %}
-                {% endif %}
-              </div>
-
-              <h3 class="wp-card-title">{{ project.title }}</h3>
-
-              {% if project.highlights and project.highlights.size > 0 %}
-                <ul class="wp-bullets">
-                  {% for point in project.highlights %}
-                    <li>{{ point }}</li>
-                  {% endfor %}
-                </ul>
-              {% endif %}
-            </article>
-          {% endfor %}
-        </div>
-      </section>
-    {% endif %}
-
-    <!-- TAB 3: EXPERIENCE -->
-    {% if page.experience and page.experience.size > 0 %}
-      <section id="panel-experience" class="wp-tab-panel" role="tabpanel" aria-labelledby="tab-btn-experience" data-wp-panel="experience" hidden>
-        <div class="wp-block-header">
-          <h2 class="wp-block-title">Work Experience</h2>
-          <button type="button" class="wp-subtle-action wp-mono" data-wp-expand-all>Expand all roles</button>
-        </div>
-
-        <div class="wp-timeline">
-          {% for job in page.experience %}
-            {% assign is_open_default = false %}
-            {% if forloop.index <= 2 %}{% assign is_open_default = true %}{% endif %}
-            <div class="wp-tl-item{% if forloop.first %} is-current{% endif %}">
-              <span class="wp-tl-node" aria-hidden="true"></span>
-              <article class="wp-surface wp-tl-card{% if is_open_default %} is-open{% endif %}">
-                <button type="button" class="wp-tl-trigger" aria-expanded="{% if is_open_default %}true{% else %}false{% endif %}" data-wp-tl-toggle>
-                  <div class="wp-tl-head-left">
-                    <h3 class="wp-card-title">{{ job.role }}</h3>
-                    <div class="wp-tl-org-row">
-                      <span class="wp-tl-org">{{ job.organization }}</span>
-                      {% if job.location and job.location != '' %}
-                        <span class="wp-dot-sep" aria-hidden="true">&bull;</span>
-                        <span class="wp-tl-loc">{{ job.location }}</span>
-                      {% endif %}
-                    </div>
-                  </div>
-
-                  <div class="wp-tl-head-right">
-                    {% if job.period and job.period != '' %}
-                      <span class="wp-pill wp-mono">{{ job.period }}</span>
-                    {% endif %}
-                    <i class="fas fa-chevron-down wp-tl-chevron" aria-hidden="true"></i>
-                  </div>
-                </button>
-
-                {% if job.highlights and job.highlights.size > 0 %}
-                  <div class="wp-tl-body"{% unless is_open_default %} hidden{% endunless %}>
-                    <ul class="wp-bullets">
-                      {% for point in job.highlights %}
-                        <li>{{ point }}</li>
-                      {% endfor %}
-                    </ul>
-                  </div>
-                {% endif %}
-              </article>
+    <!-- Terminal Body (Fixed viewport fit, per-tab isolation) -->
+    <div class="tp-body">
+      <!-- TAB 01: OVERVIEW -->
+      <section id="tp-panel-overview" class="tp-panel is-active" role="tabpanel" aria-labelledby="tp-tab-overview" data-tp-panel="overview">
+        <div class="tp-overview-layout">
+          <div class="tp-id-block">
+            <div class="tp-cmd-line">
+              <span class="tp-ps1">$</span>
+              <span>whoami --profile</span>
             </div>
-          {% endfor %}
-        </div>
-      </section>
-    {% endif %}
-
-    <!-- TAB 4: CREDENTIALS -->
-    {% if page.certifications.size > 0 or page.trainings.size > 0 or page.education.size > 0 %}
-      <section id="panel-credentials" class="wp-tab-panel" role="tabpanel" aria-labelledby="tab-btn-credentials" data-wp-panel="credentials" hidden>
-        <div class="wp-cred-grid">
-          <div class="wp-cred-col">
-            {% if page.certifications and page.certifications.size > 0 %}
-              <div class="wp-subblock">
-                <div class="wp-block-header">
-                  <h2 class="wp-block-title">Certifications</h2>
-                  <span class="wp-block-meta wp-mono">{{ page.certifications.size }} Verified</span>
-                </div>
-                <div class="wp-cert-stack">
-                  {% for cert in page.certifications %}
-                    <article class="wp-surface wp-cert-card">
-                      <div class="wp-cert-info">
-                        <span class="wp-cert-name">{{ cert.name }}</span>
-                        {% if cert.issuer and cert.issuer != '' %}
-                          <span class="wp-cert-org">{{ cert.issuer }}</span>
-                        {% endif %}
-                      </div>
-                      {% if cert.date and cert.date != '' %}
-                        <span class="wp-pill wp-mono">{{ cert.date }}</span>
-                      {% endif %}
-                    </article>
-                  {% endfor %}
-                </div>
-              </div>
+            <h1 class="tp-name">{{ page.full_name | default: site.title }}</h1>
+            {% if page.role_title and page.role_title != '' %}
+              <p class="tp-role">{{ page.role_title }}</p>
             {% endif %}
 
-            {% if page.education and page.education.size > 0 %}
-              <div class="wp-subblock">
-                <div class="wp-block-header">
-                  <h2 class="wp-block-title">Education</h2>
-                  <span class="wp-block-meta wp-mono">Degrees</span>
-                </div>
-                <div class="wp-cert-stack">
-                  {% for edu in page.education %}
-                    <article class="wp-surface wp-cert-card">
-                      <div class="wp-cert-info">
-                        <span class="wp-cert-name">{{ edu.degree }}</span>
-                        <span class="wp-cert-org">{{ edu.institution }}{% if edu.location and edu.location != '' %} · {{ edu.location }}{% endif %}</span>
-                      </div>
-                      {% if edu.period and edu.period != '' %}
-                        <span class="wp-pill wp-mono">{{ edu.period }}</span>
-                      {% endif %}
-                    </article>
-                  {% endfor %}
-                </div>
-              </div>
-            {% endif %}
+            <div class="tp-contact-row">
+              {% if page.location and page.location != '' %}
+                <span class="tp-link-chip is-static">
+                  <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                  <span>{{ page.location }}</span>
+                </span>
+              {% endif %}
+
+              {% if page.email and page.email != '' %}
+                <a class="tp-link-chip is-primary" href="mailto:{{ page.email }}">
+                  <i class="fas fa-envelope" aria-hidden="true"></i>
+                  <span>{{ page.email }}</span>
+                </a>
+              {% endif %}
+
+              {% if page.linkedin and page.linkedin != '' %}
+                {% if page.linkedin contains '://' %}
+                  {% assign linkedin_href = page.linkedin %}
+                {% else %}
+                  {% assign linkedin_href = page.linkedin | prepend: 'https://' %}
+                {% endif %}
+                {% assign linkedin_display = linkedin_href | remove: 'https://' | remove: 'http://' | remove: 'www.' %}
+                <a class="tp-link-chip" href="{{ linkedin_href }}" target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-linkedin" aria-hidden="true"></i>
+                  <span>{{ linkedin_display }}</span>
+                  <i class="fas fa-arrow-up-right-from-square tp-ext-icon" aria-hidden="true"></i>
+                </a>
+              {% endif %}
+            </div>
           </div>
 
-          {% if page.trainings and page.trainings.size > 0 %}
-            <div class="wp-cred-col">
-              <div class="wp-subblock">
-                <div class="wp-block-header">
-                  <h2 class="wp-block-title">Hands-On Trainings</h2>
-                  <span class="wp-block-meta wp-mono">{{ page.trainings.size }} Completed / Active</span>
+          {% if page.summary and page.summary != '' %}
+            <div class="tp-box tp-summary-box">
+              <div class="tp-cmd-line">
+                <span class="tp-ps1">$</span>
+                <span>cat ~/whoami/summary.txt</span>
+              </div>
+              <p class="tp-summary-text">{{ page.summary }}</p>
+            </div>
+          {% endif %}
+
+          <div class="tp-overview-footer">
+            {% if page.platforms and page.platforms.size > 0 %}
+              <div class="tp-box tp-platforms-box">
+                <div class="tp-cmd-line">
+                  <span class="tp-ps1">$</span>
+                  <span>ls ~/platforms/</span>
                 </div>
-                <div class="wp-surface wp-ledger-card">
-                  <ul class="wp-ledger-list">
-                    {% for training in page.trainings %}
-                      <li class="wp-ledger-item">
-                        <div class="wp-cert-info">
-                          <span class="wp-cert-name">{{ training.name }}</span>
-                          {% if training.provider and training.provider != '' %}
-                            <span class="wp-cert-org">{{ training.provider }}</span>
-                          {% endif %}
-                        </div>
-                        {% if training.date and training.date != '' %}
-                          <span class="wp-pill wp-mono{% if training.date == 'Ongoing' %} is-live{% endif %}">
-                            {% if training.date == 'Ongoing' %}
-                              <span class="wp-pulse-dot wp-pulse-dot-sm" aria-hidden="true"></span>
-                            {% endif %}
-                            <span>{{ training.date }}</span>
-                          </span>
-                        {% endif %}
-                      </li>
-                    {% endfor %}
-                  </ul>
+                <div class="tp-platforms-list">
+                  {% for platform in page.platforms %}
+                    {% if platform.url and platform.url != '' %}
+                      <a class="tp-platform-chip is-link" href="{{ platform.url }}" target="_blank" rel="noopener noreferrer">
+                        <span>{{ platform.name }}</span>
+                        <i class="fas fa-arrow-up-right-from-square tp-ext-icon" aria-hidden="true"></i>
+                      </a>
+                    {% else %}
+                      <span class="tp-platform-chip">{{ platform.name }}</span>
+                    {% endif %}
+                  {% endfor %}
                 </div>
               </div>
+            {% endif %}
+
+            <div class="tp-quick-stats">
+              {% if page.skills and page.skills.size > 0 %}
+                <button type="button" class="tp-stat-btn" data-tp-jump="skills">
+                  <span class="tp-stat-val">{{ page.skills.size }}</span>
+                  <span class="tp-stat-lbl">skills</span>
+                </button>
+              {% endif %}
+              {% if page.projects and page.projects.size > 0 %}
+                <button type="button" class="tp-stat-btn" data-tp-jump="projects">
+                  <span class="tp-stat-val">{{ page.projects.size }}</span>
+                  <span class="tp-stat-lbl">projects</span>
+                </button>
+              {% endif %}
+              {% if page.experience and page.experience.size > 0 %}
+                <button type="button" class="tp-stat-btn" data-tp-jump="experience">
+                  <span class="tp-stat-val">{{ page.experience.size }}</span>
+                  <span class="tp-stat-lbl">experience</span>
+                </button>
+              {% endif %}
+              {% if page.education and page.education.size > 0 %}
+                <button type="button" class="tp-stat-btn" data-tp-jump="education">
+                  <span class="tp-stat-val">{{ page.education.size }}</span>
+                  <span class="tp-stat-lbl">education</span>
+                </button>
+              {% endif %}
+              {% if page.certifications.size > 0 or page.trainings.size > 0 %}
+                {% assign cred_total = page.certifications.size | plus: page.trainings.size %}
+                <button type="button" class="tp-stat-btn" data-tp-jump="credentials">
+                  <span class="tp-stat-val">{{ cred_total }}</span>
+                  <span class="tp-stat-lbl">credentials</span>
+                </button>
+              {% endif %}
+            </div>
+          </div>
+
+          {% assign stripped_content = content | strip %}
+          {% if stripped_content != '' %}
+            <div class="tp-box content tp-extra-notes">
+              {{ content }}
             </div>
           {% endif %}
         </div>
       </section>
-    {% endif %}
-  </div>
+
+      <!-- TAB 02: SKILLS (Scrollable Card Deck) -->
+      {% if page.skills and page.skills.size > 0 %}
+        <section id="tp-panel-skills" class="tp-panel" role="tabpanel" aria-labelledby="tp-tab-skills" data-tp-panel="skills" hidden>
+          <div class="tp-deck" data-tp-deck>
+            <div class="tp-deck-bar">
+              <div class="tp-cmd-line">
+                <span class="tp-ps1">$</span>
+                <span>cat ~/whoami/skills.conf</span>
+                <span class="tp-deck-counter" data-tp-counter>1 / {{ page.skills.size }}</span>
+              </div>
+              <div class="tp-deck-nav">
+                <button type="button" class="tp-nav-btn" data-tp-prev aria-label="Previous Skill Card">&lt; prev</button>
+                <button type="button" class="tp-nav-btn" data-tp-next aria-label="Next Skill Card">next &gt;</button>
+              </div>
+            </div>
+
+            <div class="tp-deck-jump-pills">
+              {% for group in page.skills %}
+                <button type="button" class="tp-jump-chip{% if forloop.first %} is-active{% endif %}" data-tp-card-index="{{ forloop.index0 }}">{{ group.category }}</button>
+              {% endfor %}
+            </div>
+
+            <div class="tp-deck-track" data-tp-track>
+              {% for group in page.skills %}
+                <article class="tp-card tp-skill-card" data-tp-card>
+                  <div class="tp-card-head">
+                    <span class="tp-card-idx">[0{{ forloop.index }}]</span>
+                    {% if group.items %}
+                      <span class="tp-badge">{{ group.items.size }} tools</span>
+                    {% endif %}
+                  </div>
+                  <h2 class="tp-card-title">{{ group.category }}</h2>
+                  {% if group.items and group.items.size > 0 %}
+                    <ul class="tp-tag-list">
+                      {% for skill in group.items %}
+                        <li class="tp-tag">{{ skill }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </article>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+      {% endif %}
+
+      <!-- TAB 03: PROJECTS (Scrollable Card Deck) -->
+      {% if page.projects and page.projects.size > 0 %}
+        <section id="tp-panel-projects" class="tp-panel" role="tabpanel" aria-labelledby="tp-tab-projects" data-tp-panel="projects" hidden>
+          <div class="tp-deck" data-tp-deck>
+            <div class="tp-deck-bar">
+              <div class="tp-cmd-line">
+                <span class="tp-ps1">$</span>
+                <span>ls -la ~/whoami/projects/</span>
+                <span class="tp-deck-counter" data-tp-counter>1 / {{ page.projects.size }}</span>
+              </div>
+              <div class="tp-deck-nav">
+                <button type="button" class="tp-nav-btn" data-tp-prev aria-label="Previous Project Card">&lt; prev</button>
+                <button type="button" class="tp-nav-btn" data-tp-next aria-label="Next Project Card">next &gt;</button>
+              </div>
+            </div>
+
+            <div class="tp-deck-jump-pills">
+              {% for project in page.projects %}
+                <button type="button" class="tp-jump-chip{% if forloop.first %} is-active{% endif %}" data-tp-card-index="{{ forloop.index0 }}">LAB 0{{ forloop.index }}</button>
+              {% endfor %}
+            </div>
+
+            <div class="tp-deck-track" data-tp-track>
+              {% for project in page.projects %}
+                <article class="tp-card tp-project-card" data-tp-card>
+                  <div class="tp-card-head">
+                    <span class="tp-card-idx">LAB // 0{{ forloop.index }}</span>
+                    {% if project.badge_label and project.badge_label != '' %}
+                      {% if project.badge_url and project.badge_url != '' %}
+                        {% if project.badge_url contains '://' or project.badge_url contains '/' %}
+                          {% assign badge_href = project.badge_url %}
+                        {% else %}
+                          {% assign badge_href = project.badge_url | relative_url %}
+                        {% endif %}
+                        <a class="tp-badge is-link" href="{{ badge_href }}" target="_blank" rel="noopener noreferrer">
+                          <span>{{ project.badge_label }}</span>
+                          <i class="fas fa-arrow-up-right-from-square tp-ext-icon" aria-hidden="true"></i>
+                        </a>
+                      {% else %}
+                        <span class="tp-badge">{{ project.badge_label }}</span>
+                      {% endif %}
+                    {% endif %}
+                  </div>
+                  <h2 class="tp-card-title">{{ project.title }}</h2>
+                  {% if project.highlights and project.highlights.size > 0 %}
+                    <ul class="tp-bullets">
+                      {% for point in project.highlights %}
+                        <li>{{ point }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </article>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+      {% endif %}
+
+      <!-- TAB 04: EXPERIENCE (Interactive Vertical Timeline) -->
+      {% if page.experience and page.experience.size > 0 %}
+        <section id="tp-panel-experience" class="tp-panel" role="tabpanel" aria-labelledby="tp-tab-experience" data-tp-panel="experience" hidden>
+          <div class="tp-tl-split" data-tp-timeline>
+            <div class="tp-tl-rail-col">
+              <div class="tp-cmd-line tp-pane-prompt">
+                <span class="tp-ps1">$</span>
+                <span>timeline --select</span>
+              </div>
+              <div class="tp-tl-rail" role="listbox" aria-label="Work Experience Timeline">
+                {% for job in page.experience %}
+                  <button type="button" class="tp-tl-item{% if forloop.first %} is-active{% endif %}" role="option" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-tp-tl-item="{{ forloop.index0 }}">
+                    <span class="tp-tl-node" aria-hidden="true"></span>
+                    <span class="tp-tl-item-body">
+                      <span class="tp-tl-item-period">{{ job.period }}</span>
+                      <span class="tp-tl-item-title">{{ job.role }}</span>
+                      <span class="tp-tl-item-sub">{{ job.organization }}{% if job.location and job.location != '' %} · {{ job.location }}{% endif %}</span>
+                    </span>
+                  </button>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="tp-tl-detail-col">
+              {% for job in page.experience %}
+                <article class="tp-tl-detail{% if forloop.first %} is-active{% endif %}" data-tp-tl-detail="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+                  <div class="tp-cmd-line">
+                    <span class="tp-ps1">$</span>
+                    <span>inspect --role "{{ job.organization }}"</span>
+                    {% if job.period and job.period != '' %}
+                      <span class="tp-badge">{{ job.period }}</span>
+                    {% endif %}
+                  </div>
+
+                  <h2 class="tp-detail-title">{{ job.role }}</h2>
+                  <div class="tp-detail-meta">
+                    <span class="tp-detail-org">{{ job.organization }}</span>
+                    {% if job.location and job.location != '' %}
+                      <span class="tp-detail-loc">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <span>{{ job.location }}</span>
+                      </span>
+                    {% endif %}
+                  </div>
+
+                  {% if job.highlights and job.highlights.size > 0 %}
+                    <ul class="tp-bullets">
+                      {% for point in job.highlights %}
+                        <li>{{ point }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </article>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+      {% endif %}
+
+      <!-- TAB 05: EDUCATION (Interactive Vertical Timeline) -->
+      {% if page.education and page.education.size > 0 %}
+        <section id="tp-panel-education" class="tp-panel" role="tabpanel" aria-labelledby="tp-tab-education" data-tp-panel="education" hidden>
+          <div class="tp-tl-split" data-tp-timeline>
+            <div class="tp-tl-rail-col">
+              <div class="tp-cmd-line tp-pane-prompt">
+                <span class="tp-ps1">$</span>
+                <span>timeline --academics</span>
+              </div>
+              <div class="tp-tl-rail" role="listbox" aria-label="Education Timeline">
+                {% for edu in page.education %}
+                  <button type="button" class="tp-tl-item{% if forloop.first %} is-active{% endif %}" role="option" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-tp-tl-item="{{ forloop.index0 }}">
+                    <span class="tp-tl-node" aria-hidden="true"></span>
+                    <span class="tp-tl-item-body">
+                      <span class="tp-tl-item-period">{{ edu.period }}</span>
+                      <span class="tp-tl-item-title">{{ edu.degree }}</span>
+                      <span class="tp-tl-item-sub">{{ edu.institution }}{% if edu.location and edu.location != '' %} · {{ edu.location }}{% endif %}</span>
+                    </span>
+                  </button>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="tp-tl-detail-col">
+              {% for edu in page.education %}
+                <article class="tp-tl-detail{% if forloop.first %} is-active{% endif %}" data-tp-tl-detail="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+                  <div class="tp-cmd-line">
+                    <span class="tp-ps1">$</span>
+                    <span>inspect --degree "{{ edu.institution }}"</span>
+                    {% if edu.period and edu.period != '' %}
+                      <span class="tp-badge">{{ edu.period }}</span>
+                    {% endif %}
+                  </div>
+
+                  <h2 class="tp-detail-title">{{ edu.degree }}</h2>
+                  <div class="tp-detail-meta">
+                    <span class="tp-detail-org">{{ edu.institution }}</span>
+                    {% if edu.location and edu.location != '' %}
+                      <span class="tp-detail-loc">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <span>{{ edu.location }}</span>
+                      </span>
+                    {% endif %}
+                  </div>
+
+                  <div class="tp-edu-kv-grid">
+                    <div class="tp-kv-row">
+                      <span class="tp-kv-key">PROGRAM</span>
+                      <span class="tp-kv-val">{{ edu.degree }}</span>
+                    </div>
+                    <div class="tp-kv-row">
+                      <span class="tp-kv-key">INSTITUTION</span>
+                      <span class="tp-kv-val">{{ edu.institution }}</span>
+                    </div>
+                    {% if edu.location and edu.location != '' %}
+                      <div class="tp-kv-row">
+                        <span class="tp-kv-key">LOCATION</span>
+                        <span class="tp-kv-val">{{ edu.location }}</span>
+                      </div>
+                    {% endif %}
+                    {% if edu.period and edu.period != '' %}
+                      <div class="tp-kv-row">
+                        <span class="tp-kv-key">TIMELINE</span>
+                        <span class="tp-kv-val">{{ edu.period }}</span>
+                      </div>
+                    {% endif %}
+                  </div>
+
+                  {% if edu.highlights and edu.highlights.size > 0 %}
+                    <ul class="tp-bullets">
+                      {% for point in edu.highlights %}
+                        <li>{{ point }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% endif %}
+                </article>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+      {% endif %}
+
+      <!-- TAB 06: CREDENTIALS (Scrollable Card Deck for Certifications & Trainings) -->
+      {% if page.certifications.size > 0 or page.trainings.size > 0 %}
+        {% assign cred_total = page.certifications.size | plus: page.trainings.size %}
+        <section id="tp-panel-credentials" class="tp-panel" role="tabpanel" aria-labelledby="tp-tab-credentials" data-tp-panel="credentials" hidden>
+          <div class="tp-deck" data-tp-deck>
+            <div class="tp-deck-bar">
+              <div class="tp-cmd-line">
+                <span class="tp-ps1">$</span>
+                <span>ls -la ~/whoami/credentials/</span>
+                <span class="tp-deck-counter" data-tp-counter>1 / {{ cred_total }}</span>
+              </div>
+              <div class="tp-deck-nav">
+                <button type="button" class="tp-nav-btn" data-tp-prev aria-label="Previous Credential Card">&lt; prev</button>
+                <button type="button" class="tp-nav-btn" data-tp-next aria-label="Next Credential Card">next &gt;</button>
+              </div>
+            </div>
+
+            <div class="tp-deck-jump-pills" data-tp-cred-filters>
+              <button type="button" class="tp-jump-chip is-active" data-tp-filter="all">All [{{ cred_total }}]</button>
+              {% if page.certifications.size > 0 %}
+                <button type="button" class="tp-jump-chip" data-tp-filter="cert">Certifications [{{ page.certifications.size }}]</button>
+              {% endif %}
+              {% if page.trainings.size > 0 %}
+                <button type="button" class="tp-jump-chip" data-tp-filter="training">Trainings [{{ page.trainings.size }}]</button>
+              {% endif %}
+            </div>
+
+            <div class="tp-deck-track tp-cred-track" data-tp-track>
+              {% for cert in page.certifications %}
+                <article class="tp-card tp-cred-card" data-tp-card data-tp-kind="cert">
+                  <div class="tp-card-head">
+                    <span class="tp-card-idx">CERT // 0{{ forloop.index }}</span>
+                    {% if cert.date and cert.date != '' %}
+                      <span class="tp-badge">{{ cert.date }}</span>
+                    {% endif %}
+                  </div>
+                  <h2 class="tp-card-title">{{ cert.name }}</h2>
+                  {% if cert.issuer and cert.issuer != '' %}
+                    <div class="tp-cred-issuer">
+                      <span class="tp-ps1">&gt;</span>
+                      <span>{{ cert.issuer }}</span>
+                    </div>
+                  {% endif %}
+                </article>
+              {% endfor %}
+
+              {% for training in page.trainings %}
+                <article class="tp-card tp-cred-card" data-tp-card data-tp-kind="training">
+                  <div class="tp-card-head">
+                    <span class="tp-card-idx">LAB // 0{{ forloop.index }}</span>
+                    {% if training.date and training.date != '' %}
+                      <span class="tp-badge{% if training.date == 'Ongoing' %} is-live{% endif %}">
+                        {% if training.date == 'Ongoing' %}
+                          <span class="tp-pulse-dot tp-pulse-dot-sm" aria-hidden="true"></span>
+                        {% endif %}
+                        <span>{{ training.date }}</span>
+                      </span>
+                    {% endif %}
+                  </div>
+                  <h2 class="tp-card-title">{{ training.name }}</h2>
+                  {% if training.provider and training.provider != '' %}
+                    <div class="tp-cred-issuer">
+                      <span class="tp-ps1">&gt;</span>
+                      <span>{{ training.provider }}</span>
+                    </div>
+                  {% endif %}
+                </article>
+              {% endfor %}
+            </div>
+          </div>
+        </section>
+      {% endif %}
+    </div>
+  </section>
 </div>
