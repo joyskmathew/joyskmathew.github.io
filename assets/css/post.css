@@ -765,7 +765,8 @@ article:not(.card-wrapper) .content blockquote {
   margin: 1.35rem 0;
   padding: 0.75rem 1.1rem;
   border-left: 3px solid var(--t-accent);
-  background-color: var(--t-accent-soft);
+  background-color: var(--t-surface) !important;
+  background-image: linear-gradient(var(--t-accent-soft), var(--t-accent-soft)) !important;
   border-radius: 0 6px 6px 0;
   color: var(--t-text);
 }
@@ -859,6 +860,10 @@ article:not(.card-wrapper) .content > :last-child {
   padding-top: 0 !important;
 }
 
+#main-wrapper:has(.study-article) #tail-wrapper {
+  margin-top: 1.75rem !important;
+}
+
 /* Post navigation: previous-style Older / Newer split buttons with terminal theme */
 .post-navigation {
   border-top: none !important;
@@ -874,11 +879,11 @@ article:not(.card-wrapper) .content > :last-child {
   --bs-btn-color: var(--t-accent);
   --bs-btn-border-color: var(--t-accent-border);
   --bs-btn-bg: var(--t-surface);
-  --bs-btn-hover-color: var(--t-whoami-hover-text);
-  --bs-btn-hover-bg: var(--t-accent);
+  --bs-btn-hover-color: var(--t-accent-hover);
+  --bs-btn-hover-bg: var(--t-surface-hover);
   --bs-btn-hover-border-color: var(--t-accent);
-  --bs-btn-active-color: var(--t-whoami-hover-text);
-  --bs-btn-active-bg: var(--t-accent);
+  --bs-btn-active-color: var(--t-accent-hover);
+  --bs-btn-active-bg: var(--t-surface-hover);
   --bs-btn-active-border-color: var(--t-accent);
   position: relative !important;
   left: auto !important;
@@ -961,18 +966,18 @@ article:not(.card-wrapper) .content > :last-child {
 .post-navigation .btn:active:not(.disabled),
 .post-navigation .btn:focus-visible:not(.disabled) {
   z-index: 2 !important;
-  background-color: var(--t-accent) !important;
+  background-color: var(--t-surface-hover) !important;
   border-color: var(--t-accent) !important;
-  color: var(--t-whoami-hover-text) !important;
-  transform: translateY(-2px);
-  box-shadow: 0 0 16px var(--t-accent-glow) !important;
+  color: var(--t-accent-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px var(--t-accent-glow) !important;
 }
 
 .post-navigation .btn:hover:not(.disabled)::before,
 .post-navigation .btn:active:not(.disabled)::before,
 .post-navigation .btn:focus-visible:not(.disabled)::before {
-  color: var(--t-whoami-hover-text) !important;
-  opacity: 0.86;
+  color: var(--t-accent) !important;
+  opacity: 1;
 }
 
 .post-navigation .btn.disabled {
@@ -1837,10 +1842,11 @@ article:not(.card-wrapper) .content .auto-img-caption {
   min-width: 0;
 }
 
-/* Tip: Warm Gold */
+/* Tip: Warm Gold (opaque surface + tint blocks cybergrid behind callout) */
 .term-callout-tip {
   border: 2px dotted rgba(250, 204, 21, 0.56);
-  background-color: rgba(234, 179, 8, 0.1);
+  background-color: var(--t-surface) !important;
+  background-image: linear-gradient(rgba(234, 179, 8, 0.12), rgba(234, 179, 8, 0.12)) !important;
 }
 .term-callout-tip .term-callout-icon {
   color: #fde047;
@@ -1857,7 +1863,8 @@ article:not(.card-wrapper) .content .auto-img-caption {
 /* Hint: Vibrant Violet */
 .term-callout-hint {
   border: 2px dotted rgba(192, 132, 252, 0.56);
-  background-color: rgba(168, 85, 247, 0.11);
+  background-color: var(--t-surface) !important;
+  background-image: linear-gradient(rgba(168, 85, 247, 0.13), rgba(168, 85, 247, 0.13)) !important;
 }
 .term-callout-hint .term-callout-icon {
   color: #d8b4fe;
@@ -1874,7 +1881,8 @@ article:not(.card-wrapper) .content .auto-img-caption {
 /* Warning: Vibrant Coral-Orange */
 .term-callout-warning {
   border: 2px dotted rgba(251, 146, 60, 0.58);
-  background-color: rgba(249, 115, 22, 0.12);
+  background-color: var(--t-surface) !important;
+  background-image: linear-gradient(rgba(249, 115, 22, 0.13), rgba(249, 115, 22, 0.13)) !important;
 }
 .term-callout-warning .term-callout-icon {
   color: #fdba74;
@@ -1891,7 +1899,8 @@ article:not(.card-wrapper) .content .auto-img-caption {
 /* Info / Note: Electric Sky-Cyan */
 .term-callout-note {
   border: 2px dotted rgba(56, 189, 248, 0.58);
-  background-color: rgba(14, 165, 233, 0.11);
+  background-color: var(--t-surface) !important;
+  background-image: linear-gradient(rgba(14, 165, 233, 0.12), rgba(14, 165, 233, 0.12)) !important;
 }
 .term-callout-note .term-callout-icon {
   color: #7dd3fc;
@@ -1908,7 +1917,7 @@ article:not(.card-wrapper) .content .auto-img-caption {
 @media (prefers-color-scheme: light) {
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-tip {
     border-color: rgba(161, 98, 7, 0.48);
-    background-color: rgba(234, 179, 8, 0.1);
+    background-image: linear-gradient(rgba(234, 179, 8, 0.12), rgba(234, 179, 8, 0.12)) !important;
   }
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-tip .term-callout-icon,
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-tip .term-callout-label {
@@ -1919,7 +1928,7 @@ article:not(.card-wrapper) .content .auto-img-caption {
   }
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-hint {
     border-color: rgba(126, 34, 206, 0.48);
-    background-color: rgba(147, 51, 234, 0.08);
+    background-image: linear-gradient(rgba(147, 51, 234, 0.09), rgba(147, 51, 234, 0.09)) !important;
   }
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-hint .term-callout-icon,
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-hint .term-callout-label {
@@ -1930,7 +1939,7 @@ article:not(.card-wrapper) .content .auto-img-caption {
   }
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-warning {
     border-color: rgba(194, 65, 12, 0.48);
-    background-color: rgba(249, 115, 22, 0.09);
+    background-image: linear-gradient(rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.1)) !important;
   }
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-warning .term-callout-icon,
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-warning .term-callout-label {
@@ -1941,7 +1950,7 @@ article:not(.card-wrapper) .content .auto-img-caption {
   }
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-note {
     border-color: rgba(3, 105, 161, 0.48);
-    background-color: rgba(14, 165, 233, 0.08);
+    background-image: linear-gradient(rgba(14, 165, 233, 0.09), rgba(14, 165, 233, 0.09)) !important;
   }
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-note .term-callout-icon,
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-note .term-callout-label {
@@ -1955,7 +1964,7 @@ article:not(.card-wrapper) .content .auto-img-caption {
 html[data-mode="light"] .term-callout-tip,
 html[data-bs-theme="light"] .term-callout-tip {
   border-color: rgba(161, 98, 7, 0.48);
-  background-color: rgba(234, 179, 8, 0.1);
+  background-image: linear-gradient(rgba(234, 179, 8, 0.12), rgba(234, 179, 8, 0.12)) !important;
 }
 html[data-mode="light"] .term-callout-tip .term-callout-icon,
 html[data-bs-theme="light"] .term-callout-tip .term-callout-icon {
@@ -1970,7 +1979,7 @@ html[data-bs-theme="light"] .term-callout-tip .term-callout-label {
 html[data-mode="light"] .term-callout-hint,
 html[data-bs-theme="light"] .term-callout-hint {
   border-color: rgba(126, 34, 206, 0.48);
-  background-color: rgba(147, 51, 234, 0.08);
+  background-image: linear-gradient(rgba(147, 51, 234, 0.09), rgba(147, 51, 234, 0.09)) !important;
 }
 html[data-mode="light"] .term-callout-hint .term-callout-icon,
 html[data-bs-theme="light"] .term-callout-hint .term-callout-icon {
@@ -1985,7 +1994,7 @@ html[data-bs-theme="light"] .term-callout-hint .term-callout-label {
 html[data-mode="light"] .term-callout-warning,
 html[data-bs-theme="light"] .term-callout-warning {
   border-color: rgba(194, 65, 12, 0.48);
-  background-color: rgba(249, 115, 22, 0.09);
+  background-image: linear-gradient(rgba(249, 115, 22, 0.1), rgba(249, 115, 22, 0.1)) !important;
 }
 html[data-mode="light"] .term-callout-warning .term-callout-icon,
 html[data-bs-theme="light"] .term-callout-warning .term-callout-icon {
@@ -2000,7 +2009,7 @@ html[data-bs-theme="light"] .term-callout-warning .term-callout-label {
 html[data-mode="light"] .term-callout-note,
 html[data-bs-theme="light"] .term-callout-note {
   border-color: rgba(3, 105, 161, 0.48);
-  background-color: rgba(14, 165, 233, 0.08);
+  background-image: linear-gradient(rgba(14, 165, 233, 0.09), rgba(14, 165, 233, 0.09)) !important;
 }
 html[data-mode="light"] .term-callout-note .term-callout-icon,
 html[data-bs-theme="light"] .term-callout-note .term-callout-icon {

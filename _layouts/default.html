@@ -17,7 +17,7 @@
 
         <div class="row" id="tail-row">
           <div id="tail-wrapper" class="col-12 px-md-4">
-            {% if page.layout == 'post' %}
+            {% if page.layout == 'post' or page.layout == 'flashcard' or page.layout == 'quiz' %}
               {% include post-nav.html %}
             {% endif %}
           </div>

@@ -65,7 +65,7 @@ html[data-bs-theme="dark"] {
   --t-spoiler-revealed-border: rgba(74, 222, 128, 0.25);
   --t-spoiler-block-bg: #0e1411;
   --t-spoiler-block-hover: #111915;
-  --t-spoiler-block-revealed: rgba(14, 20, 17, 0.75);
+  --t-spoiler-block-revealed: #0e1411;
   --t-spoiler-badge-bg: rgba(10, 14, 12, 0.9);
   --t-spoiler-badge-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
   --t-search-hit-bg: rgba(74, 222, 128, 0.22);
@@ -160,7 +160,7 @@ html[data-bs-theme="dark"] {
     --t-spoiler-revealed-border: rgba(21, 128, 61, 0.28);
     --t-spoiler-block-bg: #eef4f0;
     --t-spoiler-block-hover: #e5efe9;
-    --t-spoiler-block-revealed: rgba(255, 255, 255, 0.85);
+    --t-spoiler-block-revealed: #ffffff;
     --t-spoiler-badge-bg: rgba(255, 255, 255, 0.94);
     --t-spoiler-badge-shadow: 0 6px 18px rgba(15, 23, 20, 0.14);
     --t-search-hit-bg: rgba(21, 128, 61, 0.16);
@@ -238,7 +238,7 @@ html[data-bs-theme="light"] {
   --t-spoiler-revealed-border: rgba(21, 128, 61, 0.28);
   --t-spoiler-block-bg: #eef4f0;
   --t-spoiler-block-hover: #e5efe9;
-  --t-spoiler-block-revealed: rgba(255, 255, 255, 0.85);
+  --t-spoiler-block-revealed: #ffffff;
   --t-spoiler-badge-bg: rgba(255, 255, 255, 0.94);
   --t-spoiler-badge-shadow: 0 6px 18px rgba(15, 23, 20, 0.14);
   --t-search-hit-bg: rgba(21, 128, 61, 0.16);

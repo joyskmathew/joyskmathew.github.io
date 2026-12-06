@@ -1,0 +1,429 @@
+/* ==========================================================================
+   WHOAMI / PORTFOLIO PAGE (Terminal Aesthetic matching 0xCyNj4X)
+   ========================================================================== */
+
+.whoami-portfolio {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  margin-top: 0.35rem;
+  margin-bottom: 2.5rem;
+}
+
+/* Solid opaque card surfaces so cybergrid never bleeds through */
+.whoami-card {
+  background-color: var(--t-surface) !important;
+  border: 2px dotted var(--t-accent-border);
+  border-radius: 10px;
+  padding: 1.2rem 1.35rem;
+  box-shadow: var(--t-img-shadow);
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.whoami-entry-card:hover,
+.whoami-skill-card:hover,
+.whoami-summary-card:hover,
+.whoami-cred-card:hover {
+  border-color: var(--t-accent);
+  background-color: var(--t-surface-hover) !important;
+  box-shadow: 0 0 14px var(--t-accent-glow);
+}
+
+/* Hero Terminal Card */
+.whoami-hero {
+  padding: 0;
+  overflow: hidden;
+  border-style: solid;
+  border-width: 1.5px;
+  border-color: var(--t-accent-border);
+}
+
+.whoami-terminal-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 1.2rem;
+  background-color: var(--t-surface);
+  background-image: linear-gradient(var(--t-accent-soft), var(--t-accent-soft));
+  border-bottom: 1.5px solid var(--t-accent-border);
+}
+
+.whoami-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.whoami-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.whoami-dots .dot-red { background: #ef4444; }
+.whoami-dots .dot-amber { background: #f59e0b; }
+.whoami-dots .dot-green { background: #22c55e; }
+
+.whoami-cmd {
+  flex: 1 1 auto;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--t-accent);
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.whoami-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--t-accent-soft);
+  border: 1px solid var(--t-accent-border);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--t-accent);
+}
+
+.whoami-status-dot {
+  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--t-accent);
+  box-shadow: 0 0 8px var(--t-accent);
+}
+
+.whoami-hero-body {
+  padding: 1.45rem 1.45rem 1.35rem;
+}
+
+.whoami-name {
+  margin: 0 0 0.35rem !important;
+  font-size: clamp(1.65rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--t-accent) !important;
+  letter-spacing: -0.01em;
+}
+
+.whoami-role {
+  margin: 0 0 1.15rem;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--t-text-strong);
+  letter-spacing: 0.01em;
+}
+
+.whoami-contact-row,
+.whoami-platforms-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.whoami-platforms-row {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px dotted var(--t-accent-border);
+}
+
+.whoami-contact-chip,
+.whoami-platform-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.32rem 0.72rem;
+  border-radius: 6px;
+  background-color: var(--t-tag-bg);
+  border: 1px solid var(--t-tag-border);
+  color: var(--t-text);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whoami-contact-chip i,
+.whoami-platform-pill i {
+  color: var(--t-accent);
+  font-size: 0.78rem;
+}
+
+.whoami-contact-chip.is-link:hover,
+.whoami-platform-pill.is-link:hover,
+.whoami-meta-badge.is-link:hover {
+  border-color: var(--t-accent);
+  background-color: var(--t-surface-hover);
+  color: var(--t-accent-hover) !important;
+  box-shadow: 0 0 10px var(--t-accent-glow);
+}
+
+.whoami-ext-icon {
+  font-size: 0.68rem !important;
+  opacity: 0.8;
+}
+
+/* Section Headers */
+.whoami-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.whoami-section-title {
+  margin: 0 !important;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--t-accent) !important;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1.5px dotted var(--t-accent-border);
+}
+
+.whoami-prompt-prefix {
+  color: var(--t-accent);
+  font-weight: 700;
+}
+
+/* Summary */
+.whoami-summary-card p {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.72;
+  color: var(--t-text);
+}
+
+/* Skills Grid */
+.whoami-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+.whoami-card-subtitle {
+  margin: 0 0 0.72rem !important;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--t-accent) !important;
+  letter-spacing: 0.03em;
+}
+
+.whoami-pill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.whoami-skill-pill {
+  padding: 0.24rem 0.58rem;
+  border-radius: 5px;
+  background-color: var(--t-tag-bg);
+  border: 1px solid var(--t-tag-border);
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: var(--t-text-strong);
+}
+
+/* Projects & Experience Entries */
+.whoami-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.whoami-entry-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  margin-bottom: 0.75rem;
+}
+
+.whoami-entry-card:not(:has(.whoami-bullets)) .whoami-entry-head {
+  margin-bottom: 0;
+}
+
+.whoami-entry-heading-group {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.whoami-entry-title {
+  margin: 0 !important;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--t-text-strong) !important;
+}
+
+.whoami-entry-org {
+  margin-top: 0.22rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--t-accent);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.whoami-sep {
+  color: var(--t-text-muted);
+  opacity: 0.7;
+}
+
+.whoami-entry-loc {
+  color: var(--t-text-muted);
+  font-weight: 500;
+}
+
+.whoami-date-pill,
+.whoami-meta-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.24rem 0.62rem;
+  border-radius: 5px;
+  background-color: var(--t-tag-bg);
+  border: 1px solid var(--t-tag-border);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--t-accent);
+  white-space: nowrap;
+  text-decoration: none !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.whoami-date-pill.is-active {
+  border-color: var(--t-accent);
+  background-color: var(--t-accent-soft);
+}
+
+.whoami-bullets {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.whoami-bullets li {
+  position: relative;
+  padding-left: 1.1rem;
+  font-size: 0.91rem;
+  line-height: 1.6;
+  color: var(--t-text);
+}
+
+.whoami-bullets li::before {
+  content: '>';
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--t-accent);
+  font-weight: 700;
+}
+
+/* Certifications & Trainings Split */
+.whoami-dual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.whoami-cred-card {
+  padding: 0.5rem 1.15rem;
+}
+
+.whoami-cred-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.whoami-cred-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+}
+
+.whoami-cred-item + .whoami-cred-item {
+  border-top: 1px dotted var(--t-accent-border);
+}
+
+.whoami-cred-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.16rem;
+}
+
+.whoami-cred-name {
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--t-text-strong);
+}
+
+.whoami-cred-org {
+  font-size: 0.78rem;
+  color: var(--t-text-muted);
+}
+
+/* Education Grid */
+.whoami-edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.95rem;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 991.98px) {
+  .whoami-skills-grid,
+  .whoami-dual-grid,
+  .whoami-edu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .whoami-portfolio {
+    gap: 1.5rem;
+  }
+
+  .whoami-card {
+    padding: 1rem 1rem;
+  }
+
+  .whoami-hero {
+    padding: 0;
+  }
+
+  .whoami-hero-body {
+    padding: 1.15rem 1rem 1.1rem;
+  }
+
+  .whoami-entry-head,
+  .whoami-cred-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.45rem;
+  }
+}

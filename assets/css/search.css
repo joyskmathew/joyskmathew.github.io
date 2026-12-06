@@ -894,16 +894,24 @@ html[data-bs-theme="light"] .term-search-empty-term {
 /* Completed / Read search note cards turn neutral grey cleanly */
 .term-search-note-card.is-read-completed {
   border-color: rgba(148, 163, 184, 0.28) !important;
-  background-color: rgba(148, 163, 184, 0.08) !important;
+  background-color: #141817 !important;
   box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+.term-search-note-card.is-read-completed .term-search-note-link {
   filter: grayscale(1);
-  opacity: 0.72;
+  opacity: 0.74;
+  transition: opacity 0.2s ease;
 }
 
 .term-search-note-card.is-read-completed:hover {
   border-color: rgba(148, 163, 184, 0.48) !important;
   box-shadow: none !important;
-  opacity: 0.88;
+}
+
+.term-search-note-card.is-read-completed:hover .term-search-note-link {
+  opacity: 0.9;
 }
 
 .term-search-note-card.is-read-completed .term-search-note-title,

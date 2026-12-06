@@ -2,13 +2,37 @@
   {% assign previous = 'Older' %}
   {% assign next = 'Newer' %}
 
-  {% if page.previous.url %}
+  {% assign nav_items = site.posts | concat: site.flashcards | concat: site.quizzes | sort: 'date' %}
+  {% assign prev_candidate = nil %}
+  {% assign prev_item = nil %}
+  {% assign next_item = nil %}
+  {% assign found_current = false %}
+
+  {% for item in nav_items %}
+    {% if found_current %}
+      {% assign next_item = item %}
+      {% break %}
+    {% endif %}
+    {% if item.url == page.url %}
+      {% assign found_current = true %}
+      {% assign prev_item = prev_candidate %}
+    {% else %}
+      {% assign prev_candidate = item %}
+    {% endif %}
+  {% endfor %}
+
+  {% unless found_current %}
+    {% assign prev_item = page.previous %}
+    {% assign next_item = page.next %}
+  {% endunless %}
+
+  {% if prev_item.url %}
     <a
-      href="{{ page.previous.url | relative_url }}"
+      href="{{ prev_item.url | relative_url }}"
       class="btn btn-outline-primary"
       aria-label="{{ previous }}"
     >
-      <p>{{ page.previous.title }}</p>
+      <p>{{ prev_item.title }}</p>
     </a>
   {% else %}
     <div class="btn btn-outline-primary disabled" aria-label="{{ previous }}">
@@ -16,13 +40,13 @@
     </div>
   {% endif %}
 
-  {% if page.next.url %}
+  {% if next_item.url %}
     <a
-      href="{{ page.next.url | relative_url }}"
+      href="{{ next_item.url | relative_url }}"
       class="btn btn-outline-primary"
       aria-label="{{ next }}"
     >
-      <p>{{ page.next.title }}</p>
+      <p>{{ next_item.title }}</p>
     </a>
   {% else %}
     <div class="btn btn-outline-primary disabled" aria-label="{{ next }}">

@@ -469,7 +469,7 @@ content:
               source: "%%hidden text%%"
 
   - name: about
-    label: About Page
+    label: About / Whoami Page
     type: file
     path: _tabs/about.md
     format: yaml-frontmatter
@@ -484,8 +484,196 @@ content:
         type: number
         default: 4
 
+      - name: dynamic_title
+        label: Show Default Page Heading
+        type: boolean
+        default: false
+
+      - name: portfolio
+        label: Enable Resume Portfolio Layout
+        type: boolean
+        default: true
+
+      - name: full_name
+        label: Full Name
+        type: string
+        required: true
+
+      - name: role_title
+        label: Headline / Role
+        type: string
+
+      - name: availability
+        label: Availability Badge
+        type: string
+
+      - name: location
+        label: Location
+        type: string
+
+      - name: phone
+        label: Phone
+        type: string
+
+      - name: email
+        label: Email
+        type: string
+
+      - name: linkedin
+        label: LinkedIn URL
+        type: string
+
+      - name: platforms
+        label: Cybersecurity Platforms
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: name
+            label: Platform Name
+            type: string
+            required: true
+          - name: url
+            label: Profile URL (Optional)
+            type: string
+
+      - name: summary
+        label: Professional Summary
+        type: text
+
+      - name: skills
+        label: Skill Groups
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{category}"
+        fields:
+          - name: category
+            label: Category Name
+            type: string
+            required: true
+          - name: items
+            label: Skills & Tools
+            type: string
+            list: true
+
+      - name: projects
+        label: Projects & Homelabs
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Project Title
+            type: string
+            required: true
+          - name: badge_label
+            label: Badge Label (e.g. Write-Up)
+            type: string
+            default: Write-Up
+          - name: badge_url
+            label: Write-Up / Repo URL (Optional)
+            type: string
+          - name: highlights
+            label: Key Bullet Points
+            type: string
+            list: true
+
+      - name: experience
+        label: Work Experience
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{role} — {organization}"
+        fields:
+          - name: role
+            label: Job Title / Role
+            type: string
+            required: true
+          - name: organization
+            label: Organization / Company
+            type: string
+            required: true
+          - name: location
+            label: Location
+            type: string
+          - name: period
+            label: Date Period
+            type: string
+          - name: highlights
+            label: Responsibilities & Achievements
+            type: string
+            list: true
+
+      - name: certifications
+        label: Certifications
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: name
+            label: Certification Name
+            type: string
+            required: true
+          - name: issuer
+            label: Issuing Organization
+            type: string
+          - name: date
+            label: Date / Validity
+            type: string
+
+      - name: trainings
+        label: Trainings
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name}"
+        fields:
+          - name: name
+            label: Training / Course Name
+            type: string
+            required: true
+          - name: provider
+            label: Provider
+            type: string
+          - name: date
+            label: Date / Status
+            type: string
+
+      - name: education
+        label: Education
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{degree} — {institution}"
+        fields:
+          - name: degree
+            label: Degree / Program
+            type: string
+            required: true
+          - name: institution
+            label: University / Institution
+            type: string
+            required: true
+          - name: location
+            label: Location
+            type: string
+          - name: period
+            label: Date Period
+            type: string
+
       - name: body
-        label: Content
+        label: Additional Markdown Notes (Optional)
         type: rich-text
         options:
           media: images

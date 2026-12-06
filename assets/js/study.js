@@ -59,9 +59,7 @@
       progWrap.innerHTML =
         '<div class="study-progress-meta">' +
           '<span>Card <strong>' + (state.idx + 1) + '</strong> of <strong>' + cards.length + '</strong></span>' +
-          (completed
-            ? '<span class="study-progress-done"><i class="fas fa-check"></i> Completed</span>'
-            : '<span>' + pct + '%</span>') +
+          '<span>' + pct + '%</span>' +
         '</div>' +
         '<div class="study-progress-track"><div class="study-progress-fill" style="width:' + pct + '%"></div></div>';
       root.appendChild(progWrap);
@@ -230,9 +228,7 @@
       progWrap.innerHTML =
         '<div class="study-progress-meta">' +
           '<span>Question <strong>' + (state.idx + 1) + '</strong> of <strong>' + questions.length + '</strong></span>' +
-          (completed
-            ? '<span class="study-progress-done"><i class="fas fa-check"></i> Completed</span>'
-            : '<span class="study-progress-mode">' + (q.multiple ? 'Select all that apply' : 'Single choice') + '</span>') +
+          '<span class="study-progress-mode">' + (q.multiple ? 'Select all that apply' : 'Single choice') + '</span>' +
         '</div>' +
         '<div class="study-progress-track"><div class="study-progress-fill" style="width:' + pct + '%"></div></div>';
       root.appendChild(progWrap);

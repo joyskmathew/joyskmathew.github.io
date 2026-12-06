@@ -254,6 +254,35 @@ html[data-mode="light"] #avatar {
   opacity: 1;
 }
 
+@media (hover: none), (pointer: coarse) {
+  #main-wrapper::after {
+    -webkit-mask-image: radial-gradient(
+      260px circle at 50% 38%,
+      rgba(0, 0, 0, 0.95) 0%,
+      rgba(0, 0, 0, 0.4) 50%,
+      transparent 82%
+    );
+    mask-image: radial-gradient(
+      260px circle at 50% 38%,
+      rgba(0, 0, 0, 0.95) 0%,
+      rgba(0, 0, 0, 0.4) 50%,
+      transparent 82%
+    );
+    animation: termGridMobilePulse 8s ease-in-out infinite;
+  }
+}
+
+@keyframes termGridMobilePulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #main-wrapper::after {
+    animation: none !important;
+  }
+}
+
 #main-wrapper > * {
   position: relative;
   z-index: 1;

@@ -1,0 +1,302 @@
+<div class="whoami-portfolio">
+  <!-- Terminal Hero Card -->
+  <section class="whoami-card whoami-hero" aria-label="Profile Overview">
+    <div class="whoami-terminal-bar">
+      <span class="whoami-dots" aria-hidden="true">
+        <span class="dot-red"></span>
+        <span class="dot-amber"></span>
+        <span class="dot-green"></span>
+      </span>
+      <span class="whoami-cmd">0xCyNj4X@CyberSec:~$ whoami --verbose</span>
+      {% if page.availability and page.availability != '' %}
+        <span class="whoami-status-pill">
+          <span class="whoami-status-dot" aria-hidden="true"></span>
+          {{ page.availability }}
+        </span>
+      {% endif %}
+    </div>
+
+    <div class="whoami-hero-body">
+      <h1 class="whoami-name">{{ page.full_name | default: site.title }}</h1>
+
+      {% if page.role_title and page.role_title != '' %}
+        <p class="whoami-role">{{ page.role_title }}</p>
+      {% endif %}
+
+      <div class="whoami-contact-row">
+        {% if page.location and page.location != '' %}
+          <span class="whoami-contact-chip">
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            <span>{{ page.location }}</span>
+          </span>
+        {% endif %}
+
+        {% if page.phone and page.phone != '' %}
+          {% assign tel_clean = page.phone | remove: ' ' %}
+          <a class="whoami-contact-chip is-link" href="tel:{{ tel_clean }}">
+            <i class="fas fa-phone-alt" aria-hidden="true"></i>
+            <span>{{ page.phone }}</span>
+          </a>
+        {% endif %}
+
+        {% if page.email and page.email != '' %}
+          <a class="whoami-contact-chip is-link" href="mailto:{{ page.email }}">
+            <i class="fas fa-envelope" aria-hidden="true"></i>
+            <span>{{ page.email }}</span>
+          </a>
+        {% endif %}
+
+        {% if page.linkedin and page.linkedin != '' %}
+          {% if page.linkedin contains '://' %}
+            {% assign linkedin_href = page.linkedin %}
+          {% else %}
+            {% assign linkedin_href = page.linkedin | prepend: 'https://' %}
+          {% endif %}
+          {% assign linkedin_display = linkedin_href | remove: 'https://' | remove: 'http://' | remove: 'www.' %}
+          <a class="whoami-contact-chip is-link" href="{{ linkedin_href }}" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-linkedin" aria-hidden="true"></i>
+            <span>{{ linkedin_display }}</span>
+          </a>
+        {% endif %}
+      </div>
+
+      {% if page.platforms and page.platforms.size > 0 %}
+        <div class="whoami-platforms-row" aria-label="Cybersecurity Platforms">
+          {% for platform in page.platforms %}
+            {% if platform.url and platform.url != '' %}
+              <a class="whoami-platform-pill is-link" href="{{ platform.url }}" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-terminal" aria-hidden="true"></i>
+                <span>{{ platform.name }}</span>
+                <i class="fas fa-arrow-up-right-from-square whoami-ext-icon" aria-hidden="true"></i>
+              </a>
+            {% else %}
+              <span class="whoami-platform-pill">
+                <i class="fas fa-terminal" aria-hidden="true"></i>
+                <span>{{ platform.name }}</span>
+              </span>
+            {% endif %}
+          {% endfor %}
+        </div>
+      {% endif %}
+    </div>
+  </section>
+
+  <!-- Summary -->
+  {% if page.summary and page.summary != '' %}
+    <section class="whoami-section">
+      <h2 class="whoami-section-title">
+        <span class="whoami-prompt-prefix" aria-hidden="true">&gt;</span>
+        Summary
+      </h2>
+      <div class="whoami-card whoami-summary-card">
+        <p>{{ page.summary }}</p>
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- Skills -->
+  {% if page.skills and page.skills.size > 0 %}
+    <section class="whoami-section">
+      <h2 class="whoami-section-title">
+        <span class="whoami-prompt-prefix" aria-hidden="true">&gt;</span>
+        Skills
+      </h2>
+      <div class="whoami-skills-grid">
+        {% for group in page.skills %}
+          <div class="whoami-card whoami-skill-card">
+            <h3 class="whoami-card-subtitle">{{ group.category }}</h3>
+            {% if group.items and group.items.size > 0 %}
+              <ul class="whoami-pill-list">
+                {% for skill in group.items %}
+                  <li class="whoami-skill-pill">{{ skill }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- Projects -->
+  {% if page.projects and page.projects.size > 0 %}
+    <section class="whoami-section">
+      <h2 class="whoami-section-title">
+        <span class="whoami-prompt-prefix" aria-hidden="true">&gt;</span>
+        Projects
+      </h2>
+      <div class="whoami-stack">
+        {% for project in page.projects %}
+          <article class="whoami-card whoami-entry-card">
+            <header class="whoami-entry-head">
+              <h3 class="whoami-entry-title">{{ project.title }}</h3>
+              {% if project.badge_label and project.badge_label != '' %}
+                {% if project.badge_url and project.badge_url != '' %}
+                  {% if project.badge_url contains '://' or project.badge_url contains '/' %}
+                    {% assign badge_href = project.badge_url %}
+                  {% else %}
+                    {% assign badge_href = project.badge_url | relative_url %}
+                  {% endif %}
+                  <a class="whoami-meta-badge is-link" href="{{ badge_href }}" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-file-alt" aria-hidden="true"></i>
+                    <span>{{ project.badge_label }}</span>
+                    <i class="fas fa-arrow-up-right-from-square whoami-ext-icon" aria-hidden="true"></i>
+                  </a>
+                {% else %}
+                  <span class="whoami-meta-badge">
+                    <i class="fas fa-file-alt" aria-hidden="true"></i>
+                    <span>{{ project.badge_label }}</span>
+                  </span>
+                {% endif %}
+              {% endif %}
+            </header>
+
+            {% if project.highlights and project.highlights.size > 0 %}
+              <ul class="whoami-bullets">
+                {% for point in project.highlights %}
+                  <li>{{ point }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- Work Experience -->
+  {% if page.experience and page.experience.size > 0 %}
+    <section class="whoami-section">
+      <h2 class="whoami-section-title">
+        <span class="whoami-prompt-prefix" aria-hidden="true">&gt;</span>
+        Work Experience
+      </h2>
+      <div class="whoami-stack">
+        {% for job in page.experience %}
+          <article class="whoami-card whoami-entry-card">
+            <header class="whoami-entry-head">
+              <div class="whoami-entry-heading-group">
+                <h3 class="whoami-entry-title">{{ job.role }}</h3>
+                <div class="whoami-entry-org">
+                  <span>{{ job.organization }}</span>
+                  {% if job.location and job.location != '' %}
+                    <span class="whoami-sep" aria-hidden="true">//</span>
+                    <span class="whoami-entry-loc">{{ job.location }}</span>
+                  {% endif %}
+                </div>
+              </div>
+              {% if job.period and job.period != '' %}
+                <span class="whoami-date-pill">{{ job.period }}</span>
+              {% endif %}
+            </header>
+
+            {% if job.highlights and job.highlights.size > 0 %}
+              <ul class="whoami-bullets">
+                {% for point in job.highlights %}
+                  <li>{{ point }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  <!-- Certifications & Trainings -->
+  {% if page.certifications.size > 0 or page.trainings.size > 0 %}
+    <div class="whoami-dual-grid">
+      {% if page.certifications and page.certifications.size > 0 %}
+        <section class="whoami-section">
+          <h2 class="whoami-section-title">
+            <span class="whoami-prompt-prefix" aria-hidden="true">&gt;</span>
+            Certifications
+          </h2>
+          <div class="whoami-card whoami-cred-card">
+            <ul class="whoami-cred-list">
+              {% for cert in page.certifications %}
+                <li class="whoami-cred-item">
+                  <div class="whoami-cred-info">
+                    <span class="whoami-cred-name">{{ cert.name }}</span>
+                    {% if cert.issuer and cert.issuer != '' %}
+                      <span class="whoami-cred-org">{{ cert.issuer }}</span>
+                    {% endif %}
+                  </div>
+                  {% if cert.date and cert.date != '' %}
+                    <span class="whoami-date-pill">{{ cert.date }}</span>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </section>
+      {% endif %}
+
+      {% if page.trainings and page.trainings.size > 0 %}
+        <section class="whoami-section">
+          <h2 class="whoami-section-title">
+            <span class="whoami-prompt-prefix" aria-hidden="true">&gt;</span>
+            Trainings
+          </h2>
+          <div class="whoami-card whoami-cred-card">
+            <ul class="whoami-cred-list">
+              {% for training in page.trainings %}
+                <li class="whoami-cred-item">
+                  <div class="whoami-cred-info">
+                    <span class="whoami-cred-name">{{ training.name }}</span>
+                    {% if training.provider and training.provider != '' %}
+                      <span class="whoami-cred-org">{{ training.provider }}</span>
+                    {% endif %}
+                  </div>
+                  {% if training.date and training.date != '' %}
+                    <span class="whoami-date-pill{% if training.date == 'Ongoing' %} is-active{% endif %}">{{ training.date }}</span>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        </section>
+      {% endif %}
+    </div>
+  {% endif %}
+
+  <!-- Education -->
+  {% if page.education and page.education.size > 0 %}
+    <section class="whoami-section">
+      <h2 class="whoami-section-title">
+        <span class="whoami-prompt-prefix" aria-hidden="true">&gt;</span>
+        Education
+      </h2>
+      <div class="whoami-edu-grid">
+        {% for edu in page.education %}
+          <article class="whoami-card whoami-entry-card">
+            <header class="whoami-entry-head">
+              <div class="whoami-entry-heading-group">
+                <h3 class="whoami-entry-title">{{ edu.degree }}</h3>
+                <div class="whoami-entry-org">
+                  <span>{{ edu.institution }}</span>
+                  {% if edu.location and edu.location != '' %}
+                    <span class="whoami-sep" aria-hidden="true">//</span>
+                    <span class="whoami-entry-loc">{{ edu.location }}</span>
+                  {% endif %}
+                </div>
+              </div>
+              {% if edu.period and edu.period != '' %}
+                <span class="whoami-date-pill">{{ edu.period }}</span>
+              {% endif %}
+            </header>
+          </article>
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
+
+  {% assign stripped_content = content | strip %}
+  {% if stripped_content != '' %}
+    <section class="whoami-section">
+      <div class="whoami-card content">
+        {{ content }}
+      </div>
+    </section>
+  {% endif %}
+</div>

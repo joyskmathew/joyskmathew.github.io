@@ -6,7 +6,11 @@ layout: default
   {% if page.dynamic_title != false %}
     <h1 class="dynamic-title">{{ page.title }}</h1>
   {% endif %}
-  <div class="content">
-    {{ content }}
-  </div>
+  {% if page.portfolio %}
+    {% include about-portfolio.html %}
+  {% else %}
+    <div class="content">
+      {{ content }}
+    </div>
+  {% endif %}
 </article>

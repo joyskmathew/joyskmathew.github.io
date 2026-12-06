@@ -629,14 +629,19 @@ nav[aria-label="Page Navigation"] .pagination {
   cursor: default;
 }
 
-/* Completed Reading Cards: entire card turns neutral grey */
+/* Completed Reading Cards: opaque neutral grey surface (blocks gridlines behind card) */
 #post-list .card-wrapper.is-read-completed {
-  background-color: rgba(148, 163, 184, 0.08) !important;
+  background-color: #141817 !important;
   border-color: rgba(148, 163, 184, 0.28) !important;
   box-shadow: none !important;
+  opacity: 1 !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+#post-list .card-wrapper.is-read-completed .post-preview {
   filter: grayscale(1);
-  opacity: 0.7;
-  transition: opacity 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, filter 0.2s ease;
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
 }
 
 #post-list .card-wrapper.is-read-completed::before,
@@ -651,7 +656,12 @@ nav[aria-label="Page Navigation"] .pagination {
   border-color: rgba(148, 163, 184, 0.45) !important;
   box-shadow: none !important;
   transform: none !important;
-  opacity: 0.86;
+}
+
+#post-list .card-wrapper.is-read-completed:hover .post-preview,
+#post-list .card-wrapper.is-read-completed:active .post-preview,
+#post-list .card-wrapper.is-read-completed.is-touch-active .post-preview {
+  opacity: 0.88;
 }
 
 #post-list .card-wrapper.is-read-completed .card-body .card-title,
