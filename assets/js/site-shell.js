@@ -142,11 +142,51 @@
     }
   }
 
+  function initCyberGridHover() {
+    var mainWrap = document.getElementById('main-wrapper');
+    if (!mainWrap) return;
+
+    var lastClientX = null;
+    var lastClientY = null;
+    var rafId = 0;
+
+    function applyPoint() {
+      rafId = 0;
+      if (lastClientX === null || lastClientY === null) return;
+      var rect = mainWrap.getBoundingClientRect();
+      var x = Math.round(lastClientX - rect.left);
+      var y = Math.round(lastClientY - rect.top);
+      mainWrap.style.setProperty('--gx', x + 'px');
+      mainWrap.style.setProperty('--gy', y + 'px');
+      mainWrap.classList.add('is-grid-active');
+    }
+
+    mainWrap.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      lastClientX = e.clientX;
+      lastClientY = e.clientY;
+      if (!rafId) rafId = window.requestAnimationFrame(applyPoint);
+    }, { passive: true });
+
+    mainWrap.addEventListener('pointerleave', function () {
+      lastClientX = null;
+      lastClientY = null;
+      mainWrap.classList.remove('is-grid-active');
+    });
+
+    window.addEventListener('scroll', function () {
+      if (lastClientX !== null && lastClientY !== null && !rafId) {
+        rafId = window.requestAnimationFrame(applyPoint);
+      }
+    }, { passive: true });
+  }
+
   function initAll() {
     initSidebarDrawer();
     initSearchViewToggle();
     initBackToTopBehavior();
     initImagePopups();
+    initCyberGridHover();
   }
 
   if (document.readyState === 'loading') {

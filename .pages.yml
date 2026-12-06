@@ -60,10 +60,16 @@ content:
             - Testing 19
             - Testing 20
 
+      - name: new_categories
+        label: Add New Categories
+        type: string
+        list: true
+        description: "If a category is not in Categories above, type it here (auto-added to Categories dropdown on build)"
+
       - name: tags
         label: Tags
         type: select
-        description: "Select existing tags to avoid duplicates, or type to add a new tag"
+        description: "Select existing tags to avoid duplicates"
         options:
           multiple: true
           creatable: true
@@ -75,6 +81,12 @@ content:
             - Test
             - Test Book
             - World
+
+      - name: new_tags
+        label: Add New Tags
+        type: string
+        list: true
+        description: "If a tag is not in Tags above, type it here (auto-added to Tags dropdown on build)"
 
       - name: description
         label: Summary / Description
@@ -114,7 +126,7 @@ content:
       - name: body
         label: Content
         type: rich-text
-        description: "Type / to insert a Checklist, Spoiler, or Inline Callout ([tip]..[/tip], [warning]..[/warning], [note]..[/note])."
+        description: "Type / to insert a Checklist, Spoiler, or Callout ([tip]..[/tip], [hint]..[/hint], [warning]..[/warning], [info]..[/info])."
         options:
           media: images
           snippets:
@@ -129,10 +141,12 @@ content:
                 %%
             - label: "💡 Inline Tip"
               source: "[tip]Helpful tip here[/tip]"
+            - label: "🧭 Inline Hint"
+              source: "[hint]Helpful hint here[/hint]"
             - label: "⚠️ Inline Warning"
               source: "[warning]Important warning here[/warning]"
-            - label: "📝 Inline Note"
-              source: "[note]Key note here[/note]"
+            - label: "ℹ️ Inline Info"
+              source: "[info]Key info here[/info]"
 
   - name: flashcards
     label: Flashcards
@@ -173,6 +187,12 @@ content:
             - Malware Analysis
             - Testing
 
+      - name: new_categories
+        label: Add New Categories
+        type: string
+        list: true
+        description: "If a category is not in Categories above, type it here"
+
       - name: tags
         label: Tags
         type: select
@@ -186,6 +206,12 @@ content:
             - Phishing
             - SIEM
             - Logs
+
+      - name: new_tags
+        label: Add New Tags
+        type: string
+        list: true
+        description: "If a tag is not in Tags above, type it here"
 
       - name: description
         label: Summary / Description
@@ -284,6 +310,12 @@ content:
             - Malware Analysis
             - Testing
 
+      - name: new_categories
+        label: Add New Categories
+        type: string
+        list: true
+        description: "If a category is not in Categories above, type it here"
+
       - name: tags
         label: Tags
         type: select
@@ -296,6 +328,12 @@ content:
             - SIEM
             - Blue Team
             - DFIR
+
+      - name: new_tags
+        label: Add New Tags
+        type: string
+        list: true
+        description: "If a tag is not in Tags above, type it here"
 
       - name: description
         label: Summary / Description

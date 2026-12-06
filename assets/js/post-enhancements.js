@@ -142,10 +142,10 @@
         }
       });
 
-      /* Pass 4: Two-line callouts: Line 1 = Icon + HINT/WARNING/INFO label, Line 2 = callout body */
+      /* Pass 4: Two-line callouts: Line 1 = Icon + TIP/HINT/WARNING/INFO label, Line 2 = callout body */
       var CALLOUT_META = {
-        tip: { cls: 'tip', label: 'Hint', icon: 'fas fa-lightbulb' },
-        hint: { cls: 'tip', label: 'Hint', icon: 'fas fa-lightbulb' },
+        tip: { cls: 'tip', label: 'Tip', icon: 'fas fa-lightbulb' },
+        hint: { cls: 'hint', label: 'Hint', icon: 'fas fa-wand-magic-sparkles' },
         warning: { cls: 'warning', label: 'Warning', icon: 'fas fa-triangle-exclamation' },
         note: { cls: 'note', label: 'Info', icon: 'fas fa-circle-info' },
         info: { cls: 'note', label: 'Info', icon: 'fas fa-circle-info' }

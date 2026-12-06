@@ -1,12 +1,3 @@
-/* Cybergrid background on blog posts and study pages */
-#main-wrapper:has(main > article:not(.card-wrapper):not(.term-search-card)) {
-  background-color: var(--t-bg) !important;
-  background-image:
-    linear-gradient(var(--t-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--t-grid) 1px, transparent 1px) !important;
-  background-size: 26px 26px !important;
-}
-
 /* Differentiated Post Hero Header Card (title, description, main image, meta) */
 main > article:not(.card-wrapper):not(.term-search-card) > header {
   background-color: var(--t-surface);
@@ -1798,7 +1789,7 @@ article:not(.card-wrapper) .content .auto-img-caption {
   hyphens: none !important;
 }
 
-/* Stand-out Two-Line Terminal Callouts (Line 1: Icon + HINT/WARNING/INFO, Line 2: Callout Text) */
+/* Stand-out Two-Line Dotted Terminal Callouts (Line 1: Icon + TIP/HINT/WARNING/INFO, Line 2: Callout Text) */
 .term-callout-block,
 .term-callout-inline {
   display: flex;
@@ -1809,7 +1800,8 @@ article:not(.card-wrapper) .content .auto-img-caption {
   margin: 1.25rem 0;
   padding: 0.9rem 1.15rem;
   border-radius: 8px;
-  border-left-width: 4px !important;
+  border-style: dotted !important;
+  border-width: 2px !important;
   transition: box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
@@ -1845,28 +1837,43 @@ article:not(.card-wrapper) .content .auto-img-caption {
   min-width: 0;
 }
 
-/* Hint / Tip: Vibrant Violet (stands out clearly against green blog chrome) */
+/* Tip: Warm Gold */
 .term-callout-tip {
-  border: 1.5px solid rgba(192, 132, 252, 0.42);
-  border-left-color: #c084fc !important;
-  background-color: rgba(168, 85, 247, 0.11);
+  border: 2px dotted rgba(250, 204, 21, 0.56);
+  background-color: rgba(234, 179, 8, 0.1);
 }
 .term-callout-tip .term-callout-icon {
+  color: #fde047;
+  background-color: rgba(234, 179, 8, 0.22);
+}
+.term-callout-tip .term-callout-label {
+  color: #fde047;
+}
+.term-callout-tip:hover {
+  border-color: rgba(250, 204, 21, 0.9);
+  box-shadow: 0 0 18px rgba(234, 179, 8, 0.22);
+}
+
+/* Hint: Vibrant Violet */
+.term-callout-hint {
+  border: 2px dotted rgba(192, 132, 252, 0.56);
+  background-color: rgba(168, 85, 247, 0.11);
+}
+.term-callout-hint .term-callout-icon {
   color: #d8b4fe;
   background-color: rgba(168, 85, 247, 0.24);
 }
-.term-callout-tip .term-callout-label {
+.term-callout-hint .term-callout-label {
   color: #d8b4fe;
 }
-.term-callout-tip:hover {
-  border-color: rgba(192, 132, 252, 0.72);
+.term-callout-hint:hover {
+  border-color: rgba(192, 132, 252, 0.9);
   box-shadow: 0 0 18px rgba(168, 85, 247, 0.24);
 }
 
 /* Warning: Vibrant Coral-Orange */
 .term-callout-warning {
-  border: 1.5px solid rgba(251, 146, 60, 0.45);
-  border-left-color: #fb923c !important;
+  border: 2px dotted rgba(251, 146, 60, 0.58);
   background-color: rgba(249, 115, 22, 0.12);
 }
 .term-callout-warning .term-callout-icon {
@@ -1877,14 +1884,13 @@ article:not(.card-wrapper) .content .auto-img-caption {
   color: #fdba74;
 }
 .term-callout-warning:hover {
-  border-color: rgba(251, 146, 60, 0.75);
+  border-color: rgba(251, 146, 60, 0.9);
   box-shadow: 0 0 18px rgba(249, 115, 22, 0.24);
 }
 
 /* Info / Note: Electric Sky-Cyan */
 .term-callout-note {
-  border: 1.5px solid rgba(56, 189, 248, 0.45);
-  border-left-color: #38bdf8 !important;
+  border: 2px dotted rgba(56, 189, 248, 0.58);
   background-color: rgba(14, 165, 233, 0.11);
 }
 .term-callout-note .term-callout-icon {
@@ -1895,26 +1901,35 @@ article:not(.card-wrapper) .content .auto-img-caption {
   color: #7dd3fc;
 }
 .term-callout-note:hover {
-  border-color: rgba(56, 189, 248, 0.75);
+  border-color: rgba(56, 189, 248, 0.9);
   box-shadow: 0 0 18px rgba(56, 189, 248, 0.24);
 }
 
 @media (prefers-color-scheme: light) {
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-tip {
-    border-color: rgba(126, 34, 206, 0.36);
-    border-left-color: #7e22ce !important;
-    background-color: rgba(147, 51, 234, 0.08);
+    border-color: rgba(161, 98, 7, 0.48);
+    background-color: rgba(234, 179, 8, 0.1);
   }
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-tip .term-callout-icon,
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-tip .term-callout-label {
-    color: #7e22ce;
+    color: #a16207;
   }
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-tip .term-callout-icon {
+    background-color: rgba(234, 179, 8, 0.2);
+  }
+  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-hint {
+    border-color: rgba(126, 34, 206, 0.48);
+    background-color: rgba(147, 51, 234, 0.08);
+  }
+  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-hint .term-callout-icon,
+  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-hint .term-callout-label {
+    color: #7e22ce;
+  }
+  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-hint .term-callout-icon {
     background-color: rgba(147, 51, 234, 0.15);
   }
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-warning {
-    border-color: rgba(194, 65, 12, 0.38);
-    border-left-color: #ea580c !important;
+    border-color: rgba(194, 65, 12, 0.48);
     background-color: rgba(249, 115, 22, 0.09);
   }
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-warning .term-callout-icon,
@@ -1925,8 +1940,7 @@ article:not(.card-wrapper) .content .auto-img-caption {
     background-color: rgba(249, 115, 22, 0.16);
   }
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-note {
-    border-color: rgba(3, 105, 161, 0.38);
-    border-left-color: #0284c7 !important;
+    border-color: rgba(3, 105, 161, 0.48);
     background-color: rgba(14, 165, 233, 0.08);
   }
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-callout-note .term-callout-icon,
@@ -1940,24 +1954,37 @@ article:not(.card-wrapper) .content .auto-img-caption {
 
 html[data-mode="light"] .term-callout-tip,
 html[data-bs-theme="light"] .term-callout-tip {
-  border-color: rgba(126, 34, 206, 0.36);
-  border-left-color: #7e22ce !important;
-  background-color: rgba(147, 51, 234, 0.08);
+  border-color: rgba(161, 98, 7, 0.48);
+  background-color: rgba(234, 179, 8, 0.1);
 }
 html[data-mode="light"] .term-callout-tip .term-callout-icon,
 html[data-bs-theme="light"] .term-callout-tip .term-callout-icon {
-  color: #7e22ce;
-  background-color: rgba(147, 51, 234, 0.15);
+  color: #a16207;
+  background-color: rgba(234, 179, 8, 0.2);
 }
 html[data-mode="light"] .term-callout-tip .term-callout-label,
 html[data-bs-theme="light"] .term-callout-tip .term-callout-label {
+  color: #a16207;
+}
+
+html[data-mode="light"] .term-callout-hint,
+html[data-bs-theme="light"] .term-callout-hint {
+  border-color: rgba(126, 34, 206, 0.48);
+  background-color: rgba(147, 51, 234, 0.08);
+}
+html[data-mode="light"] .term-callout-hint .term-callout-icon,
+html[data-bs-theme="light"] .term-callout-hint .term-callout-icon {
+  color: #7e22ce;
+  background-color: rgba(147, 51, 234, 0.15);
+}
+html[data-mode="light"] .term-callout-hint .term-callout-label,
+html[data-bs-theme="light"] .term-callout-hint .term-callout-label {
   color: #7e22ce;
 }
 
 html[data-mode="light"] .term-callout-warning,
 html[data-bs-theme="light"] .term-callout-warning {
-  border-color: rgba(194, 65, 12, 0.38);
-  border-left-color: #ea580c !important;
+  border-color: rgba(194, 65, 12, 0.48);
   background-color: rgba(249, 115, 22, 0.09);
 }
 html[data-mode="light"] .term-callout-warning .term-callout-icon,
@@ -1972,8 +1999,7 @@ html[data-bs-theme="light"] .term-callout-warning .term-callout-label {
 
 html[data-mode="light"] .term-callout-note,
 html[data-bs-theme="light"] .term-callout-note {
-  border-color: rgba(3, 105, 161, 0.38);
-  border-left-color: #0284c7 !important;
+  border-color: rgba(3, 105, 161, 0.48);
   background-color: rgba(14, 165, 233, 0.08);
 }
 html[data-mode="light"] .term-callout-note .term-callout-icon,

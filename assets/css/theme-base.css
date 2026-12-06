@@ -71,7 +71,9 @@ html[data-bs-theme="dark"] {
   --t-search-hit-bg: rgba(74, 222, 128, 0.22);
   --t-search-hit-text: #86efac;
   --t-kbd-bg: #141e19;
-  --t-grid: rgba(74, 222, 128, 0.032);
+  --t-grid: rgba(74, 222, 128, 0.068);
+  --t-grid-glow: rgba(74, 222, 128, 0.34);
+  --t-grid-spot: rgba(74, 222, 128, 0.075);
 
   --bs-body-font-family: 'JetBrains Mono', monospace;
   --main-bg: var(--t-bg) !important;
@@ -164,7 +166,9 @@ html[data-bs-theme="dark"] {
     --t-search-hit-bg: rgba(21, 128, 61, 0.16);
     --t-search-hit-text: #14532d;
     --t-kbd-bg: #edf2ef;
-    --t-grid: rgba(21, 128, 61, 0.045);
+    --t-grid: rgba(21, 128, 61, 0.085);
+    --t-grid-glow: rgba(21, 128, 61, 0.28);
+    --t-grid-spot: rgba(21, 128, 61, 0.07);
   }
 }
 
@@ -240,7 +244,9 @@ html[data-bs-theme="light"] {
   --t-search-hit-bg: rgba(21, 128, 61, 0.16);
   --t-search-hit-text: #14532d;
   --t-kbd-bg: #edf2ef;
-  --t-grid: rgba(21, 128, 61, 0.045);
+  --t-grid: rgba(21, 128, 61, 0.085);
+  --t-grid-glow: rgba(21, 128, 61, 0.28);
+  --t-grid-spot: rgba(21, 128, 61, 0.07);
 }
 
 /* Custom arrowless autohiding scrollbars (hidden unless hovered or actively scrolling) */
