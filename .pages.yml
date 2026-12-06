@@ -81,6 +81,12 @@ content:
             - Test
             - Test Book
             - World
+            - Blue Team
+            - Logs
+            - Phishing
+            - Ports
+            - Protocols
+            - SIEM
 
       - name: new_tags
         label: Add New Tags
@@ -186,6 +192,23 @@ content:
             - Incident Response
             - Malware Analysis
             - Testing
+            - Testing 10
+            - Testing 11
+            - Testing 12
+            - Testing 13
+            - Testing 14
+            - Testing 15
+            - Testing 16
+            - Testing 17
+            - Testing 18
+            - Testing 19
+            - Testing 2
+            - Testing 20
+            - Testing 4 Testing 4 Testing 4
+            - Testing 6
+            - Testing 7
+            - Testing 8
+            - Testing 9
 
       - name: new_categories
         label: Add New Categories
@@ -206,6 +229,13 @@ content:
             - Phishing
             - SIEM
             - Logs
+            - Are you sure?
+            - Hello
+            - Hello My Dear
+            - Play Time
+            - Test
+            - Test Book
+            - World
 
       - name: new_tags
         label: Add New Tags
@@ -309,6 +339,23 @@ content:
             - Incident Response
             - Malware Analysis
             - Testing
+            - Testing 10
+            - Testing 11
+            - Testing 12
+            - Testing 13
+            - Testing 14
+            - Testing 15
+            - Testing 16
+            - Testing 17
+            - Testing 18
+            - Testing 19
+            - Testing 2
+            - Testing 20
+            - Testing 4 Testing 4 Testing 4
+            - Testing 6
+            - Testing 7
+            - Testing 8
+            - Testing 9
 
       - name: new_categories
         label: Add New Categories
@@ -328,6 +375,15 @@ content:
             - SIEM
             - Blue Team
             - DFIR
+            - Are you sure?
+            - Hello
+            - Hello My Dear
+            - Play Time
+            - Ports
+            - Protocols
+            - Test
+            - Test Book
+            - World
 
       - name: new_tags
         label: Add New Tags

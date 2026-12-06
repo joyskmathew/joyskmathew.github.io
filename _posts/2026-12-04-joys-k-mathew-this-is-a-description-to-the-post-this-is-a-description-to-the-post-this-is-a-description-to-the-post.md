@@ -23,7 +23,7 @@ description: >-
   description to the post  This is a description to the post Thank you. This is
   a description to the post
 image:
-  path: /assets/img/posts/task1.jpeg
+  path: /assets/img/posts/Joys_K_Mathew_This_is_a_description_to_the_post_This_is_a_description_to_the_post_This_is_a_description_to_the_post/task1.jpeg
 pin: true
 math: true
 mermaid: true

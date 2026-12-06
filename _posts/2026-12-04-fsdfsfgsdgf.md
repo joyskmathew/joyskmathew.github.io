@@ -7,7 +7,7 @@ tags:
   - Test
 description: This is a description to the post
 image:
-  path: /assets/img/posts/task11.jpeg
+  path: /assets/img/posts/fsdfsfgsdgf/task11.jpeg
 pin: false
 math: true
 mermaid: true
@@ -50,6 +50,6 @@ Et amet quo repellendus laboris esse velit libero. Cupiditate minim quidem ullam
 
 Mollit expedita distinctio excepturi reprehenderit proident est officia. Voluptas veniam esse nihil minus proident maxime ut amet. Assumenda fugiat deleniti ut do ea tempor in.
 
-![Hello](/assets/img/posts/task11.jpeg)
+![Hello](/assets/img/posts/fsdfsfgsdgf/task11.jpeg)
 
 /
