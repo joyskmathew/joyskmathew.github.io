@@ -1050,7 +1050,9 @@ html[data-bs-theme="light"] .tp-tone-1 {
 }
 
 .tp-edu-period {
-  flex: 0 0 auto;
+  position: absolute;
+  top: 0.95rem;
+  right: 1.15rem;
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
@@ -1126,6 +1128,10 @@ html[data-bs-theme="light"] .tp-tone-1 {
   .tp-edu-card-head {
     flex-wrap: wrap;
     gap: 0.55rem;
+  }
+
+  .tp-edu-period {
+    position: static;
   }
 
   .tp-edu-logo {
