@@ -661,16 +661,17 @@ content:
             label: University / Institution
             type: string
             required: true
+          - name: logo
+            label: University Logo (Optional)
+            type: image
+            options:
+              media: images
           - name: location
-            label: Location
+            label: Location (Optional)
             type: string
           - name: period
             label: Date Period
             type: string
-          - name: highlights
-            label: Coursework / Focus Points (Optional)
-            type: string
-            list: true
 
       - name: body
         label: Additional Markdown Notes (Optional)

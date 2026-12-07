@@ -344,81 +344,151 @@
         </section>
       {% endif %}
 
-      <!-- TAB 05: EDUCATION (Interactive Vertical Timeline) -->
+      <!-- TAB 05: EDUCATION (Reversed Year Timeline 2027..2018, Two Matching Accent Colors) -->
       {% if page.education and page.education.size > 0 %}
+        {% assign now_year = site.time | date: '%Y' | plus: 0 %}
+        {% if now_year < 2026 %}{% assign now_year = 2026 %}{% endif %}
+        {% assign edu_min_y = 9999 %}
+        {% assign edu_max_y = 0 %}
+
+        {% for edu in page.education %}
+          {% assign tokens = edu.period | replace: '-', ' ' | replace: '–', ' ' | split: ' ' %}
+          {% for tok in tokens %}
+            {% assign y_num = tok | plus: 0 %}
+            {% if y_num >= 1980 and y_num <= 2100 %}
+              {% if y_num < edu_min_y %}{% assign edu_min_y = y_num %}{% endif %}
+              {% if y_num > edu_max_y %}{% assign edu_max_y = y_num %}{% endif %}
+            {% endif %}
+          {% endfor %}
+          {% assign p_down = edu.period | downcase %}
+          {% if p_down contains 'ongoing' or p_down contains 'present' %}
+            {% if now_year > edu_max_y %}{% assign edu_max_y = now_year %}{% endif %}
+          {% endif %}
+        {% endfor %}
+
+        {% if edu_min_y > 9000 %}{% assign edu_min_y = 2018 %}{% endif %}
+        {% if edu_max_y == 0 %}{% assign edu_max_y = 2027 %}{% endif %}
+        {% assign total_year_rows = edu_max_y | minus: edu_min_y | plus: 1 %}
+
         <section id="tp-panel-education" class="tp-panel" role="tabpanel" aria-labelledby="tp-tab-education" data-tp-panel="education" hidden>
-          <div class="tp-tl-split" data-tp-timeline>
-            <div class="tp-tl-rail-col">
-              <div class="tp-cmd-line tp-pane-prompt">
-                <span class="tp-ps1">$</span>
-                <span>timeline --academics</span>
-              </div>
-              <div class="tp-tl-rail" role="listbox" aria-label="Education Timeline">
-                {% for edu in page.education %}
-                  <button type="button" class="tp-tl-item{% if forloop.first %} is-active{% endif %}" role="option" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-tp-tl-item="{{ forloop.index0 }}">
-                    <span class="tp-tl-node" aria-hidden="true"></span>
-                    <span class="tp-tl-item-body">
-                      <span class="tp-tl-item-period">{{ edu.period }}</span>
-                      <span class="tp-tl-item-title">{{ edu.degree }}</span>
-                      <span class="tp-tl-item-sub">{{ edu.institution }}{% if edu.location and edu.location != '' %} · {{ edu.location }}{% endif %}</span>
-                    </span>
-                  </button>
-                {% endfor %}
-              </div>
+          <div class="tp-edu-view" data-tp-edu-timeline>
+            <div class="tp-cmd-line tp-edu-topbar">
+              <span class="tp-ps1">$</span>
+              <span>timeline --education {{ edu_max_y }}..{{ edu_min_y }}</span>
             </div>
 
-            <div class="tp-tl-detail-col">
-              {% for edu in page.education %}
-                <article class="tp-tl-detail{% if forloop.first %} is-active{% endif %}" data-tp-tl-detail="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
-                  <div class="tp-cmd-line">
-                    <span class="tp-ps1">$</span>
-                    <span>inspect --degree "{{ edu.institution }}"</span>
-                    {% if edu.period and edu.period != '' %}
-                      <span class="tp-badge">{{ edu.period }}</span>
-                    {% endif %}
-                  </div>
+            <div class="tp-edu-board" style="--tp-year-rows: {{ total_year_rows }};">
+              <div class="tp-year-spine" aria-hidden="true"></div>
 
-                  <h2 class="tp-detail-title">{{ edu.degree }}</h2>
-                  <div class="tp-detail-meta">
-                    <span class="tp-detail-org">{{ edu.institution }}</span>
-                    {% if edu.location and edu.location != '' %}
-                      <span class="tp-detail-loc">
-                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                        <span>{{ edu.location }}</span>
+              {% for y in (edu_min_y..edu_max_y) reversed %}
+                {% assign y_row = edu_max_y | minus: y | plus: 1 %}
+                {% assign matched_idx = -1 %}
+                {% assign matched_tone = 0 %}
+
+                {% for edu in page.education %}
+                  {% assign e_start = 9999 %}
+                  {% assign e_end = 0 %}
+                  {% assign e_tokens = edu.period | replace: '-', ' ' | replace: '–', ' ' | split: ' ' %}
+                  {% for tok in e_tokens %}
+                    {% assign yn = tok | plus: 0 %}
+                    {% if yn >= 1980 and yn <= 2100 %}
+                      {% if yn < e_start %}{% assign e_start = yn %}{% endif %}
+                      {% if yn > e_end %}{% assign e_end = yn %}{% endif %}
+                    {% endif %}
+                  {% endfor %}
+                  {% assign ep_down = edu.period | downcase %}
+                  {% if ep_down contains 'ongoing' or ep_down contains 'present' %}{% assign e_end = edu_max_y %}{% endif %}
+                  {% if y >= e_start and y <= e_end %}
+                    {% assign matched_idx = forloop.index0 %}
+                    {% assign matched_tone = forloop.index0 | modulo: 2 %}
+                    {% break %}
+                  {% endif %}
+                {% endfor %}
+
+                <div class="tp-year-tick tp-tone-{{ matched_tone }}{% if y == now_year %} is-now{% endif %}{% if matched_idx == 0 %} is-selected{% endif %}" style="grid-row: {{ y_row }};" {% if matched_idx >= 0 %}data-tp-edu-year="{{ matched_idx }}"{% endif %}>
+                  <span class="tp-year-label">
+                    {% if y == now_year %}
+                      <span class="tp-year-num is-now-num">{{ y }}</span>
+                      <span class="tp-now-tag">&#x25C2; NOW</span>
+                    {% else %}
+                      <span class="tp-year-num">{{ y }}</span>
+                    {% endif %}
+                  </span>
+                  <span class="tp-year-dot" aria-hidden="true"></span>
+                </div>
+              {% endfor %}
+
+              {% for edu in page.education %}
+                {% assign e_start = edu_min_y %}
+                {% assign e_end = edu_max_y %}
+                {% assign found_s = 9999 %}
+                {% assign found_e = 0 %}
+                {% assign e_tokens = edu.period | replace: '-', ' ' | replace: '–', ' ' | split: ' ' %}
+                {% for tok in e_tokens %}
+                  {% assign yn = tok | plus: 0 %}
+                  {% if yn >= 1980 and yn <= 2100 %}
+                    {% if yn < found_s %}{% assign found_s = yn %}{% endif %}
+                    {% if yn > found_e %}{% assign found_e = yn %}{% endif %}
+                  {% endif %}
+                {% endfor %}
+                {% if found_s < 9000 %}{% assign e_start = found_s %}{% endif %}
+                {% if found_e > 0 %}{% assign e_end = found_e %}{% endif %}
+                {% assign ep_down = edu.period | downcase %}
+                {% if ep_down contains 'ongoing' or ep_down contains 'present' %}{% assign e_end = edu_max_y %}{% endif %}
+
+                {% assign span_start_row = edu_max_y | minus: e_end | plus: 1 %}
+                {% assign span_end_row = edu_max_y | minus: e_start | plus: 2 %}
+                {% assign tone_idx = forloop.index0 | modulo: 2 %}
+                {% assign inst_down = edu.institution | downcase %}
+
+                <article
+                  class="tp-edu-card tp-tone-{{ tone_idx }}{% if forloop.first %} is-active{% endif %}"
+                  style="grid-row: {{ span_start_row }} / {{ span_end_row }};"
+                  data-tp-edu-card="{{ forloop.index0 }}"
+                  tabindex="0"
+                >
+                  <span class="tp-span-connector" aria-hidden="true"></span>
+
+                  <div class="tp-edu-card-head">
+                    <div class="tp-edu-logo" aria-hidden="true">
+                      {% if edu.logo and edu.logo != '' %}
+                        <img src="{{ edu.logo | relative_url }}" alt="{{ edu.institution }} logo" loading="lazy">
+                      {% elsif inst_down contains 'saarland' %}
+                        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M9 11L13 7L18 9.5L23 7L27 11V19C27 24.5 23 28.5 18 30C13 28.5 9 24.5 9 19V11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                          <circle cx="14.5" cy="15.5" r="2.2" stroke="currentColor" stroke-width="1.6"/>
+                          <circle cx="21.5" cy="15.5" r="2.2" stroke="currentColor" stroke-width="1.6"/>
+                          <path d="M18 17.5L16.7 20H19.3L18 17.5Z" fill="currentColor"/>
+                          <path d="M13 24H23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                      {% elsif inst_down contains 'amal' %}
+                        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <circle cx="18" cy="18" r="11" stroke="currentColor" stroke-width="1.8"/>
+                          <circle cx="18" cy="18" r="7.5" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+                          <path d="M18 10.5L22.5 13V19.5C22.5 22.3 18 24.5 18 24.5C18 24.5 13.5 22.3 13.5 19.5V13L18 10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                          <path d="M18 14V21M15 17.5H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                      {% else %}
+                        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M6 14L18 8L30 14L18 20L6 14Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                          <path d="M11 17V24C11 25.8 14.1 27.5 18 27.5C21.9 27.5 25 25.8 25 24V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                      {% endif %}
+                    </div>
+
+                    <div class="tp-edu-uni-name">{{ edu.institution }}</div>
+
+                    {% if edu.period and edu.period != '' %}
+                      <span class="tp-edu-period">
+                        <i class="far fa-calendar-alt" aria-hidden="true"></i>
+                        <span>{{ edu.period }}</span>
                       </span>
                     {% endif %}
                   </div>
 
-                  <div class="tp-edu-kv-grid">
-                    <div class="tp-kv-row">
-                      <span class="tp-kv-key">PROGRAM</span>
-                      <span class="tp-kv-val">{{ edu.degree }}</span>
-                    </div>
-                    <div class="tp-kv-row">
-                      <span class="tp-kv-key">INSTITUTION</span>
-                      <span class="tp-kv-val">{{ edu.institution }}</span>
-                    </div>
-                    {% if edu.location and edu.location != '' %}
-                      <div class="tp-kv-row">
-                        <span class="tp-kv-key">LOCATION</span>
-                        <span class="tp-kv-val">{{ edu.location }}</span>
-                      </div>
-                    {% endif %}
-                    {% if edu.period and edu.period != '' %}
-                      <div class="tp-kv-row">
-                        <span class="tp-kv-key">TIMELINE</span>
-                        <span class="tp-kv-val">{{ edu.period }}</span>
-                      </div>
-                    {% endif %}
-                  </div>
+                  <div class="tp-edu-divider" aria-hidden="true"></div>
 
-                  {% if edu.highlights and edu.highlights.size > 0 %}
-                    <ul class="tp-bullets">
-                      {% for point in edu.highlights %}
-                        <li>{{ point }}</li>
-                      {% endfor %}
-                    </ul>
-                  {% endif %}
+                  <h2 class="tp-edu-course">{{ edu.degree }}</h2>
                 </article>
               {% endfor %}
             </div>
