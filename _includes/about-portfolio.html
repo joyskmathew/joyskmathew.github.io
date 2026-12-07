@@ -405,14 +405,9 @@
                   {% endif %}
                 {% endfor %}
 
-                <div class="tp-year-tick tp-tone-{{ matched_tone }}{% if y == now_year %} is-now{% endif %}{% if matched_idx == 0 %} is-selected{% endif %}" style="grid-row: {{ y_row }};" {% if matched_idx >= 0 %}data-tp-edu-year="{{ matched_idx }}"{% endif %}>
+                <div class="tp-year-tick tp-tone-{{ matched_tone }}{% if matched_idx == 0 %} is-selected{% endif %}" style="grid-row: {{ y_row }};" {% if matched_idx >= 0 %}data-tp-edu-year="{{ matched_idx }}"{% endif %}>
                   <span class="tp-year-label">
-                    {% if y == now_year %}
-                      <span class="tp-year-num is-now-num">{{ y }}</span>
-                      <span class="tp-now-tag">&#x25C2; NOW</span>
-                    {% else %}
-                      <span class="tp-year-num">{{ y }}</span>
-                    {% endif %}
+                    <span class="tp-year-num">{{ y }}</span>
                   </span>
                   <span class="tp-year-dot" aria-hidden="true"></span>
                 </div>
@@ -480,7 +475,6 @@
 
                     {% if edu.period and edu.period != '' %}
                       <span class="tp-edu-period">
-                        <i class="far fa-calendar-alt" aria-hidden="true"></i>
                         <span>{{ edu.period }}</span>
                       </span>
                     {% endif %}

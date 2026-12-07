@@ -863,12 +863,12 @@
   align-items: stretch;
 }
 
-/* Two matching cyber-terminal colors (Emerald + Cyber Cyan) */
+/* Two distinct non-green cyber accents matching dark obsidian + grid (Violet + Cyan) */
 .tp-tone-0 {
-  --tp-tone: var(--t-accent);
-  --tp-tone-border: var(--t-accent-border);
-  --tp-tone-soft: var(--t-accent-soft);
-  --tp-tone-glow: var(--t-accent-glow);
+  --tp-tone: #a78bfa;
+  --tp-tone-border: rgba(167, 139, 250, 0.44);
+  --tp-tone-soft: rgba(167, 139, 250, 0.09);
+  --tp-tone-glow: rgba(167, 139, 250, 0.2);
 }
 
 .tp-tone-1 {
@@ -876,6 +876,14 @@
   --tp-tone-border: rgba(34, 211, 238, 0.44);
   --tp-tone-soft: rgba(34, 211, 238, 0.08);
   --tp-tone-glow: rgba(34, 211, 238, 0.18);
+}
+
+html[data-mode="light"] .tp-tone-0,
+html[data-bs-theme="light"] .tp-tone-0 {
+  --tp-tone: #6d28d9;
+  --tp-tone-border: rgba(109, 40, 217, 0.42);
+  --tp-tone-soft: rgba(109, 40, 217, 0.09);
+  --tp-tone-glow: rgba(109, 40, 217, 0.16);
 }
 
 html[data-mode="light"] .tp-tone-1,
@@ -887,6 +895,13 @@ html[data-bs-theme="light"] .tp-tone-1 {
 }
 
 @media (prefers-color-scheme: light) {
+  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .tp-tone-0 {
+    --tp-tone: #6d28d9;
+    --tp-tone-border: rgba(109, 40, 217, 0.42);
+    --tp-tone-soft: rgba(109, 40, 217, 0.09);
+    --tp-tone-glow: rgba(109, 40, 217, 0.16);
+  }
+
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .tp-tone-1 {
     --tp-tone: #0284c7;
     --tp-tone-border: rgba(2, 132, 199, 0.42);
@@ -901,7 +916,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
   justify-self: center;
   width: 2px;
   margin: 10px 0;
-  background: linear-gradient(180deg, var(--t-accent), var(--t-accent-border) 48%, rgba(34, 211, 238, 0.48) 54%, rgba(34, 211, 238, 0.25));
+  background: linear-gradient(180deg, rgba(167, 139, 250, 0.65), rgba(167, 139, 250, 0.38) 48%, rgba(34, 211, 238, 0.48) 54%, rgba(34, 211, 238, 0.25));
   pointer-events: none;
 }
 
@@ -918,27 +933,13 @@ html[data-bs-theme="light"] .tp-tone-1 {
 .tp-year-label {
   grid-column: 1;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 0.12rem;
+  align-items: center;
+  justify-content: flex-end;
   padding-right: 0.38rem;
   font-size: 0.72rem;
   line-height: 1;
   color: var(--t-text-muted);
   transition: color 0.16s ease;
-}
-
-.tp-year-num.is-now-num,
-.tp-now-tag {
-  color: var(--tp-tone);
-  font-weight: 700;
-}
-
-.tp-now-tag {
-  font-size: 0.58rem;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
 }
 
 .tp-year-tick:hover .tp-year-label,
@@ -960,13 +961,6 @@ html[data-bs-theme="light"] .tp-tone-1 {
 
 .tp-year-tick.is-selected .tp-year-dot {
   background-color: var(--tp-tone);
-}
-
-.tp-year-tick.is-now .tp-year-dot {
-  width: 12px;
-  height: 12px;
-  background-color: var(--tp-tone);
-  box-shadow: 0 0 0 3px var(--t-surface), 0 0 12px var(--tp-tone);
 }
 
 /* Minimal Two-Tone Education Cards */
@@ -1005,7 +999,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
 .tp-edu-card:focus-visible,
 .tp-edu-card.is-active {
   border-color: var(--tp-tone);
-  background-color: var(--t-surface-hover);
+  background-color: var(--t-surface);
   box-shadow: 0 0 16px var(--tp-tone-glow);
 }
 
