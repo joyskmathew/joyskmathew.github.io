@@ -113,11 +113,6 @@
   animation: tp-radar 2.4s cubic-bezier(0.2, 0.7, 0.4, 1) infinite;
 }
 
-.tp-pulse-dot-sm {
-  width: 6px;
-  height: 6px;
-}
-
 @keyframes tp-radar {
   0% { transform: scale(0.75); opacity: 0.75; }
   80%, 100% { transform: scale(2.1); opacity: 0; }
@@ -529,11 +524,6 @@
   box-shadow: 0 0 12px var(--t-accent-glow);
 }
 
-.tp-cred-card {
-  flex: 0 0 calc(33.333% - 0.6rem);
-  justify-content: space-between;
-}
-
 .tp-card[hidden] {
   display: none !important;
 }
@@ -584,35 +574,6 @@
   font-weight: 700;
   line-height: 1.38;
   color: var(--t-text-strong) !important;
-}
-
-.tp-tag-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.tp-tag {
-  padding: 0.24rem 0.56rem;
-  border-radius: 5px;
-  background-color: var(--t-surface);
-  border: 1px solid var(--t-tag-border);
-  font-size: 0.74rem;
-  color: var(--t-text);
-}
-
-.tp-cred-issuer {
-  margin-top: auto;
-  padding-top: 0.6rem;
-  border-top: 1px dotted var(--t-border);
-  display: flex;
-  align-items: center;
-  gap: 0.42rem;
-  font-size: 0.78rem;
-  color: var(--t-text-muted);
 }
 
 /* Terminal Bullets */
@@ -819,32 +780,6 @@
   font-size: 0.72rem;
 }
 
-.tp-edu-kv-grid {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.tp-kv-row {
-  display: grid;
-  grid-template-columns: 115px minmax(0, 1fr);
-  gap: 0.75rem;
-  padding: 0.55rem 0.75rem;
-  border-radius: 6px;
-  background-color: var(--t-surface);
-  border: 1px solid var(--t-border);
-  font-size: 0.8rem;
-}
-
-.tp-kv-key {
-  font-weight: 700;
-  color: var(--t-accent);
-}
-
-.tp-kv-val {
-  color: var(--t-text-strong);
-}
-
 /* ==========================================================================
    EDUCATION REVERSED YEAR TIMELINE (2027..2018) — Minimal Two-Tone Theme
    ========================================================================== */
@@ -854,11 +789,6 @@
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
-}
-
-.tp-edu-topbar {
-  flex: 0 0 auto;
-  margin-bottom: 0 !important;
 }
 
 /* Reversed Year Grid Board (2027 top -> 2018 bottom) */
@@ -1439,25 +1369,19 @@ html[data-bs-theme="light"] .tp-tone-1 {
   color: var(--t-text-strong);
 }
 
-/* Cursor-following torchlight glow for overview, project, and experience cards/boxes */
+/* Cursor-following torchlight glow for overview and project cards/boxes */
 .tp-box,
 .tp-stat-btn,
-.tp-contact-chip,
 .tp-platform-chip,
-.tp-card,
-.tp-timeline-item,
-.tp-timeline-detail {
+.tp-card {
   position: relative;
   overflow: hidden;
 }
 
 .tp-box::before,
 .tp-stat-btn::before,
-.tp-contact-chip::before,
 .tp-platform-chip::before,
-.tp-card::before,
-.tp-timeline-item::before,
-.tp-timeline-detail::before {
+.tp-card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -1470,11 +1394,8 @@ html[data-bs-theme="light"] .tp-tone-1 {
 
 .tp-box > *,
 .tp-stat-btn > *,
-.tp-contact-chip > *,
 .tp-platform-chip > *,
-.tp-card > *,
-.tp-timeline-item > *,
-.tp-timeline-detail > * {
+.tp-card > * {
   position: relative;
   z-index: 2;
 }
@@ -1483,26 +1404,14 @@ html[data-bs-theme="light"] .tp-tone-1 {
 .tp-box:active::before,
 .tp-stat-btn:hover::before,
 .tp-stat-btn:active::before,
-.tp-contact-chip:hover::before,
-.tp-contact-chip:active::before,
 .tp-platform-chip:hover::before,
 .tp-platform-chip:active::before,
 .tp-card:hover::before,
-.tp-card:active::before,
-.tp-timeline-item:hover::before,
-.tp-timeline-item:active::before,
-.tp-timeline-detail:hover::before,
-.tp-timeline-detail:active::before {
+.tp-card:active::before {
   opacity: 1;
 }
 
 /* Responsive Breakpoints */
-@media (max-width: 1120px) {
-  .tp-cred-card {
-    flex: 0 0 calc(50% - 0.45rem);
-  }
-}
-
 @media (max-width: 849.98px) {
   .tp-root {
     margin: 0.6rem 0 2.5rem;
@@ -1517,8 +1426,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
     grid-template-columns: 1fr;
   }
 
-  .tp-card,
-  .tp-cred-card {
+  .tp-card {
     flex: 0 0 100%;
     max-height: 360px;
   }
@@ -1575,11 +1483,6 @@ html[data-bs-theme="light"] .tp-tone-1 {
 
   .tp-cred-grid {
     grid-template-columns: 1fr;
-  }
-
-  .tp-kv-row {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
   }
 }
 

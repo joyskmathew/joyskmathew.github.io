@@ -18,41 +18,41 @@
 
     <!-- Terminal Window Tab Bar (Strictly scoped per section) -->
     <nav class="tp-tablist" role="tablist" aria-label="Whoami Terminal Tabs">
-      <button type="button" class="tp-tab-btn is-active" role="tab" id="tp-tab-overview" aria-controls="tp-panel-overview" aria-selected="true" data-tp-tab="overview" data-tp-cmd="whoami" data-tp-mobile="whoami">
+      <button type="button" class="tp-tab-btn is-active" role="tab" id="tp-tab-overview" aria-controls="tp-panel-overview" aria-selected="true" data-tp-tab="overview" data-tp-cmd="whoami">
         <span class="tp-tab-num">01</span>
         <span>overview</span>
       </button>
 
       {% if page.skills and page.skills.size > 0 %}
-        <button type="button" class="tp-tab-btn" role="tab" id="tp-tab-skills" aria-controls="tp-panel-skills" aria-selected="false" data-tp-tab="skills" data-tp-cmd="cat ~/whoami/skills.conf" data-tp-mobile="whoami/skills">
+        <button type="button" class="tp-tab-btn" role="tab" id="tp-tab-skills" aria-controls="tp-panel-skills" aria-selected="false" data-tp-tab="skills" data-tp-cmd="cat ~/whoami/skills.conf">
           <span class="tp-tab-num">02</span>
           <span>skills</span>
         </button>
       {% endif %}
 
       {% if page.projects and page.projects.size > 0 %}
-        <button type="button" class="tp-tab-btn" role="tab" id="tp-tab-projects" aria-controls="tp-panel-projects" aria-selected="false" data-tp-tab="projects" data-tp-cmd="ls -la ~/whoami/projects/" data-tp-mobile="whoami/projects">
+        <button type="button" class="tp-tab-btn" role="tab" id="tp-tab-projects" aria-controls="tp-panel-projects" aria-selected="false" data-tp-tab="projects" data-tp-cmd="ls -la ~/whoami/projects/">
           <span class="tp-tab-num">03</span>
           <span>projects</span>
         </button>
       {% endif %}
 
       {% if page.experience and page.experience.size > 0 %}
-        <button type="button" class="tp-tab-btn" role="tab" id="tp-tab-experience" aria-controls="tp-panel-experience" aria-selected="false" data-tp-tab="experience" data-tp-cmd="cat ~/whoami/experience.log" data-tp-mobile="whoami/experience">
+        <button type="button" class="tp-tab-btn" role="tab" id="tp-tab-experience" aria-controls="tp-panel-experience" aria-selected="false" data-tp-tab="experience" data-tp-cmd="cat ~/whoami/experience.log">
           <span class="tp-tab-num">04</span>
           <span>experience</span>
         </button>
       {% endif %}
 
       {% if page.education and page.education.size > 0 %}
-        <button type="button" class="tp-tab-btn" role="tab" id="tp-tab-education" aria-controls="tp-panel-education" aria-selected="false" data-tp-tab="education" data-tp-cmd="cat ~/whoami/education.log" data-tp-mobile="whoami/education">
+        <button type="button" class="tp-tab-btn" role="tab" id="tp-tab-education" aria-controls="tp-panel-education" aria-selected="false" data-tp-tab="education" data-tp-cmd="cat ~/whoami/education.log">
           <span class="tp-tab-num">05</span>
           <span>education</span>
         </button>
       {% endif %}
 
       {% if page.certifications.size > 0 or page.trainings.size > 0 %}
-        <button type="button" class="tp-tab-btn" role="tab" id="tp-tab-credentials" aria-controls="tp-panel-credentials" aria-selected="false" data-tp-tab="credentials" data-tp-cmd="ls -la ~/whoami/credentials/" data-tp-mobile="whoami/creds">
+        <button type="button" class="tp-tab-btn" role="tab" id="tp-tab-credentials" aria-controls="tp-panel-credentials" aria-selected="false" data-tp-tab="credentials" data-tp-cmd="ls -la ~/whoami/credentials/">
           <span class="tp-tab-num">06</span>
           <span>credentials</span>
         </button>

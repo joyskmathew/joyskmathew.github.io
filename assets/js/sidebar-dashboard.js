@@ -1111,11 +1111,8 @@
     'article:not(.card-wrapper) .content blockquote',
     '.tp-box',
     '.tp-stat-btn',
-    '.tp-contact-chip',
     '.tp-platform-chip',
     '.tp-card',
-    '.tp-timeline-item',
-    '.tp-timeline-detail',
     '[data-tp-shimmer-card]'
   ].join(', ');
 
