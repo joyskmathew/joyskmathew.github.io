@@ -439,10 +439,6 @@
                             <span>{{ edu.location }}</span>
                           </div>
                         {% endif %}
-
-                        {% if edu.degree and edu.degree != '' %}
-                          <h2 class="tp-edu-course">{{ edu.degree }}</h2>
-                        {% endif %}
                       </div>
 
                       {% if edu.period and edu.period != '' %}
@@ -451,6 +447,10 @@
                         </span>
                       {% endif %}
                     </div>
+
+                    {% if edu.degree and edu.degree != '' %}
+                      <h2 class="tp-edu-course">{{ edu.degree }}</h2>
+                    {% endif %}
 
                     {% if edu.subjects and edu.subjects.size > 0 %}
                       <div class="tp-edu-divider" aria-hidden="true"></div>

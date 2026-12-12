@@ -1175,9 +1175,9 @@ html[data-bs-theme="light"] .tp-tone-1 {
 }
 
 .tp-edu-course {
-  margin: 0.16rem 0 0 !important;
-  text-align: left;
-  font-size: 0.92rem;
+  margin: 0.1rem 0 0 !important;
+  text-align: center;
+  font-size: 0.96rem;
   font-weight: 700;
   line-height: 1.38;
   color: var(--tp-tone) !important;
@@ -1186,6 +1186,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
 .tp-edu-subjects {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.42rem;
 }
 
