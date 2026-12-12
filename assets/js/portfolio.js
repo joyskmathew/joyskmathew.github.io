@@ -7,20 +7,12 @@
     var tabPanels = Array.prototype.slice.call(root.querySelectorAll('[data-tp-panel]'));
     var validTabs = tabButtons.map(function (btn) { return btn.getAttribute('data-tp-tab'); });
 
-    function updateTopbarCommand(tabBtn) {
+    var winTitle = root.querySelector('.tp-win-title');
+
+    function updateWindowCommand(tabBtn) {
       if (!tabBtn) return;
       var cmdText = tabBtn.getAttribute('data-tp-cmd') || 'whoami';
-      var mobileText = tabBtn.getAttribute('data-tp-mobile') || 'whoami';
-
-      var breadcrumb = document.getElementById('breadcrumb');
-      if (breadcrumb) {
-        breadcrumb.setAttribute('data-base-cmd', cmdText);
-        var cmdEl = breadcrumb.querySelector('.term-prompt-cmd');
-        if (cmdEl) cmdEl.textContent = cmdText;
-      }
-
-      var mobileTitle = document.getElementById('topbar-title');
-      if (mobileTitle) mobileTitle.textContent = mobileText;
+      if (winTitle) winTitle.textContent = '0xCyNj4X@CyberSec:~$ ' + cmdText;
     }
 
     function activateTab(tabName, updateHash) {
@@ -41,7 +33,7 @@
         panel.hidden = !isMatch;
       });
 
-      if (activeBtn) updateTopbarCommand(activeBtn);
+      if (activeBtn) updateWindowCommand(activeBtn);
 
       if (updateHash && window.history && window.history.replaceState) {
         var nextHash = tabName === 'overview' ? window.location.pathname : '#' + tabName;
