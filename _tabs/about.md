@@ -121,6 +121,7 @@ projects:
 experience:
   - role: "Cybersecurity (Usable Security) Research Assistant"
     organization: "CISPA"
+    site_url: "https://cispa.de"
     location: "Saarland, Germany"
     period: "Sep 2025 - Jul 2027"
     highlights:
@@ -130,6 +131,7 @@ experience:
 
   - role: "SOC Analyst Intern"
     organization: "HSC Consult"
+    site_url: "https://hscconsult.com"
     location: "Remote"
     period: "Mar 2026 - Jun 2026"
     highlights:
@@ -139,6 +141,7 @@ experience:
 
   - role: "IT Support Technician"
     organization: "Arayaal Suedindisches Restaurant and Catering"
+    site_url: "https://arayaal.de"
     location: "Saarland, Germany"
     period: "Aug 2024 - Oct 2025"
     highlights:
@@ -149,6 +152,7 @@ experience:
 
   - role: "Cybersecurity Analyst Intern"
     organization: "Virtually Testing Foundation"
+    site_url: "https://virtuallytestingfoundation.org"
     location: "Remote"
     period: "Sep 2023 - Dec 2023"
     highlights:
@@ -158,6 +162,7 @@ experience:
 
   - role: "Cybersecurity Trainer"
     organization: "AJCE NextGuard"
+    site_url: "https://www.ajce.in"
     location: "Kerala, India"
     period: "Sep 2018 - Jun 2024"
     highlights:

@@ -260,7 +260,7 @@
 
     window.addEventListener('load', function () {
       var active = root.querySelector('[data-tp-tab].is-active');
-      if (active) updateTopbarCommand(active);
+      if (active) updateWindowCommand(active);
     });
   }
 

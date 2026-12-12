@@ -611,6 +611,14 @@ content:
             label: Organization / Company
             type: string
             required: true
+          - name: site_url
+            label: Company Site URL / Domain (for Favicon)
+            type: string
+          - name: logo
+            label: Company Logo (Optional)
+            type: image
+            options:
+              media: images
           - name: location
             label: Location
             type: string

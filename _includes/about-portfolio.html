@@ -266,18 +266,51 @@
         <section id="tp-panel-experience" class="tp-panel" role="tabpanel" aria-labelledby="tp-tab-experience" data-tp-panel="experience" hidden>
           <div class="tp-tl-split" data-tp-timeline>
             <div class="tp-tl-rail-col">
-              <div class="tp-cmd-line tp-pane-prompt">
-                <span class="tp-ps1">$</span>
-                <span>timeline --select</span>
-              </div>
               <div class="tp-tl-rail" role="listbox" aria-label="Work Experience Timeline">
                 {% for job in page.experience %}
+                  {% assign org_down = job.organization | downcase %}
+                  {% assign job_domain = '' %}
+                  {% if job.site_url and job.site_url != '' %}
+                    {% assign job_domain = job.site_url | remove: 'https://' | remove: 'http://' | split: '/' | first %}
+                  {% elsif org_down contains 'cispa' %}
+                    {% assign job_domain = 'cispa.de' %}
+                  {% elsif org_down contains 'hsc' %}
+                    {% assign job_domain = 'hscconsult.com' %}
+                  {% elsif org_down contains 'arayaal' %}
+                    {% assign job_domain = 'arayaal.de' %}
+                  {% elsif org_down contains 'virtually' %}
+                    {% assign job_domain = 'virtuallytestingfoundation.org' %}
+                  {% elsif org_down contains 'ajce' %}
+                    {% assign job_domain = 'www.ajce.in' %}
+                  {% endif %}
                   <button type="button" class="tp-tl-item{% if forloop.first %} is-active{% endif %}" role="option" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-tp-tl-item="{{ forloop.index0 }}">
                     <span class="tp-tl-node" aria-hidden="true"></span>
                     <span class="tp-tl-item-body">
-                      <span class="tp-tl-item-period">{{ job.period }}</span>
+                      <span class="tp-exp-head">
+                        <span class="tp-exp-logo" aria-hidden="true">
+                          {% if job.logo and job.logo != '' %}
+                            <img src="{{ job.logo | relative_url }}" alt="{{ job.organization }} logo" loading="lazy">
+                          {% elsif job_domain != '' %}
+                            <img src="https://www.google.com/s2/favicons?domain={{ job_domain }}&sz=64" alt="{{ job.organization }} favicon" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
+                            <span class="tp-exp-logo-fallback" style="display:none;"><i class="fas fa-briefcase" aria-hidden="true"></i></span>
+                          {% else %}
+                            <i class="fas fa-briefcase" aria-hidden="true"></i>
+                          {% endif %}
+                        </span>
+                        <span class="tp-exp-meta">
+                          <span class="tp-exp-org">{{ job.organization }}</span>
+                          {% if job.location and job.location != '' %}
+                            <span class="tp-exp-loc">
+                              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                              <span>{{ job.location }}</span>
+                            </span>
+                          {% endif %}
+                        </span>
+                        {% if job.period and job.period != '' %}
+                          <span class="tp-exp-period">{{ job.period }}</span>
+                        {% endif %}
+                      </span>
                       <span class="tp-tl-item-title">{{ job.role }}</span>
-                      <span class="tp-tl-item-sub">{{ job.organization }}{% if job.location and job.location != '' %} · {{ job.location }}{% endif %}</span>
                     </span>
                   </button>
                 {% endfor %}
@@ -286,25 +319,49 @@
 
             <div class="tp-tl-detail-col">
               {% for job in page.experience %}
+                {% assign org_down = job.organization | downcase %}
+                {% assign job_domain = '' %}
+                {% if job.site_url and job.site_url != '' %}
+                  {% assign job_domain = job.site_url | remove: 'https://' | remove: 'http://' | split: '/' | first %}
+                {% elsif org_down contains 'cispa' %}
+                  {% assign job_domain = 'cispa.de' %}
+                {% elsif org_down contains 'hsc' %}
+                  {% assign job_domain = 'hscconsult.com' %}
+                {% elsif org_down contains 'arayaal' %}
+                  {% assign job_domain = 'arayaal.de' %}
+                {% elsif org_down contains 'virtually' %}
+                  {% assign job_domain = 'virtuallytestingfoundation.org' %}
+                {% elsif org_down contains 'ajce' %}
+                  {% assign job_domain = 'www.ajce.in' %}
+                {% endif %}
                 <article class="tp-tl-detail{% if forloop.first %} is-active{% endif %}" data-tp-tl-detail="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
-                  <div class="tp-cmd-line">
-                    <span class="tp-ps1">$</span>
-                    <span>inspect --role "{{ job.organization }}"</span>
+                  <div class="tp-exp-head tp-exp-detail-head">
+                    <div class="tp-exp-logo tp-exp-logo-lg" aria-hidden="true">
+                      {% if job.logo and job.logo != '' %}
+                        <img src="{{ job.logo | relative_url }}" alt="{{ job.organization }} logo" loading="lazy">
+                      {% elsif job_domain != '' %}
+                        <img src="https://www.google.com/s2/favicons?domain={{ job_domain }}&sz=64" alt="{{ job.organization }} favicon" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
+                        <span class="tp-exp-logo-fallback" style="display:none;"><i class="fas fa-briefcase" aria-hidden="true"></i></span>
+                      {% else %}
+                        <i class="fas fa-briefcase" aria-hidden="true"></i>
+                      {% endif %}
+                    </div>
+                    <div class="tp-exp-meta">
+                      <div class="tp-detail-org">{{ job.organization }}</div>
+                      {% if job.location and job.location != '' %}
+                        <div class="tp-detail-loc">
+                          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                          <span>{{ job.location }}</span>
+                        </div>
+                      {% endif %}
+                    </div>
                     {% if job.period and job.period != '' %}
-                      <span class="tp-badge">{{ job.period }}</span>
+                      <span class="tp-exp-period">{{ job.period }}</span>
                     {% endif %}
                   </div>
 
                   <h2 class="tp-detail-title">{{ job.role }}</h2>
-                  <div class="tp-detail-meta">
-                    <span class="tp-detail-org">{{ job.organization }}</span>
-                    {% if job.location and job.location != '' %}
-                      <span class="tp-detail-loc">
-                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                        <span>{{ job.location }}</span>
-                      </span>
-                    {% endif %}
-                  </div>
+                  <div class="tp-detail-divider" aria-hidden="true"></div>
 
                   {% if job.highlights and job.highlights.size > 0 %}
                     <ul class="tp-bullets">
