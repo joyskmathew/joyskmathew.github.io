@@ -635,7 +635,10 @@ content:
             type: string
             required: true
           - name: issuer
-            label: Issuing Organization
+            label: Issuer / Certificate Site
+            type: string
+          - name: site_url
+            label: Certificate Site URL / Domain (for Favicon)
             type: string
           - name: logo
             label: Certificate Logo (Optional)
@@ -659,7 +662,10 @@ content:
             type: string
             required: true
           - name: provider
-            label: Provider
+            label: Provider / Training Site
+            type: string
+          - name: site_url
+            label: Training Site URL / Domain (for Favicon)
             type: string
           - name: logo
             label: Training Logo (Optional)

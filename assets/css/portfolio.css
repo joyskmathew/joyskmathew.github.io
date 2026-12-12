@@ -1323,11 +1323,118 @@ html[data-bs-theme="light"] .tp-tone-1 {
   object-fit: contain;
 }
 
+.tp-cred-logo-fallback {
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.tp-cred-meta {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+}
+
 .tp-cred-name {
   min-width: 0;
   font-size: 0.79rem;
   font-weight: 600;
-  line-height: 1.38;
+  line-height: 1.35;
+  color: var(--t-text-strong);
+}
+
+.tp-cred-site {
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--t-accent);
+}
+
+/* Tab 02: Categorized Skill Boxes */
+.tp-skill-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.tp-skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.tp-skill-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.58rem;
+}
+
+.tp-skill-box {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.5rem 0.85rem;
+  border-radius: 7px;
+  background-color: var(--t-bg);
+  border: 1.5px dotted var(--t-accent-border);
+  transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tp-skill-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), var(--t-card-spotlight), transparent 65%);
+  transition: opacity 0.28s ease;
+}
+
+.tp-skill-box::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -135%;
+  width: 60%;
+  height: 140%;
+  z-index: 4;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 20%, var(--t-card-shimmer) 50%, transparent 80%);
+  transform: skewX(-18deg);
+  transition: left 1.1s cubic-bezier(0.32, 0.08, 0.24, 1);
+}
+
+.tp-skill-box > * {
+  position: relative;
+  z-index: 2;
+}
+
+.tp-skill-box:hover,
+.tp-skill-box.is-touch-active {
+  border-color: var(--t-accent);
+  background-color: var(--t-surface-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px var(--t-card-hover-shadow), 0 0 10px var(--t-accent-glow);
+}
+
+.tp-skill-box:hover::before,
+.tp-skill-box.is-touch-active::before {
+  opacity: 1;
+}
+
+.tp-skill-box:hover::after,
+.tp-skill-box.is-touch-active::after {
+  left: 145%;
+}
+
+.tp-skill-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
   color: var(--t-text-strong);
 }
 
