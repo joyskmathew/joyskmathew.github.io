@@ -1129,7 +1129,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
 }
 
 .tp-edu-uni-link .tp-ext-icon {
-  margin-left: 0.35rem;
+  margin-left: 0;
   vertical-align: 0.06em;
 }
 
@@ -1175,12 +1175,32 @@ html[data-bs-theme="light"] .tp-tone-1 {
 }
 
 .tp-edu-course {
-  margin: 0 !important;
-  text-align: center;
-  font-size: 1rem;
+  margin: 0.16rem 0 0 !important;
+  text-align: left;
+  font-size: 0.92rem;
   font-weight: 700;
   line-height: 1.38;
   color: var(--tp-tone) !important;
+}
+
+.tp-edu-subjects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.42rem;
+}
+
+.tp-edu-subject-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.24rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--t-text);
+  background-color: var(--tp-tone-soft);
+  border: 1px solid var(--tp-tone-border);
+  white-space: nowrap;
 }
 
 /* ==========================================================================

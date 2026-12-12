@@ -700,6 +700,10 @@ content:
           - name: period
             label: Date Period
             type: string
+          - name: subjects
+            label: Subjects / Coursework (Optional)
+            type: string
+            list: true
 
       - name: body
         label: Additional Markdown Notes (Optional)

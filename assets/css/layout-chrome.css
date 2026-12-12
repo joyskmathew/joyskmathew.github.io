@@ -361,7 +361,7 @@
   width: 0.5rem;
   height: 1.05em;
   background-color: var(--t-accent);
-  margin-left: 0.32rem;
+  margin-left: 0;
   align-self: center;
   animation: term-blink 1s step-end infinite;
   transition: background-color 0.18s ease;
@@ -600,7 +600,7 @@ article header p.post-desc {
   width: 0.5rem;
   height: 1.08em;
   background-color: var(--t-accent);
-  margin-left: 0.35rem;
+  margin-left: 0;
   vertical-align: -0.15em;
   animation: term-blink 1s step-end infinite;
 }

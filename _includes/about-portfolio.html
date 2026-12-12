@@ -452,10 +452,7 @@
 
                       <div class="tp-edu-uni-meta">
                         {% if edu.url and edu.url != '' %}
-                          <a class="tp-edu-uni-link" href="{{ edu.url }}" target="_blank" rel="noopener noreferrer">
-                            <span>{{ edu.institution }}</span>
-                            <i class="fas fa-arrow-up-right-from-square tp-ext-icon" aria-hidden="true"></i>
-                          </a>
+                          <a class="tp-edu-uni-link" href="{{ edu.url }}" target="_blank" rel="noopener noreferrer"><span>{{ edu.institution }}</span><i class="fas fa-arrow-up-right-from-square tp-ext-icon" aria-hidden="true"></i></a>
                         {% else %}
                           <div class="tp-edu-uni-name">{{ edu.institution }}</div>
                         {% endif %}
@@ -466,6 +463,10 @@
                             <span>{{ edu.location }}</span>
                           </div>
                         {% endif %}
+
+                        {% if edu.degree and edu.degree != '' %}
+                          <h2 class="tp-edu-course">{{ edu.degree }}</h2>
+                        {% endif %}
                       </div>
 
                       {% if edu.period and edu.period != '' %}
@@ -475,9 +476,14 @@
                       {% endif %}
                     </div>
 
-                    <div class="tp-edu-divider" aria-hidden="true"></div>
-
-                    <h2 class="tp-edu-course">{{ edu.degree }}</h2>
+                    {% if edu.subjects and edu.subjects.size > 0 %}
+                      <div class="tp-edu-divider" aria-hidden="true"></div>
+                      <div class="tp-edu-subjects" aria-label="Subjects">
+                        {% for subj in edu.subjects %}
+                          <span class="tp-edu-subject-pill">{{ subj }}</span>
+                        {% endfor %}
+                      </div>
+                    {% endif %}
                   </article>
                 </div>
               {% endfor %}
