@@ -666,6 +666,9 @@ content:
             type: image
             options:
               media: images
+          - name: url
+            label: Program URL (Optional)
+            type: string
           - name: location
             label: Location (Optional)
             type: string

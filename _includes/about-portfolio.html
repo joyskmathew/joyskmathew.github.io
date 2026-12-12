@@ -405,7 +405,7 @@
                   {% endif %}
                 {% endfor %}
 
-                <div class="tp-year-tick tp-tone-{{ matched_tone }}{% if matched_idx == 0 %} is-selected{% endif %}" style="grid-row: {{ y_row }};" {% if matched_idx >= 0 %}data-tp-edu-year="{{ matched_idx }}"{% endif %}>
+                <div class="tp-year-tick tp-tone-{{ matched_tone }}" style="grid-row: {{ y_row }};">
                   <span class="tp-year-label">
                     <span class="tp-year-num">{{ y }}</span>
                   </span>
@@ -436,54 +436,55 @@
                 {% assign tone_idx = forloop.index0 | modulo: 2 %}
                 {% assign inst_down = edu.institution | downcase %}
 
-                <article
-                  class="tp-edu-card tp-tone-{{ tone_idx }}{% if forloop.first %} is-active{% endif %}"
-                  style="grid-row: {{ span_start_row }} / {{ span_end_row }};"
-                  data-tp-edu-card="{{ forloop.index0 }}"
-                  tabindex="0"
-                >
+                <div class="tp-edu-slot tp-tone-{{ tone_idx }}" style="grid-row: {{ span_start_row }} / {{ span_end_row }};">
                   <span class="tp-span-connector" aria-hidden="true"></span>
+                  <article class="tp-edu-card" data-tp-shimmer-card>
+                    <div class="tp-edu-card-head">
+                      <div class="tp-edu-logo" aria-hidden="true">
+                        {% if edu.logo and edu.logo != '' %}
+                          <img src="{{ edu.logo | relative_url }}" alt="{{ edu.institution }} logo" loading="eager">
+                        {% elsif inst_down contains 'saarland' %}
+                          <img src="{{ '/assets/img/edu/saarland-university.svg' | relative_url }}" alt="{{ edu.institution }} logo" loading="eager">
+                        {% elsif inst_down contains 'amal' %}
+                          <img src="{{ '/assets/img/edu/ajce.png' | relative_url }}" alt="{{ edu.institution }} logo" loading="eager">
+                        {% else %}
+                          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6 14L18 8L30 14L18 20L6 14Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M11 17V24C11 25.8 14.1 27.5 18 27.5C21.9 27.5 25 25.8 25 24V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                          </svg>
+                        {% endif %}
+                      </div>
 
-                  <div class="tp-edu-card-head">
-                    <div class="tp-edu-logo" aria-hidden="true">
-                      {% if edu.logo and edu.logo != '' %}
-                        <img src="{{ edu.logo | relative_url }}" alt="{{ edu.institution }} logo" loading="lazy">
-                      {% elsif inst_down contains 'saarland' %}
-                        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M9 11L13 7L18 9.5L23 7L27 11V19C27 24.5 23 28.5 18 30C13 28.5 9 24.5 9 19V11Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                          <circle cx="14.5" cy="15.5" r="2.2" stroke="currentColor" stroke-width="1.6"/>
-                          <circle cx="21.5" cy="15.5" r="2.2" stroke="currentColor" stroke-width="1.6"/>
-                          <path d="M18 17.5L16.7 20H19.3L18 17.5Z" fill="currentColor"/>
-                          <path d="M13 24H23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                        </svg>
-                      {% elsif inst_down contains 'amal' %}
-                        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <circle cx="18" cy="18" r="11" stroke="currentColor" stroke-width="1.8"/>
-                          <circle cx="18" cy="18" r="7.5" stroke="currentColor" stroke-width="1.2" stroke-dasharray="2.5 2"/>
-                          <path d="M18 10.5L22.5 13V19.5C22.5 22.3 18 24.5 18 24.5C18 24.5 13.5 22.3 13.5 19.5V13L18 10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
-                          <path d="M18 14V21M15 17.5H21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-                        </svg>
-                      {% else %}
-                        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-                          <path d="M6 14L18 8L30 14L18 20L6 14Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
-                          <path d="M11 17V24C11 25.8 14.1 27.5 18 27.5C21.9 27.5 25 25.8 25 24V17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                        </svg>
+                      <div class="tp-edu-uni-meta">
+                        {% if edu.url and edu.url != '' %}
+                          <a class="tp-edu-uni-link" href="{{ edu.url }}" target="_blank" rel="noopener noreferrer">
+                            <span>{{ edu.institution }}</span>
+                            <i class="fas fa-arrow-up-right-from-square tp-ext-icon" aria-hidden="true"></i>
+                          </a>
+                        {% else %}
+                          <div class="tp-edu-uni-name">{{ edu.institution }}</div>
+                        {% endif %}
+
+                        {% if edu.location and edu.location != '' %}
+                          <div class="tp-edu-loc">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            <span>{{ edu.location }}</span>
+                          </div>
+                        {% endif %}
+                      </div>
+
+                      {% if edu.period and edu.period != '' %}
+                        <span class="tp-edu-period">
+                          <span>{{ edu.period }}</span>
+                        </span>
                       {% endif %}
                     </div>
 
-                    <div class="tp-edu-uni-name">{{ edu.institution }}</div>
+                    <div class="tp-edu-divider" aria-hidden="true"></div>
 
-                    {% if edu.period and edu.period != '' %}
-                      <span class="tp-edu-period">
-                        <span>{{ edu.period }}</span>
-                      </span>
-                    {% endif %}
-                  </div>
-
-                  <div class="tp-edu-divider" aria-hidden="true"></div>
-
-                  <h2 class="tp-edu-course">{{ edu.degree }}</h2>
-                </article>
+                    <h2 class="tp-edu-course">{{ edu.degree }}</h2>
+                  </article>
+                </div>
               {% endfor %}
             </div>
           </div>

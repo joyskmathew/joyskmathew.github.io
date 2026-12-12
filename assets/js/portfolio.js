@@ -120,45 +120,32 @@
       });
     });
 
-    // Reversed Year-Axis Education Timeline (2027..2018)
-    root.querySelectorAll('[data-tp-edu-timeline]').forEach(function (eduWrap) {
-      var cards = Array.prototype.slice.call(eduWrap.querySelectorAll('[data-tp-edu-card]'));
-      var yearTicks = Array.prototype.slice.call(eduWrap.querySelectorAll('[data-tp-edu-year]'));
+    // Pointer spotlight + touch shimmer for Education cards
+    root.querySelectorAll('[data-tp-shimmer-card]').forEach(function (card) {
+      var touchTimer = null;
 
-      function selectEdu(idxStr) {
-        cards.forEach(function (card) {
-          var isMatch = card.getAttribute('data-tp-edu-card') === idxStr;
-          card.classList.toggle('is-active', isMatch);
-        });
-        yearTicks.forEach(function (tick) {
-          var isMatch = tick.getAttribute('data-tp-edu-year') === idxStr;
-          tick.classList.toggle('is-selected', isMatch);
-        });
+      function updateCoords(clientX, clientY) {
+        if (typeof clientX !== 'number' || typeof clientY !== 'number') return;
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (clientX - rect.left) + 'px');
+        card.style.setProperty('--my', (clientY - rect.top) + 'px');
       }
 
-      cards.forEach(function (card, idx) {
-        card.addEventListener('click', function () {
-          selectEdu(card.getAttribute('data-tp-edu-card'));
-        });
+      card.addEventListener('mousemove', function (e) {
+        updateCoords(e.clientX, e.clientY);
+      }, { passive: true });
 
-        card.addEventListener('keydown', function (e) {
-          var nextIdx = -1;
-          if (e.key === 'ArrowDown') nextIdx = (idx + 1) % cards.length;
-          else if (e.key === 'ArrowUp') nextIdx = (idx - 1 + cards.length) % cards.length;
-          if (nextIdx !== -1) {
-            e.preventDefault();
-            cards[nextIdx].focus();
-            selectEdu(cards[nextIdx].getAttribute('data-tp-edu-card'));
-          }
-        });
-      });
-
-      yearTicks.forEach(function (tick) {
-        tick.addEventListener('click', function () {
-          var target = tick.getAttribute('data-tp-edu-year');
-          if (target !== null && target !== '') selectEdu(target);
-        });
-      });
+      card.addEventListener('pointerdown', function (e) {
+        updateCoords(e.clientX, e.clientY);
+        if (e.pointerType && e.pointerType !== 'mouse') {
+          if (touchTimer) clearTimeout(touchTimer);
+          card.classList.add('is-touch-active');
+          touchTimer = setTimeout(function () {
+            card.classList.remove('is-touch-active');
+            touchTimer = null;
+          }, 900);
+        }
+      }, { passive: true });
     });
 
     // Horizontal Scrollable Card Decks (Skills, Projects, Credentials)
