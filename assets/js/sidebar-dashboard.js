@@ -1100,6 +1100,54 @@
     }
   }
 
+  var TORCH_SELECTOR = [
+    '#post-list .card-wrapper',
+    '.term-search-note-card',
+    '.term-callout-block',
+    '.term-callout-inline',
+    'article:not(.card-wrapper) .content .table-wrapper',
+    'article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge',
+    'article:not(.card-wrapper) .content figure.highlight',
+    'article:not(.card-wrapper) .content blockquote',
+    '.tp-box',
+    '.tp-stat-btn',
+    '.tp-contact-chip',
+    '.tp-platform-chip',
+    '.tp-card',
+    '.tp-timeline-item',
+    '.tp-timeline-detail',
+    '[data-tp-shimmer-card]'
+  ].join(', ');
+
+  function bindGlobalTorchSpotlight() {
+    if (window.__cynj4xTorchBound) return;
+    window.__cynj4xTorchBound = true;
+
+    function updateTargetTorch(target, clientX, clientY) {
+      if (!target || typeof clientX !== 'number' || typeof clientY !== 'number') return;
+      var el = target.closest ? target.closest(TORCH_SELECTOR) : null;
+      if (!el) return;
+      var rect = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (clientX - rect.left) + 'px');
+      el.style.setProperty('--my', (clientY - rect.top) + 'px');
+    }
+
+    document.addEventListener('mousemove', function (e) {
+      updateTargetTorch(e.target, e.clientX, e.clientY);
+    }, { passive: true });
+
+    document.addEventListener('pointerdown', function (e) {
+      updateTargetTorch(e.target, e.clientX, e.clientY);
+    }, { passive: true });
+
+    document.addEventListener('touchstart', function (e) {
+      var pt = e.touches && e.touches[0];
+      if (pt) updateTargetTorch(e.target, pt.clientX, pt.clientY);
+    }, { passive: true });
+  }
+
+  bindGlobalTorchSpotlight();
+
   if (document.readyState !== 'loading') buildSidebarAndPageUI();
   else document.addEventListener('DOMContentLoaded', buildSidebarAndPageUI);
 

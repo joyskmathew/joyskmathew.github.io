@@ -971,3 +971,28 @@ html[data-bs-theme="light"] .term-search-note-card.is-read-completed .term-searc
   border-radius: 2px;
   font-weight: 600;
 }
+
+.term-search-note-card {
+  position: relative !important;
+}
+
+.term-search-note-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--t-card-spotlight), transparent 65%);
+  transition: opacity 0.28s ease;
+}
+
+.term-search-note-card > * {
+  position: relative;
+  z-index: 2;
+}
+
+.term-search-note-card:hover::before,
+.term-search-note-card:active::before {
+  opacity: 1;
+}

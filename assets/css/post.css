@@ -2070,3 +2070,60 @@ html[data-mode="light"] .term-callout-note .term-callout-label,
 html[data-bs-theme="light"] .term-callout-note .term-callout-label {
   color: #0369a1;
 }
+
+/* Cursor-following torchlight glow for callouts, tables, code blocks, and blockquotes */
+.term-callout-block,
+.term-callout-inline,
+article:not(.card-wrapper) .content .table-wrapper,
+article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge,
+article:not(.card-wrapper) .content figure.highlight,
+article:not(.card-wrapper) .content blockquote {
+  position: relative !important;
+}
+
+.term-callout-block,
+.term-callout-inline,
+article:not(.card-wrapper) .content blockquote {
+  overflow: hidden !important;
+}
+
+.term-callout-block::before,
+.term-callout-inline::before,
+article:not(.card-wrapper) .content .table-wrapper::before,
+article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge::before,
+article:not(.card-wrapper) .content figure.highlight::before,
+article:not(.card-wrapper) .content blockquote::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--t-card-spotlight), transparent 65%);
+  transition: opacity 0.28s ease;
+}
+
+.term-callout-block > *,
+.term-callout-inline > *,
+article:not(.card-wrapper) .content .table-wrapper > *,
+article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge > *,
+article:not(.card-wrapper) .content figure.highlight > *,
+article:not(.card-wrapper) .content blockquote > * {
+  position: relative;
+  z-index: 2;
+}
+
+.term-callout-block:hover::before,
+.term-callout-block:active::before,
+.term-callout-inline:hover::before,
+.term-callout-inline:active::before,
+article:not(.card-wrapper) .content .table-wrapper:hover::before,
+article:not(.card-wrapper) .content .table-wrapper:active::before,
+article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge:hover::before,
+article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge:active::before,
+article:not(.card-wrapper) .content figure.highlight:hover::before,
+article:not(.card-wrapper) .content figure.highlight:active::before,
+article:not(.card-wrapper) .content blockquote:hover::before,
+article:not(.card-wrapper) .content blockquote:active::before {
+  opacity: 1;
+}

@@ -1439,6 +1439,63 @@ html[data-bs-theme="light"] .tp-tone-1 {
   color: var(--t-text-strong);
 }
 
+/* Cursor-following torchlight glow for overview, project, and experience cards/boxes */
+.tp-box,
+.tp-stat-btn,
+.tp-contact-chip,
+.tp-platform-chip,
+.tp-card,
+.tp-timeline-item,
+.tp-timeline-detail {
+  position: relative;
+  overflow: hidden;
+}
+
+.tp-box::before,
+.tp-stat-btn::before,
+.tp-contact-chip::before,
+.tp-platform-chip::before,
+.tp-card::before,
+.tp-timeline-item::before,
+.tp-timeline-detail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), var(--t-card-spotlight), transparent 65%);
+  transition: opacity 0.28s ease;
+}
+
+.tp-box > *,
+.tp-stat-btn > *,
+.tp-contact-chip > *,
+.tp-platform-chip > *,
+.tp-card > *,
+.tp-timeline-item > *,
+.tp-timeline-detail > * {
+  position: relative;
+  z-index: 2;
+}
+
+.tp-box:hover::before,
+.tp-box:active::before,
+.tp-stat-btn:hover::before,
+.tp-stat-btn:active::before,
+.tp-contact-chip:hover::before,
+.tp-contact-chip:active::before,
+.tp-platform-chip:hover::before,
+.tp-platform-chip:active::before,
+.tp-card:hover::before,
+.tp-card:active::before,
+.tp-timeline-item:hover::before,
+.tp-timeline-item:active::before,
+.tp-timeline-detail:hover::before,
+.tp-timeline-detail:active::before {
+  opacity: 1;
+}
+
 /* Responsive Breakpoints */
 @media (max-width: 1120px) {
   .tp-cred-card {
