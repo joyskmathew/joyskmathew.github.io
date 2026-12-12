@@ -99,6 +99,11 @@ content:
         type: text
         description: "Short preview shown on the homepage and in search results"
 
+      - name: lab_url
+        label: Lab Link (Optional)
+        type: string
+        description: "Optional URL to the lab/room/challenge; displayed below By & reading time if set"
+
       - name: image
         label: Preview Image
         type: object
@@ -254,6 +259,11 @@ content:
         default: "5 mins"
         description: "Estimated time to complete (e.g. 5 mins)"
 
+      - name: lab_url
+        label: Lab Link (Optional)
+        type: string
+        description: "Optional URL to the lab/room/challenge; displayed below By & completion time if set"
+
       - name: image
         label: Preview Image
         type: object
@@ -401,6 +411,11 @@ content:
         type: string
         default: "5 mins"
         description: "Estimated time to complete (e.g. 5 mins)"
+
+      - name: lab_url
+        label: Lab Link (Optional)
+        type: string
+        description: "Optional URL to the lab/room/challenge; displayed below By & completion time if set"
 
       - name: image
         label: Preview Image
@@ -622,6 +637,11 @@ content:
           - name: issuer
             label: Issuing Organization
             type: string
+          - name: logo
+            label: Certificate Logo (Optional)
+            type: image
+            options:
+              media: images
           - name: date
             label: Date / Validity
             type: string
@@ -641,6 +661,11 @@ content:
           - name: provider
             label: Provider
             type: string
+          - name: logo
+            label: Training Logo (Optional)
+            type: image
+            options:
+              media: images
           - name: date
             label: Date / Status
             type: string

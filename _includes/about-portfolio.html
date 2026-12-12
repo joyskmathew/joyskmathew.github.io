@@ -372,11 +372,6 @@
 
         <section id="tp-panel-education" class="tp-panel" role="tabpanel" aria-labelledby="tp-tab-education" data-tp-panel="education" hidden>
           <div class="tp-edu-view" data-tp-edu-timeline>
-            <div class="tp-cmd-line tp-edu-topbar">
-              <span class="tp-ps1">$</span>
-              <span>timeline --education {{ edu_max_y }}..{{ edu_min_y }}</span>
-            </div>
-
             <div class="tp-edu-board" style="--tp-year-rows: {{ total_year_rows }};">
               <div class="tp-year-spine" aria-hidden="true"></div>
 
@@ -491,75 +486,92 @@
         </section>
       {% endif %}
 
-      <!-- TAB 06: CREDENTIALS (Scrollable Card Deck for Certifications & Trainings) -->
+      <!-- TAB 06: CREDENTIALS (Certifications & Trainings Horizontal Card Grids) -->
       {% if page.certifications.size > 0 or page.trainings.size > 0 %}
-        {% assign cred_total = page.certifications.size | plus: page.trainings.size %}
         <section id="tp-panel-credentials" class="tp-panel" role="tabpanel" aria-labelledby="tp-tab-credentials" data-tp-panel="credentials" hidden>
-          <div class="tp-deck" data-tp-deck>
-            <div class="tp-deck-bar">
-              <div class="tp-cmd-line">
-                <span class="tp-ps1">$</span>
-                <span>ls -la ~/whoami/credentials/</span>
-                <span class="tp-deck-counter" data-tp-counter>1 / {{ cred_total }}</span>
-              </div>
-              <div class="tp-deck-nav">
-                <button type="button" class="tp-nav-btn" data-tp-prev aria-label="Previous Credential Card">&lt; prev</button>
-                <button type="button" class="tp-nav-btn" data-tp-next aria-label="Next Credential Card">next &gt;</button>
-              </div>
-            </div>
-
-            <div class="tp-deck-jump-pills" data-tp-cred-filters>
-              <button type="button" class="tp-jump-chip is-active" data-tp-filter="all">All [{{ cred_total }}]</button>
-              {% if page.certifications.size > 0 %}
-                <button type="button" class="tp-jump-chip" data-tp-filter="cert">Certifications [{{ page.certifications.size }}]</button>
-              {% endif %}
-              {% if page.trainings.size > 0 %}
-                <button type="button" class="tp-jump-chip" data-tp-filter="training">Trainings [{{ page.trainings.size }}]</button>
-              {% endif %}
-            </div>
-
-            <div class="tp-deck-track tp-cred-track" data-tp-track>
-              {% for cert in page.certifications %}
-                <article class="tp-card tp-cred-card" data-tp-card data-tp-kind="cert">
-                  <div class="tp-card-head">
-                    <span class="tp-card-idx">CERT // 0{{ forloop.index }}</span>
-                    {% if cert.date and cert.date != '' %}
-                      <span class="tp-badge">{{ cert.date }}</span>
-                    {% endif %}
-                  </div>
-                  <h2 class="tp-card-title">{{ cert.name }}</h2>
-                  {% if cert.issuer and cert.issuer != '' %}
-                    <div class="tp-cred-issuer">
-                      <span class="tp-ps1">&gt;</span>
-                      <span>{{ cert.issuer }}</span>
-                    </div>
-                  {% endif %}
-                </article>
-              {% endfor %}
-
-              {% for training in page.trainings %}
-                <article class="tp-card tp-cred-card" data-tp-card data-tp-kind="training">
-                  <div class="tp-card-head">
-                    <span class="tp-card-idx">LAB // 0{{ forloop.index }}</span>
-                    {% if training.date and training.date != '' %}
-                      <span class="tp-badge{% if training.date == 'Ongoing' %} is-live{% endif %}">
-                        {% if training.date == 'Ongoing' %}
-                          <span class="tp-pulse-dot tp-pulse-dot-sm" aria-hidden="true"></span>
+          <div class="tp-cred-sections">
+            {% if page.certifications and page.certifications.size > 0 %}
+              <div class="tp-cred-group">
+                <h2 class="tp-cred-heading">Certifications</h2>
+                <div class="tp-cred-grid">
+                  {% for cert in page.certifications %}
+                    {% assign issuer_down = cert.issuer | downcase %}
+                    <article class="tp-cred-mini" data-tp-shimmer-card>
+                      <div class="tp-cred-logo" aria-hidden="true">
+                        {% if cert.logo and cert.logo != '' %}
+                          <img src="{{ cert.logo | relative_url }}" alt="{{ cert.issuer | default: cert.name }} logo" loading="lazy">
+                        {% elsif issuer_down contains 'microsoft' %}
+                          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect x="2" y="2" width="9" height="9" fill="#f25022"/>
+                            <rect x="13" y="2" width="9" height="9" fill="#7fba00"/>
+                            <rect x="2" y="13" width="9" height="9" fill="#00a4ef"/>
+                            <rect x="13" y="13" width="9" height="9" fill="#ffb900"/>
+                          </svg>
+                        {% elsif issuer_down contains 'aws' %}
+                          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 14.5C8.5 17.5 15.5 17.5 19 14.5" stroke="#ff9900" stroke-width="2.2" stroke-linecap="round"/>
+                            <path d="M17.2 13.5L19.6 14.2L18.5 16.5" stroke="#ff9900" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M7 11L9 6L11 11M7.6 9.5H10.4M12.5 6L13.7 11L15 7L16.3 11L17.5 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        {% elsif issuer_down contains 'ine' %}
+                          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2L20 6.5V17.5L12 22L4 17.5V6.5L12 2Z" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M12 7V17M8.5 10L12 7L15.5 10" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        {% else %}
+                          <i class="fas fa-certificate" aria-hidden="true"></i>
                         {% endif %}
-                        <span>{{ training.date }}</span>
-                      </span>
-                    {% endif %}
-                  </div>
-                  <h2 class="tp-card-title">{{ training.name }}</h2>
-                  {% if training.provider and training.provider != '' %}
-                    <div class="tp-cred-issuer">
-                      <span class="tp-ps1">&gt;</span>
-                      <span>{{ training.provider }}</span>
-                    </div>
-                  {% endif %}
-                </article>
-              {% endfor %}
-            </div>
+                      </div>
+                      <div class="tp-cred-name">{{ cert.name }}</div>
+                    </article>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+
+            {% if page.trainings and page.trainings.size > 0 %}
+              <div class="tp-cred-group">
+                <h2 class="tp-cred-heading">Trainings</h2>
+                <div class="tp-cred-grid">
+                  {% for training in page.trainings %}
+                    {% assign prov_down = training.provider | downcase %}
+                    <article class="tp-cred-mini" data-tp-shimmer-card>
+                      <div class="tp-cred-logo" aria-hidden="true">
+                        {% if training.logo and training.logo != '' %}
+                          <img src="{{ training.logo | relative_url }}" alt="{{ training.provider | default: training.name }} logo" loading="lazy">
+                        {% elsif prov_down contains 'google' %}
+                          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M6.5 18H17.8C19.8 18 21.5 16.4 21.5 14.3C21.5 12.4 20.1 10.9 18.2 10.6C17.6 7.4 14.8 5 11.5 5C8.5 5 6 7 5.2 9.7C3.4 10.2 2 11.9 2 13.9C2 16.2 3.9 18 6.5 18Z" stroke="#4285f4" stroke-width="1.8" stroke-linejoin="round"/>
+                          </svg>
+                        {% elsif prov_down contains 'letsdefend' %}
+                          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 3L19 6V11.8C19 16.3 15.9 19.9 12 21C8.1 19.9 5 16.3 5 11.8V6L12 3Z" stroke="#34d399" stroke-width="1.8" stroke-linejoin="round"/>
+                            <path d="M9.5 12L11.2 13.8L14.8 10" stroke="#34d399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                          </svg>
+                        {% elsif prov_down contains 'tryhackme' %}
+                          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M7 17.5H17.5C19.2 17.5 20.5 16.2 20.5 14.5C20.5 13 19.4 11.7 18 11.5C17.4 8.6 14.9 6.5 11.9 6.5C8.6 6.5 6 9 5.7 12.2C4.2 12.6 3.2 13.9 3.2 15.4C3.2 16.6 4.9 17.5 7 17.5Z" stroke="#ef4444" stroke-width="1.8"/>
+                            <circle cx="12" cy="12.2" r="1.7" fill="#ef4444"/>
+                          </svg>
+                        {% elsif prov_down contains 'cisco' %}
+                          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M4 14V11M8 15V8M12 16V6M16 15V8M20 14V11" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+                          </svg>
+                        {% elsif prov_down contains 'ec-council' %}
+                          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <polygon points="12,3 20,7.5 20,16.5 12,21 4,16.5 4,7.5" stroke="#f87171" stroke-width="1.8" stroke-linejoin="round"/>
+                            <circle cx="12" cy="12" r="3" stroke="#f87171" stroke-width="1.7"/>
+                          </svg>
+                        {% else %}
+                          <i class="fas fa-laptop-code" aria-hidden="true"></i>
+                        {% endif %}
+                      </div>
+                      <div class="tp-cred-name">{{ training.name }}</div>
+                    </article>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
           </div>
         </section>
       {% endif %}

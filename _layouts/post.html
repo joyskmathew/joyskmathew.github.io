@@ -82,6 +82,16 @@ layout: default
           </span>
         </div>
       </div>
+
+      {% if page.lab_url and page.lab_url != '' %}
+        <div class="post-lab-row">
+          <span class="post-lab-label"><i class="fas fa-flask fa-fw" aria-hidden="true"></i> Lab:</span>
+          <a class="post-lab-link" href="{{ page.lab_url }}" target="_blank" rel="noopener noreferrer">
+            <span>{{ page.lab_url }}</span>
+            <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </div>
+      {% endif %}
     </div>
   </header>
 

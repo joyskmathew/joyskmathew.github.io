@@ -333,10 +333,11 @@
 #sidebar .sidebar-bottom a#sidebar-whoami:hover,
 #sidebar .sidebar-bottom a#sidebar-whoami:active,
 #sidebar .sidebar-bottom a#sidebar-whoami.is-active {
-  background: var(--t-accent) !important;
-  color: var(--t-whoami-hover-text) !important;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px var(--t-accent-border) !important;
+  background: var(--t-surface-hover) !important;
+  border-color: var(--t-accent) !important;
+  color: var(--t-accent-hover) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 0 14px var(--t-accent-glow) !important;
   animation: none;
 }
 
@@ -369,19 +370,26 @@
 #sidebar .sidebar-bottom a#sidebar-whoami:hover .whoami-prompt,
 #sidebar .sidebar-bottom a#sidebar-whoami:active .whoami-prompt,
 #sidebar .sidebar-bottom a#sidebar-whoami.is-active .whoami-prompt {
-  color: var(--t-whoami-hover-text) !important;
+  color: var(--t-accent-hover) !important;
 }
 
 #sidebar .sidebar-bottom a#sidebar-whoami:hover .whoami-cursor,
 #sidebar .sidebar-bottom a#sidebar-whoami:active .whoami-cursor,
 #sidebar .sidebar-bottom a#sidebar-whoami.is-active .whoami-cursor {
-  background-color: var(--t-whoami-hover-text) !important;
+  background-color: var(--t-accent-hover) !important;
 }
 
 @media (max-height: 700px) {
-  #sidebar .profile-wrapper { margin-top: 0.8rem !important; }
-  #sidebar nav { padding: 0.75rem 1.15rem !important; }
-  #sidebar .sidebar-bottom { padding: 0 1.15rem 0.85rem !important; }
+  #sidebar .profile-wrapper { margin-top: 0.7rem !important; }
+  #sidebar #avatar { width: 88px; height: 88px; }
+  #sidebar nav { padding: 0.6rem 1.15rem !important; }
+  #sidebar .sidebar-bottom { padding: 0 1.15rem 0.75rem !important; }
+}
+
+@media (max-height: 560px) {
+  #sidebar #avatar { width: 64px; height: 64px; }
+  #sidebar .site-subtitle { font-size: 0.78rem !important; }
+  #sidebar .sidebar-bottom a#sidebar-whoami { min-height: 36px !important; padding: 0.45rem 0.75rem !important; font-size: 0.92rem !important; }
 }
 
 /* Sticky topbar */
@@ -606,16 +614,16 @@ article header p.post-desc {
 @media (min-width: 850px) {
   #main-wrapper > .container {
     max-width: 100% !important;
-    padding-left: 3.5rem !important;
-    padding-right: 3.5rem !important;
+    padding-left: clamp(1.35rem, 3.2vw, 3.5rem) !important;
+    padding-right: clamp(3.8rem, 4.2vw, 4rem) !important;
   }
 
   #topbar-wrapper {
     width: auto !important;
-    margin-left: -3.5rem !important;
-    margin-right: -3.5rem !important;
-    padding-left: 3.5rem !important;
-    padding-right: 3.5rem !important;
+    margin-left: calc(-1 * clamp(1.35rem, 3.2vw, 3.5rem)) !important;
+    margin-right: calc(-1 * clamp(3.8rem, 4.2vw, 4rem)) !important;
+    padding-left: clamp(1.35rem, 3.2vw, 3.5rem) !important;
+    padding-right: clamp(3.8rem, 4.2vw, 4rem) !important;
   }
 
   #topbar { padding-left: 0 !important; padding-right: 0 !important; }

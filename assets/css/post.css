@@ -90,6 +90,56 @@ main > article:not(.card-wrapper):not(.term-search-card) > header .post-meta > .
   margin-top: 0.35rem;
 }
 
+main > article:not(.card-wrapper):not(.term-search-card) > header .post-meta .post-lab-row {
+  flex: 0 0 100%;
+  width: 100%;
+  margin-top: 0.7rem;
+  padding-top: 0.7rem;
+  border-top: 1px dotted var(--t-accent-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.55rem;
+  font-size: 0.84rem;
+}
+
+.post-lab-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  font-weight: 600;
+  color: var(--t-text-muted);
+}
+
+.post-lab-label i {
+  color: var(--t-accent);
+  font-size: 0.78rem;
+}
+
+.post-lab-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  color: var(--t-accent) !important;
+  font-weight: 600;
+  text-decoration: none !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.post-lab-link:hover,
+.post-lab-link:focus-visible {
+  color: var(--t-accent-hover) !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+.post-lab-link i {
+  font-size: 0.7rem;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
 @media (max-width: 575.98px) {
   main > article:not(.card-wrapper):not(.term-search-card) > header {
     padding: 1rem 1rem 0.9rem;
