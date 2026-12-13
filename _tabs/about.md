@@ -28,7 +28,7 @@ platforms:
     url: "https://medium.com/@joyskmathew"
 
 summary: >-
-  M.Sc. Cybersecurity candidate focused on SOC alert triage, phishing investigation, threat intelligence, and automated incident response using Splunk, Wazuh, Microsoft Sentinel, Python, and n8n.
+  Blue-team defender who enjoys untangling real-world alerts, tracing attacker footprints from initial lure to root cause, and turning complex investigations into practical write-ups and repeatable playbooks.
 
 skills:
   - category: "SIEM, EDR & SOAR"
