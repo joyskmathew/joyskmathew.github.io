@@ -58,113 +58,118 @@
       <!-- TAB 01: OVERVIEW -->
       <section id="tp-panel-overview" class="tp-panel is-active" role="tabpanel" aria-labelledby="tp-tab-overview" data-tp-panel="overview">
         <div class="tp-overview-layout">
-          <div class="tp-id-block">
-            <div class="tp-cmd-line">
-              <span class="tp-ps1">$</span>
-              <span>whoami --profile</span>
+          <div class="tp-hero">
+            {% assign profile_photo = page.photo | default: '/assets/img/profile-photo.jpg' %}
+            <div class="tp-hero-avatar">
+              <img src="{{ profile_photo | relative_url }}" alt="{{ page.full_name | default: site.title }}" loading="eager">
             </div>
-            <h1 class="tp-name">{{ page.full_name | default: site.title }}</h1>
-            {% if page.role_title and page.role_title != '' %}
-              <p class="tp-role">{{ page.role_title }}</p>
-            {% endif %}
 
-            <div class="tp-contact-row">
-              {% if page.location and page.location != '' %}
-                <span class="tp-link-chip is-static">
-                  <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                  <span>{{ page.location }}</span>
-                </span>
+            <div class="tp-hero-info">
+              <h1 class="tp-hero-name">{{ page.full_name | default: site.title }}</h1>
+              {% if page.role_title and page.role_title != '' %}
+                <p class="tp-hero-role">{{ page.role_title }}</p>
               {% endif %}
 
-              {% if page.email and page.email != '' %}
-                <a class="tp-link-chip is-primary" href="mailto:{{ page.email }}">
-                  <i class="fas fa-envelope" aria-hidden="true"></i>
-                  <span>{{ page.email }}</span>
-                </a>
+              {% if page.summary and page.summary != '' %}
+                <p class="tp-hero-bio">{{ page.summary }}</p>
               {% endif %}
 
-              {% if page.linkedin and page.linkedin != '' %}
-                {% if page.linkedin contains '://' %}
-                  {% assign linkedin_href = page.linkedin %}
-                {% else %}
-                  {% assign linkedin_href = page.linkedin | prepend: 'https://' %}
+              <div class="tp-social-row">
+                {% if page.email and page.email != '' %}
+                  <a class="tp-social-btn is-primary" href="mailto:{{ page.email }}" aria-label="Email">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    <span>Email</span>
+                  </a>
                 {% endif %}
-                {% assign linkedin_display = linkedin_href | remove: 'https://' | remove: 'http://' | remove: 'www.' %}
-                <a class="tp-link-chip" href="{{ linkedin_href }}" target="_blank" rel="noopener noreferrer">
-                  <i class="fab fa-linkedin" aria-hidden="true"></i>
-                  <span>{{ linkedin_display }}</span>
-                  <i class="fas fa-arrow-up-right-from-square tp-ext-icon" aria-hidden="true"></i>
-                </a>
-              {% endif %}
+
+                {% if page.linkedin and page.linkedin != '' %}
+                  {% if page.linkedin contains '://' %}
+                    {% assign linkedin_href = page.linkedin %}
+                  {% else %}
+                    {% assign linkedin_href = page.linkedin | prepend: 'https://' %}
+                  {% endif %}
+                  <a class="tp-social-btn" href="{{ linkedin_href }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                    <i class="fab fa-linkedin" aria-hidden="true"></i>
+                    <span>LinkedIn</span>
+                  </a>
+                {% endif %}
+
+                {% if page.github and page.github != '' %}
+                  {% if page.github contains '://' %}
+                    {% assign github_href = page.github %}
+                  {% else %}
+                    {% assign github_href = page.github | prepend: 'https://' %}
+                  {% endif %}
+                  <a class="tp-social-btn" href="{{ github_href }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                    <i class="fab fa-github" aria-hidden="true"></i>
+                    <span>GitHub</span>
+                  </a>
+                {% endif %}
+              </div>
             </div>
           </div>
 
-          {% if page.summary and page.summary != '' %}
-            <div class="tp-box tp-summary-box">
-              <div class="tp-cmd-line">
-                <span class="tp-ps1">$</span>
-                <span>cat ~/whoami/summary.txt</span>
+          <div class="tp-focus-grid">
+            <button type="button" class="tp-focus-card" data-tp-jump="experience">
+              <span class="tp-focus-icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
+              <span class="tp-focus-text">
+                <span class="tp-focus-title">SOC Triage &amp; IR</span>
+                <span class="tp-focus-sub">MITRE ATT&amp;CK · NIST SP 800-61</span>
+              </span>
+            </button>
+
+            <button type="button" class="tp-focus-card" data-tp-jump="skills">
+              <span class="tp-focus-icon" aria-hidden="true"><i class="fas fa-terminal"></i></span>
+              <span class="tp-focus-text">
+                <span class="tp-focus-title">SIEM, EDR &amp; SOAR</span>
+                <span class="tp-focus-sub">Splunk · Wazuh · Sentinel · n8n</span>
+              </span>
+            </button>
+
+            <button type="button" class="tp-focus-card" data-tp-jump="projects">
+              <span class="tp-focus-icon" aria-hidden="true"><i class="fas fa-crosshairs"></i></span>
+              <span class="tp-focus-text">
+                <span class="tp-focus-title">Threat Hunting &amp; Phishing</span>
+                <span class="tp-focus-sub">IOC Analysis · PCAP · Sandboxing</span>
+              </span>
+            </button>
+          </div>
+
+          {% if page.platforms and page.platforms.size > 0 %}
+            <div class="tp-platforms-box">
+              <h2 class="tp-platforms-heading">Cybersecurity Platforms</h2>
+              <div class="tp-platforms-list">
+                {% for platform in page.platforms %}
+                  {% assign plat_down = platform.name | downcase %}
+                  {% assign plat_url = platform.url %}
+                  {% if plat_url == nil or plat_url == '' %}
+                    {% if plat_down contains 'kc7' %}
+                      {% assign plat_url = 'https://kc7cyber.com' %}
+                    {% elsif plat_down contains 'tryhackme' %}
+                      {% assign plat_url = 'https://tryhackme.com' %}
+                    {% elsif plat_down contains 'hackthebox' %}
+                      {% assign plat_url = 'https://app.hackthebox.com' %}
+                    {% elsif plat_down contains 'codelively' %}
+                      {% assign plat_url = 'https://www.codelively.com' %}
+                    {% elsif plat_down contains 'soc simulator' %}
+                      {% assign plat_url = 'https://tryhackme.com/soc-simulator' %}
+                    {% elsif plat_down contains 'medium' %}
+                      {% assign plat_url = 'https://medium.com' %}
+                    {% else %}
+                      {% assign plat_url = '#' %}
+                    {% endif %}
+                  {% endif %}
+                  {% assign plat_domain = plat_url | remove: 'https://' | remove: 'http://' | split: '/' | first %}
+                  <a class="tp-platform-chip is-link" href="{{ plat_url }}" target="_blank" rel="noopener noreferrer">
+                    {% if plat_domain != '' and plat_domain != '#' %}
+                      <img class="tp-plat-icon" src="https://www.google.com/s2/favicons?domain={{ plat_domain }}&sz=32" alt="" aria-hidden="true" loading="lazy" onerror="this.style.display='none';">
+                    {% endif %}
+                    <span>{{ platform.name }}</span><i class="fas fa-arrow-up-right-from-square tp-ext-icon" aria-hidden="true"></i>
+                  </a>
+                {% endfor %}
               </div>
-              <p class="tp-summary-text">{{ page.summary }}</p>
             </div>
           {% endif %}
-
-          <div class="tp-overview-footer">
-            {% if page.platforms and page.platforms.size > 0 %}
-              <div class="tp-box tp-platforms-box">
-                <div class="tp-cmd-line">
-                  <span class="tp-ps1">$</span>
-                  <span>ls ~/platforms/</span>
-                </div>
-                <div class="tp-platforms-list">
-                  {% for platform in page.platforms %}
-                    {% if platform.url and platform.url != '' %}
-                      <a class="tp-platform-chip is-link" href="{{ platform.url }}" target="_blank" rel="noopener noreferrer">
-                        <span>{{ platform.name }}</span>
-                        <i class="fas fa-arrow-up-right-from-square tp-ext-icon" aria-hidden="true"></i>
-                      </a>
-                    {% else %}
-                      <span class="tp-platform-chip">{{ platform.name }}</span>
-                    {% endif %}
-                  {% endfor %}
-                </div>
-              </div>
-            {% endif %}
-
-            <div class="tp-quick-stats">
-              {% if page.skills and page.skills.size > 0 %}
-                <button type="button" class="tp-stat-btn" data-tp-jump="skills">
-                  <span class="tp-stat-val">{{ page.skills.size }}</span>
-                  <span class="tp-stat-lbl">skills</span>
-                </button>
-              {% endif %}
-              {% if page.projects and page.projects.size > 0 %}
-                <button type="button" class="tp-stat-btn" data-tp-jump="projects">
-                  <span class="tp-stat-val">{{ page.projects.size }}</span>
-                  <span class="tp-stat-lbl">projects</span>
-                </button>
-              {% endif %}
-              {% if page.experience and page.experience.size > 0 %}
-                <button type="button" class="tp-stat-btn" data-tp-jump="experience">
-                  <span class="tp-stat-val">{{ page.experience.size }}</span>
-                  <span class="tp-stat-lbl">experience</span>
-                </button>
-              {% endif %}
-              {% if page.education and page.education.size > 0 %}
-                <button type="button" class="tp-stat-btn" data-tp-jump="education">
-                  <span class="tp-stat-val">{{ page.education.size }}</span>
-                  <span class="tp-stat-lbl">education</span>
-                </button>
-              {% endif %}
-              {% if page.certifications.size > 0 or page.trainings.size > 0 %}
-                {% assign cred_total = page.certifications.size | plus: page.trainings.size %}
-                <button type="button" class="tp-stat-btn" data-tp-jump="credentials">
-                  <span class="tp-stat-val">{{ cred_total }}</span>
-                  <span class="tp-stat-lbl">credentials</span>
-                </button>
-              {% endif %}
-            </div>
-          </div>
 
           {% assign stripped_content = content | strip %}
           {% if stripped_content != '' %}

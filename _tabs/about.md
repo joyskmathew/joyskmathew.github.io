@@ -5,28 +5,30 @@ dynamic_title: false
 portfolio: true
 
 full_name: Joys K Mathew
+photo: "/assets/img/profile-photo.jpg"
 role_title: "M.Sc. in Cybersecurity | SOC Analyst L1"
 availability: "Open to Relocation Across India · 24/7 Shifts · Immediate Joiner"
 location: "Kerala, India"
 email: "joyskmathew@gmail.com"
 linkedin: "https://www.linkedin.com/in/joyskmathew"
+github: "https://github.com/joyskmathew"
 
 platforms:
   - name: KC7 Cyber
-    url: ""
+    url: "https://kc7cyber.com"
   - name: TryHackMe
-    url: ""
+    url: "https://tryhackme.com/p/0xCyNj4X"
   - name: HackTheBox
-    url: ""
+    url: "https://app.hackthebox.com/profile"
   - name: Codelively
-    url: ""
+    url: "https://www.codelively.com"
   - name: SOC Simulator
-    url: ""
+    url: "https://tryhackme.com/soc-simulator"
   - name: Medium
-    url: ""
+    url: "https://medium.com/@joyskmathew"
 
 summary: >-
-  Cybersecurity professional pursuing an M.Sc. in Cybersecurity with hands-on internship and homelab experience in Security Operations Center (SOC) alert triage, log analysis, threat intelligence, IOC analysis, phishing investigation, and incident response aligned with MITRE ATT&CK and NIST SP 800-61. Skilled in Splunk, Wazuh, Microsoft Sentinel, and Defender for Endpoint, with SOAR workflow automation using Python and n8n. Based in Kerala, open to relocation across India and 24/7 rotational shifts, and available to join immediately.
+  M.Sc. Cybersecurity candidate focused on SOC alert triage, phishing investigation, threat intelligence, and automated incident response using Splunk, Wazuh, Microsoft Sentinel, Python, and n8n.
 
 skills:
   - category: "SIEM, EDR & SOAR"

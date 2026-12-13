@@ -513,6 +513,12 @@ content:
         type: string
         required: true
 
+      - name: photo
+        label: Profile Photo
+        type: image
+        options:
+          media: site_images
+
       - name: role_title
         label: Headline / Role
         type: string
@@ -531,6 +537,10 @@ content:
 
       - name: linkedin
         label: LinkedIn URL
+        type: string
+
+      - name: github
+        label: GitHub URL (Optional)
         type: string
 
       - name: platforms
