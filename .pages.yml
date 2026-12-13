@@ -39,7 +39,6 @@ content:
       - name: categories
         label: Categories
         type: select
-        description: "Select existing categories (to add a new one, type it in 'Add New Categories' below — it is saved to this dropdown automatically)"
         options:
           multiple: true
           max: 2
@@ -66,15 +65,14 @@ content:
             - mnbm
 
       - name: new_categories
-        label: Add New Categories
+        label: New Categories (Optional)
         type: string
         list: true
-        description: "If a category is not in Categories above, type it here (auto-added to Categories dropdown on build)"
+        description: "Add categories not in the dropdown above"
 
       - name: tags
         label: Tags
         type: select
-        description: "Select existing tags (to add a new one, type it in 'Add New Tags' below — it is saved to this dropdown automatically)"
         options:
           multiple: true
           values:
@@ -93,35 +91,31 @@ content:
             - SIEM
 
       - name: new_tags
-        label: Add New Tags
+        label: New Tags (Optional)
         type: string
         list: true
-        description: "If a tag is not in Tags above, type it here (auto-added to Tags dropdown on build)"
+        description: "Add tags not in the dropdown above"
 
       - name: description
-        label: Summary / Description
+        label: Summary
         type: text
-        description: "Short preview shown on the homepage and in search results"
 
       - name: lab_url
         label: Lab Link (Optional)
         type: string
-        description: "Optional URL to the lab/room/challenge; displayed below By & reading time if set"
 
       - name: image
-        label: Preview Image
+        label: Cover Image (Optional)
         type: object
         fields:
           - name: path
-            label: Image
+            label: Image File
             type: image
-            description: "In the media picker, create or open a folder named after this blog title inside assets/img/posts so images stay grouped per blog."
             options:
               media: images
           - name: alt
-            label: Caption (Alt Text)
+            label: Caption
             type: string
-            description: "Displayed as the caption below the header image"
 
       - name: pin
         label: Pin to Top
@@ -129,38 +123,38 @@ content:
         default: false
 
       - name: math
-        label: Enable Math (MathJax)
+        label: MathJax
         type: boolean
         default: false
 
       - name: mermaid
-        label: Enable Mermaid Diagrams
+        label: Mermaid Diagrams
         type: boolean
         default: false
 
       - name: body
         label: Content
         type: rich-text
-        description: "Type / to insert a Checklist, Spoiler, or Callout ([tip]..[/tip], [hint]..[/hint], [warning]..[/warning], [info]..[/info])."
+        description: "Type / to insert a Checklist, Spoiler, or Callout."
         options:
           media: images
           snippets:
-            - label: "☑️ Checklist"
+            - label: "Checklist"
               source: "[ ] "
-            - label: "👁️ Inline Spoiler"
+            - label: "Inline Spoiler"
               source: "%%hidden text%%"
-            - label: "📦 Spoiler Block"
+            - label: "Spoiler Block"
               source: |
                 %%
-                Hidden content (supports multiple lines, paragraphs, lists, and images).
+                Hidden content
                 %%
-            - label: "💡 Inline Tip"
+            - label: "Tip Callout"
               source: "[tip]Helpful tip here[/tip]"
-            - label: "🧭 Inline Hint"
+            - label: "Hint Callout"
               source: "[hint]Helpful hint here[/hint]"
-            - label: "⚠️ Inline Warning"
+            - label: "Warning Callout"
               source: "[warning]Important warning here[/warning]"
-            - label: "ℹ️ Inline Info"
+            - label: "Info Callout"
               source: "[info]Key info here[/info]"
 
   - name: flashcards
@@ -220,10 +214,10 @@ content:
             - mnbm
 
       - name: new_categories
-        label: Add New Categories
+        label: New Categories (Optional)
         type: string
         list: true
-        description: "If a category is not in Categories above, type it here"
+        description: "Add categories not in the dropdown above"
 
       - name: tags
         label: Tags
@@ -246,39 +240,35 @@ content:
             - World
 
       - name: new_tags
-        label: Add New Tags
+        label: New Tags (Optional)
         type: string
         list: true
-        description: "If a tag is not in Tags above, type it here"
+        description: "Add tags not in the dropdown above"
 
       - name: description
-        label: Summary / Description
+        label: Summary
         type: text
-        description: "Short preview shown in the blog feed and search results"
 
       - name: duration
-        label: Time to Complete
+        label: Duration
         type: string
         default: "5 mins"
-        description: "Estimated time to complete (e.g. 5 mins)"
 
       - name: lab_url
         label: Lab Link (Optional)
         type: string
-        description: "Optional URL to the lab/room/challenge; displayed below By & completion time if set"
 
       - name: image
-        label: Preview Image
+        label: Cover Image (Optional)
         type: object
         fields:
           - name: path
-            label: Image
+            label: Image File
             type: image
-            description: "In the media picker, create or open a folder named after this blog title inside assets/img/posts so images stay grouped per blog."
             options:
               media: images
           - name: alt
-            label: Caption (Alt Text)
+            label: Caption
             type: string
 
       - name: pin
@@ -295,23 +285,23 @@ content:
             summary: "{index}. {front}"
         fields:
           - name: front
-            label: Front (Question)
+            label: Question (Front)
             type: text
             required: true
           - name: back
-            label: Back (Answer)
+            label: Answer (Back)
             type: text
             required: true
           - name: callouts
-            label: Answer Callouts (Optional, Multiple Allowed)
+            label: Callouts (Optional)
             type: object
             list:
               collapsible:
-                collapsed: false
-                summary: "{index}. {type}: {text}"
+                collapsed: true
+                summary: "{type}: {text}"
             fields:
               - name: type
-                label: Callout Type
+                label: Type
                 type: select
                 default: info
                 options:
@@ -327,7 +317,7 @@ content:
                     - value: note
                       label: Note (Info)
               - name: text
-                label: Callout Text
+                label: Text
                 type: text
                 required: true
 
@@ -337,10 +327,18 @@ content:
         options:
           media: images
           snippets:
-            - label: Checklist
+            - label: "Checklist"
               source: "[ ] "
-            - label: Inline Spoiler
+            - label: "Inline Spoiler"
               source: "%%hidden text%%"
+            - label: "Tip Callout"
+              source: "[tip]Helpful tip here[/tip]"
+            - label: "Hint Callout"
+              source: "[hint]Helpful hint here[/hint]"
+            - label: "Warning Callout"
+              source: "[warning]Important warning here[/warning]"
+            - label: "Info Callout"
+              source: "[info]Key info here[/info]"
 
   - name: quizzes
     label: Quizzes
@@ -399,10 +397,10 @@ content:
             - mnbm
 
       - name: new_categories
-        label: Add New Categories
+        label: New Categories (Optional)
         type: string
         list: true
-        description: "If a category is not in Categories above, type it here"
+        description: "Add categories not in the dropdown above"
 
       - name: tags
         label: Tags
@@ -426,39 +424,35 @@ content:
             - World
 
       - name: new_tags
-        label: Add New Tags
+        label: New Tags (Optional)
         type: string
         list: true
-        description: "If a tag is not in Tags above, type it here"
+        description: "Add tags not in the dropdown above"
 
       - name: description
-        label: Summary / Description
+        label: Summary
         type: text
-        description: "Short preview shown in the blog feed and search results"
 
       - name: duration
-        label: Time to Complete
+        label: Duration
         type: string
         default: "5 mins"
-        description: "Estimated time to complete (e.g. 5 mins)"
 
       - name: lab_url
         label: Lab Link (Optional)
         type: string
-        description: "Optional URL to the lab/room/challenge; displayed below By & completion time if set"
 
       - name: image
-        label: Preview Image
+        label: Cover Image (Optional)
         type: object
         fields:
           - name: path
-            label: Image
+            label: Image File
             type: image
-            description: "In the media picker, create or open a folder named after this blog title inside assets/img/posts so images stay grouped per blog."
             options:
               media: images
           - name: alt
-            label: Caption (Alt Text)
+            label: Caption
             type: string
 
       - name: pin
@@ -475,7 +469,7 @@ content:
             summary: "{index}. {question}"
         fields:
           - name: question_type
-            label: Question Type
+            label: Type
             type: select
             default: single
             options:
@@ -487,61 +481,57 @@ content:
                 - value: drag_drop
                   label: Drag & Drop Match
           - name: question
-            label: Question / Instruction
+            label: Question
             type: text
             required: true
-          - name: multiple
-            label: Allow Multiple Answers? (Legacy / Optional if Question Type is Multiple Answers)
-            type: boolean
-            default: false
           - name: options
-            label: Answer Options (For Single / Multiple Choice)
+            label: Answer Options (Single / Multiple)
             type: object
             list:
               collapsible:
                 collapsed: false
-                summary: "{index}. {text}"
+                summary: "{text}"
             fields:
               - name: text
-                label: Option Text
+                label: Option
                 type: text
                 required: true
               - name: is_correct
-                label: Correct Option?
+                label: Correct
                 type: boolean
                 default: false
               - name: explanation
-                label: Explanation (Optional, shown inside this option)
+                label: Explanation (Optional)
                 type: text
           - name: pairs
-            label: Matching Pairs (For Drag & Drop Match)
+            label: Matching Pairs (Drag & Drop)
             type: object
             list:
               collapsible:
                 collapsed: false
-                summary: "{index}. {prompt} -> {answer}"
+                summary: "{prompt} -> {answer}"
             fields:
               - name: prompt
-                label: Left Side (Question / Prompt)
+                label: Question (Left)
                 type: text
                 required: true
               - name: answer
-                label: Right Side (Matching Answer)
+                label: Answer (Right)
                 type: text
                 required: true
               - name: explanation
-                label: Explanation (Optional, shown after matching)
+                label: Explanation (Optional)
                 type: text
           - name: callouts
-            label: Question Callouts (Optional, Multiple Allowed)
+            label: Callouts (Optional)
             type: object
             list:
               collapsible:
-                collapsed: false
-                summary: "{index}. {type}: {text}"
+                collapsed: true
+                summary: "{type}: {text}"
             fields:
               - name: type
-                label: Callout Type
+                label: Type
                 type: select
                 default: info
                 options:
@@ -557,7 +547,7 @@ content:
                     - value: note
                       label: Note (Info)
               - name: text
-                label: Callout Text
+                label: Text
                 type: text
                 required: true
 
@@ -567,10 +557,18 @@ content:
         options:
           media: images
           snippets:
-            - label: Checklist
+            - label: "Checklist"
               source: "[ ] "
-            - label: Inline Spoiler
+            - label: "Inline Spoiler"
               source: "%%hidden text%%"
+            - label: "Tip Callout"
+              source: "[tip]Helpful tip here[/tip]"
+            - label: "Hint Callout"
+              source: "[hint]Helpful hint here[/hint]"
+            - label: "Warning Callout"
+              source: "[warning]Important warning here[/warning]"
+            - label: "Info Callout"
+              source: "[info]Key info here[/info]"
 
   - name: about
     label: About / Whoami Page
