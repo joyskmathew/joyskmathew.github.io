@@ -429,48 +429,25 @@
           asciiEl.className = 'kp-ascii';
           asciiEl.setAttribute('aria-hidden', 'true');
           asciiEl.textContent = [
-            ' _  __                    _   ____             _      ',
-            '| |/ /___ _ __ _ __   ___| | |  _ \\ __ _ _ __ (_) ___ ',
-            "| ' // _ \\ '__| '_ \\ / _ \\ | | |_) / _` | '_ \\| |/ __|",
-            '| . \\  __/ |  | | | |  __/ | |  __/ (_| | | | | | (__ ',
-            '|_|\\_\\___|_|  |_| |_|\\___|_| |_|   \\__,_|_| |_|_|\\___|'
+            ' _  _    ___  _  _   ',
+            '| || |  / _ \\| || |  ',
+            '| || |_| | | | || |_ ',
+            '|__   _| | | |__   _|',
+            '   |_|  \\___/   |_|  '
           ].join('\n');
 
-          var headerRow = document.createElement('div');
-          headerRow.className = 'kp-header-row';
-
-          var badgeEl = document.createElement('span');
-          badgeEl.className = 'kp-status-badge';
-          badgeEl.innerHTML =
-            '<span class="kp-pulse-dot" aria-hidden="true"></span>' +
-            '<span>0 MATCHES · NOT SYNCING</span>';
-
-          var subTag = document.createElement('span');
-          subTag.className = 'kp-sub-tag';
-          subTag.appendChild(document.createTextNode('VFS: No index hit for "'));
+          var titleEl = document.createElement('div');
+          titleEl.className = 'kp-title';
+          titleEl.appendChild(document.createTextNode('No matches found for "'));
           var qSpan = document.createElement('span');
           qSpan.className = 'kp-query-val';
           qSpan.textContent = q;
-          subTag.appendChild(qSpan);
-          subTag.appendChild(document.createTextNode('"'));
-
-          headerRow.appendChild(badgeEl);
-          headerRow.appendChild(subTag);
+          titleEl.appendChild(qSpan);
+          titleEl.appendChild(document.createTextNode('"'));
 
           var subEl = document.createElement('p');
           subEl.className = 'kp-subtitle';
-          subEl.textContent = 'find ~/write-ups/ returned 0 matching write-ups, flashcards, or quizzes.';
-
-          var logBox = document.createElement('div');
-          logBox.className = 'kp-dmesg';
-          logBox.setAttribute('aria-label', 'Kernel panic call trace');
-          logBox.innerHTML =
-            '<div class="kp-dmesg-line"><span class="kp-ts">[    0.000000]</span> <span class="kp-lvl-sys">[CPU0]</span> <span class="kp-msg">PID: 404 Comm: find Not tainted</span></div>' +
-            '<div class="kp-dmesg-line"><span class="kp-ts">[    0.012400]</span> <span class="kp-lvl-warn">[EXEC]</span> <span class="kp-msg empty-log-query"></span></div>' +
-            '<div class="kp-dmesg-line"><span class="kp-ts">[    0.024800]</span> <span class="kp-lvl-err">[ERR ]</span> <span class="kp-msg is-err">Call Trace: index_scan -&gt; empty_result_set -&gt; halt</span></div>' +
-            '<div class="kp-dmesg-line"><span class="kp-ts">[    0.036100]</span> <span class="kp-lvl-ok">[HALT]</span> <span class="kp-msg is-ok">---[ end Kernel panic - not syncing: 0 matches ]---</span></div>';
-          var logQueryEl = logBox.querySelector('.empty-log-query');
-          if (logQueryEl) logQueryEl.textContent = 'find ~/write-ups/ -iname "*' + cleanFind + '*" -> 0 matches';
+          subEl.textContent = 'Try a different keyword or return to ~/write-ups/.';
 
           var actionsEl = document.createElement('div');
           actionsEl.className = 'kp-actions';
@@ -485,9 +462,8 @@
           actionsEl.appendChild(homeBtn);
 
           termEmpty.appendChild(asciiEl);
-          termEmpty.appendChild(headerRow);
+          termEmpty.appendChild(titleEl);
           termEmpty.appendChild(subEl);
-          termEmpty.appendChild(logBox);
           termEmpty.appendChild(actionsEl);
 
           results.appendChild(termEmpty);

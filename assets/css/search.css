@@ -549,19 +549,19 @@ html[data-bs-theme="light"] .kp-panic-screen {
 
 .kp-ascii {
   margin: 0 !important;
-  padding: 0.4rem 0.6rem !important;
+  padding: 0.25rem 0.5rem !important;
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  color: var(--kp-err) !important;
+  color: var(--t-accent) !important;
   font-family: 'JetBrains Mono', monospace !important;
-  font-size: clamp(0.42rem, 1.38vw, 0.84rem) !important;
-  line-height: 1.2 !important;
+  font-size: clamp(1rem, 3.6vw, 1.55rem) !important;
+  line-height: 1.18 !important;
   text-align: left !important;
   white-space: pre !important;
   overflow-x: auto;
   max-width: 100%;
-  text-shadow: 0 0 18px var(--kp-err-soft);
+  text-shadow: 0 0 18px var(--t-accent-glow);
 }
 
 .kp-header-row {

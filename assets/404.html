@@ -1,33 +1,19 @@
 ---
 layout: page
-title: "404: Kernel Panic"
+title: "404: Page Not Found"
 permalink: /404.html
 dynamic_title: false
 ---
 
 <div class="kp-panic-screen" role="status">
-  <pre class="kp-ascii" aria-hidden="true"> _  __                    _   ____             _      
-| |/ /___ _ __ _ __   ___| | |  _ \ __ _ _ __ (_) ___ 
-| ' // _ \ '__| '_ \ / _ \ | | |_) / _` | '_ \| |/ __|
-| . \  __/ |  | | | |  __/ | |  __/ (_| | | | | | (__ 
-|_|\_\___|_|  |_| |_|\___|_| |_|   \__,_|_| |_|_|\___|</pre>
+  <pre class="kp-ascii" aria-hidden="true"> _  _    ___  _  _   
+| || |  / _ \| || |  
+| || |_| | | | || |_ 
+|__   _| | | |__   _|
+   |_|  \___/   |_|  </pre>
 
-  <div class="kp-header-row">
-    <span class="kp-status-badge">
-      <span class="kp-pulse-dot" aria-hidden="true"></span>
-      <span>HTTP 404 · NOT SYNCING</span>
-    </span>
-    <span class="kp-sub-tag">VFS: Unable to mount requested route</span>
-  </div>
-
-  <p class="kp-subtitle">The requested path could not be located in <code>~/write-ups/</code>.</p>
-
-  <div class="kp-dmesg" aria-label="Kernel panic call trace">
-    <div class="kp-dmesg-line"><span class="kp-ts">[    0.000000]</span> <span class="kp-lvl-sys">[CPU0]</span> <span class="kp-msg">PID: 404 Comm: httpd Not tainted</span></div>
-    <div class="kp-dmesg-line"><span class="kp-ts">[    0.012400]</span> <span class="kp-lvl-warn">[KERN]</span> <span class="kp-msg">Hardware name: 0xCyNj4X@CyberSec /write-ups</span></div>
-    <div class="kp-dmesg-line"><span class="kp-ts">[    0.024800]</span> <span class="kp-lvl-err">[ERR ]</span> <span class="kp-msg is-err">Call Trace: vfs_lookup -&gt; route_resolve -&gt; page_not_found -&gt; halt</span></div>
-    <div class="kp-dmesg-line"><span class="kp-ts">[    0.036100]</span> <span class="kp-lvl-ok">[HALT]</span> <span class="kp-msg is-ok">---[ end Kernel panic - not syncing: 404 ]---</span></div>
-  </div>
+  <h1 class="kp-title">Page not found</h1>
+  <p class="kp-subtitle">The requested path does not exist in ~/write-ups/.</p>
 
   <div class="kp-actions">
     <button type="button" class="kp-action-btn" onclick="window.location.href='{{ '/' | relative_url }}'">
