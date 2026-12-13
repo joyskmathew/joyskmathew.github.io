@@ -151,17 +151,14 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  padding: 1.15rem 1.25rem;
+  padding: 1.15rem 1.25rem 0;
   background-color: var(--t-surface);
   --tp-body-grid: rgba(74, 222, 128, 0.028);
   background-image:
     linear-gradient(var(--tp-body-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--tp-body-grid) 1px, transparent 1px);
   background-size: 26px 26px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
+  overflow: hidden;
 }
 
 html[data-mode="light"] .tp-body,
@@ -175,9 +172,9 @@ html[data-bs-theme="light"] .tp-body {
   }
 }
 
-.tp-body:hover,
-.tp-body:active,
-.tp-body.is-scrolling,
+.tp-panel:hover,
+.tp-panel:active,
+.tp-panel.is-scrolling,
 .tp-tl-rail:hover,
 .tp-tl-rail:active,
 .tp-tl-rail.is-scrolling,
@@ -237,6 +234,11 @@ html[data-bs-theme="light"] .tp-body {
   min-height: 0;
   display: flex;
   flex-direction: column;
+  padding-bottom: 1.15rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
 }
 
 .tp-panel[hidden] {
@@ -1747,7 +1749,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
   }
 
   .tp-body {
-    padding: 0.9rem;
+    padding: 0.9rem 0.9rem 0;
   }
 
   .tp-card {
