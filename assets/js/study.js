@@ -9,18 +9,44 @@
     info: { cls: 'note', label: 'Info', icon: 'fas fa-circle-info' }
   };
 
-  function buildFlashcardCalloutHtml(card) {
-    var text = card && card.callout_text != null ? String(card.callout_text).trim() : '';
-    if (!text) return '';
-    var rawType = card && card.callout_type != null ? String(card.callout_type).trim().toLowerCase() : '';
-    var meta = CALLOUT_META[rawType] || CALLOUT_META.info;
+  function buildCalloutsHtml(item, extraCls) {
+    if (!item) return '';
+    var list = [];
+    if (Array.isArray(item.callouts)) {
+      item.callouts.forEach(function (c) {
+        if (!c) return;
+        var text = c.text != null ? String(c.text).trim() : '';
+        if (!text) return;
+        list.push({
+          type: c.type != null ? String(c.type).trim().toLowerCase() : 'info',
+          text: text
+        });
+      });
+    }
+    var legacyText = item.callout_text != null ? String(item.callout_text).trim() : '';
+    if (legacyText) {
+      list.push({
+        type: item.callout_type != null ? String(item.callout_type).trim().toLowerCase() : 'info',
+        text: legacyText
+      });
+    }
+    if (!list.length) return '';
+
+    var clsSuffix = extraCls ? (' ' + extraCls) : '';
     return (
-      '<div class="term-callout-block term-callout-' + meta.cls + ' study-card-callout">' +
-        '<div class="term-callout-header">' +
-          '<span class="term-callout-icon" role="img" aria-label="' + meta.label + '"><i class="' + meta.icon + '" aria-hidden="true"></i></span>' +
-          '<span class="term-callout-label">' + meta.label + '</span>' +
-        '</div>' +
-        '<div class="term-callout-body"><p>' + escHtml(text) + '</p></div>' +
+      '<div class="study-callouts-stack' + clsSuffix + '">' +
+        list.map(function (entry) {
+          var meta = CALLOUT_META[entry.type] || CALLOUT_META.info;
+          return (
+            '<div class="term-callout-block term-callout-' + meta.cls + ' study-card-callout">' +
+              '<div class="term-callout-header">' +
+                '<span class="term-callout-icon" role="img" aria-label="' + meta.label + '"><i class="' + meta.icon + '" aria-hidden="true"></i></span>' +
+                '<span class="term-callout-label">' + meta.label + '</span>' +
+              '</div>' +
+              '<div class="term-callout-body"><p>' + escHtml(entry.text) + '</p></div>' +
+            '</div>'
+          );
+        }).join('') +
       '</div>'
     );
   }
@@ -106,7 +132,7 @@
           '<div class="study-flashcard-face study-face-back">' +
             '<div class="study-face-tag">Answer</div>' +
             '<div class="study-face-content">' + escHtml(card.back || '') + '</div>' +
-            buildFlashcardCalloutHtml(card) +
+            buildCalloutsHtml(card) +
             '<div class="study-face-foot">Click card or press Flip</div>' +
           '</div>' +
         '</div>';
@@ -175,7 +201,8 @@
     var pairs = Array.isArray(q.pairs) ? q.pairs.map(function (p) {
       return {
         prompt: p && p.prompt != null ? String(p.prompt) : '',
-        answer: p && p.answer != null ? String(p.answer) : ''
+        answer: p && p.answer != null ? String(p.answer) : '',
+        explanation: p && p.explanation ? String(p.explanation) : ''
       };
     }).filter(function (p) {
       return p.prompt !== '' || p.answer !== '';
@@ -208,7 +235,10 @@
       kind: kind,
       multiple: isMultiple,
       options: opts,
-      pairs: pairs
+      pairs: pairs,
+      callouts: Array.isArray(q.callouts) ? q.callouts : [],
+      callout_type: q.callout_type,
+      callout_text: q.callout_text
     };
   }
 
@@ -245,6 +275,7 @@
       revealed: {},    /* { qIdx: boolean } */
       ddShuffles: {},  /* { qIdx: Array<{ id, answer }> } */
       ddMatched: {},   /* { qIdx: { rowIdx: chipId } } */
+      ddWrong: {},     /* { qIdx: { rowIdx: boolean } } */
       ddSelected: null /* active chipId for tap-to-place */
     };
 
@@ -263,6 +294,11 @@
     function getDdMatched(qIdx) {
       if (!state.ddMatched[qIdx]) state.ddMatched[qIdx] = {};
       return state.ddMatched[qIdx];
+    }
+
+    function getDdWrong(qIdx) {
+      if (!state.ddWrong[qIdx]) state.ddWrong[qIdx] = {};
+      return state.ddWrong[qIdx];
     }
 
     function render() {
@@ -326,6 +362,7 @@
         var pairs = q.pairs;
         var chips = getDdShuffle(state.idx, pairs);
         var matchedMap = getDdMatched(state.idx);
+        var wrongMap = getDdWrong(state.idx);
         var usedChipIds = {};
         Object.keys(matchedMap).forEach(function (rKey) {
           usedChipIds[matchedMap[rKey]] = true;
@@ -343,10 +380,14 @@
           if (!chipObj || usedChipIds[chipObj.id]) return;
           if (chipObj.answer === pairs[rowIdx].answer) {
             matchedMap[rowIdx] = chipObj.id;
+            delete wrongMap[rowIdx];
+            state.ddSelected = null;
+            render();
+          } else {
+            wrongMap[rowIdx] = true;
             state.ddSelected = null;
             render();
           }
-          /* Incorrect drop: intentionally no reaction */
         }
 
         var board = document.createElement('div');
@@ -359,18 +400,24 @@
           var rowEl = document.createElement('div');
           var matchedChipId = matchedMap[rIdx];
           var isMatched = matchedChipId != null;
-          rowEl.className = 'study-dd-row' + (isMatched ? ' is-match-correct' : '');
+          var isWrong = !isMatched && Boolean(wrongMap[rIdx]);
+          rowEl.className = 'study-dd-row' + (isMatched ? ' is-match-correct' : (isWrong ? ' is-match-wrong' : ''));
 
           var promptEl = document.createElement('div');
           promptEl.className = 'study-dd-prompt';
           promptEl.textContent = pair.prompt;
 
           var slotEl = document.createElement('div');
-          slotEl.className = 'study-dd-slot' + (isMatched ? ' is-match-correct' : '');
+          slotEl.className = 'study-dd-slot' + (isMatched ? ' is-match-correct' : (isWrong ? ' is-match-wrong' : ''));
           slotEl.setAttribute('data-row-idx', String(rIdx));
 
           if (isMatched) {
-            slotEl.innerHTML = '<span class="study-dd-slot-answer">' + escHtml(pair.answer) + '</span>';
+            var expHtml = pair.explanation
+              ? '<div class="study-opt-explanation">' + escHtml(pair.explanation) + '</div>'
+              : '';
+            slotEl.innerHTML =
+              '<span class="study-dd-slot-answer">' + escHtml(pair.answer) + '</span>' +
+              expHtml;
           } else {
             slotEl.innerHTML = '<span class="study-dd-slot-placeholder">Drop answer here</span>';
 
@@ -499,6 +546,13 @@
         });
 
         box.appendChild(optsEl);
+      }
+
+      var quizCalloutsHtml = buildCalloutsHtml(q, 'study-quiz-callouts');
+      if (quizCalloutsHtml) {
+        var calloutsWrap = document.createElement('div');
+        calloutsWrap.innerHTML = quizCalloutsHtml;
+        if (calloutsWrap.firstChild) box.appendChild(calloutsWrap.firstChild);
       }
 
       root.appendChild(box);

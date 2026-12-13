@@ -302,26 +302,34 @@ content:
             label: Back (Answer)
             type: text
             required: true
-          - name: callout_type
-            label: Answer Callout Type (Optional)
-            type: select
-            options:
-              values:
-                - value: ""
-                  label: None
-                - value: tip
-                  label: Tip
-                - value: hint
-                  label: Hint
-                - value: warning
-                  label: Warning
-                - value: info
-                  label: Info
-                - value: note
-                  label: Note (Info)
-          - name: callout_text
-            label: Answer Callout Text (Optional)
-            type: text
+          - name: callouts
+            label: Answer Callouts (Optional, Multiple Allowed)
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{index}. {type}: {text}"
+            fields:
+              - name: type
+                label: Callout Type
+                type: select
+                default: info
+                options:
+                  values:
+                    - value: tip
+                      label: Tip
+                    - value: hint
+                      label: Hint
+                    - value: warning
+                      label: Warning
+                    - value: info
+                      label: Info
+                    - value: note
+                      label: Note (Info)
+              - name: text
+                label: Callout Text
+                type: text
+                required: true
 
       - name: body
         label: Additional Notes (Optional)
@@ -519,6 +527,37 @@ content:
                 required: true
               - name: answer
                 label: Right Side (Matching Answer)
+                type: text
+                required: true
+              - name: explanation
+                label: Explanation (Optional, shown after matching)
+                type: text
+          - name: callouts
+            label: Question Callouts (Optional, Multiple Allowed)
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{index}. {type}: {text}"
+            fields:
+              - name: type
+                label: Callout Type
+                type: select
+                default: info
+                options:
+                  values:
+                    - value: tip
+                      label: Tip
+                    - value: hint
+                      label: Hint
+                    - value: warning
+                      label: Warning
+                    - value: info
+                      label: Info
+                    - value: note
+                      label: Note (Info)
+              - name: text
+                label: Callout Text
                 type: text
                 required: true
 

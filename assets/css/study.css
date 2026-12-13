@@ -339,9 +339,21 @@
   font-size: 0.9rem;
 }
 
-/* Flashcard Answer Optional Callout */
+/* Flashcard & Quiz Optional Callouts (Multiple Supported) */
+.study-callouts-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+.study-quiz-callouts {
+  margin-top: 0.9rem;
+}
+
 .study-card-callout {
-  margin: 0.25rem 0 0;
+  margin: 0;
   text-align: left;
   font-size: 0.86rem;
 }
@@ -383,6 +395,11 @@
   box-shadow: 0 0 12px rgba(34, 197, 94, 0.14);
 }
 
+.study-dd-row.is-match-wrong {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.06);
+}
+
 .study-dd-prompt {
   display: flex;
   align-items: center;
@@ -417,10 +434,23 @@
 }
 
 .study-dd-slot.is-match-correct {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
   border-style: solid;
   border-color: #22c55e;
   background: rgba(34, 197, 94, 0.14);
   color: var(--t-text-strong);
+}
+
+.study-dd-slot.is-match-correct .study-opt-explanation {
+  text-align: left;
+  border-top-color: rgba(34, 197, 94, 0.35);
+}
+
+.study-dd-slot.is-match-wrong {
+  border-color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.08);
 }
 
 .study-dd-slot-placeholder {
