@@ -28,8 +28,8 @@
 
 @media (min-width: 850px) {
   .tp-terminal {
-    height: auto;
-    min-height: min(560px, calc(100dvh - 5.4rem));
+    height: clamp(580px, calc(100dvh - 5.4rem), 820px);
+    min-height: 580px;
     max-height: none;
   }
 }
@@ -158,7 +158,10 @@
     linear-gradient(var(--tp-body-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--tp-body-grid) 1px, transparent 1px);
   background-size: 26px 26px;
-  overflow: visible;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
 }
 
 html[data-mode="light"] .tp-body,
@@ -1741,9 +1744,12 @@ html[data-bs-theme="light"] .tp-tone-1 {
     margin: 0.6rem 0 2.5rem;
   }
 
+  .tp-terminal {
+    height: clamp(460px, calc(100dvh - 5rem), 720px);
+  }
+
   .tp-body {
     padding: 0.9rem;
-    overflow: visible;
   }
 
   .tp-card {

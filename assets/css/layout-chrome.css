@@ -461,6 +461,7 @@ article header p.post-desc {
   }
 
   #main-wrapper > .container > .row {
+    width: 100% !important;
     max-width: 1280px !important;
     margin-left: auto !important;
     margin-right: auto !important;
@@ -615,6 +616,7 @@ article header p.post-desc {
 /* Desktop layout: equal left/right margins + edge-to-edge sticky topbar + full-width main & tail */
 @media (min-width: 850px) {
   #main-wrapper > .container {
+    width: 100% !important;
     max-width: 100% !important;
     padding-left: clamp(1.35rem, 3.2vw, 3.5rem) !important;
     padding-right: clamp(3.8rem, 4.2vw, 4rem) !important;
@@ -631,6 +633,7 @@ article header p.post-desc {
   #topbar { padding-left: 0 !important; padding-right: 0 !important; }
 
   #main-wrapper > .container > .row {
+    width: 100% !important;
     max-width: 1280px !important;
     margin-left: auto !important;
     margin-right: auto !important;
