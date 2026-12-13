@@ -157,14 +157,26 @@
   flex-direction: column;
   padding: 1.15rem 1.25rem;
   background-color: var(--t-surface);
+  --tp-body-grid: rgba(74, 222, 128, 0.028);
   background-image:
-    linear-gradient(var(--t-grid, rgba(74, 222, 128, 0.068)) 1px, transparent 1px),
-    linear-gradient(90deg, var(--t-grid, rgba(74, 222, 128, 0.068)) 1px, transparent 1px);
+    linear-gradient(var(--tp-body-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--tp-body-grid) 1px, transparent 1px);
   background-size: 26px 26px;
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
   scrollbar-color: transparent transparent;
+}
+
+html[data-mode="light"] .tp-body,
+html[data-bs-theme="light"] .tp-body {
+  --tp-body-grid: rgba(21, 128, 61, 0.032);
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .tp-body {
+    --tp-body-grid: rgba(21, 128, 61, 0.032);
+  }
 }
 
 .tp-body:hover,
