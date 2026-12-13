@@ -695,72 +695,37 @@ html[data-bs-theme="light"] .kp-panic-screen {
   50% { opacity: 0.35; }
 }
 
-/* Completed / Read search note cards turn neutral grey cleanly */
+/* Completed / Read search note cards: subtle calm contrast + crisp READ pill */
 .term-search-note-card.is-read-completed {
-  border-color: rgba(148, 163, 184, 0.28) !important;
-  background-color: #141817 !important;
-  box-shadow: none !important;
-  opacity: 1 !important;
-}
-
-.term-search-note-card.is-read-completed .term-search-note-link {
-  filter: grayscale(1);
-  opacity: 0.74;
-  transition: opacity 0.2s ease;
+  border-color: var(--t-border) !important;
+  opacity: 0.92;
+  transition: border-color 0.22s ease, opacity 0.22s ease;
 }
 
 .term-search-note-card.is-read-completed:hover {
-  border-color: rgba(148, 163, 184, 0.48) !important;
-  box-shadow: none !important;
+  border-color: var(--t-accent-border) !important;
+  opacity: 1;
 }
 
-.term-search-note-card.is-read-completed:hover .term-search-note-link {
-  opacity: 0.9;
+.term-search-note-card.is-read-completed .term-search-note-title {
+  opacity: 0.88;
 }
 
-.term-search-note-card.is-read-completed .term-search-note-title,
-.term-search-note-card.is-read-completed:hover .term-search-note-title,
-.term-search-note-card.is-read-completed .card-cat-pill,
-.term-search-note-card.is-read-completed .card-tag-pill,
-.term-search-note-card.is-read-completed .term-search-note-meta i,
-.term-search-note-card.is-read-completed .card-title-pin {
-  color: #9ca3af !important;
-}
-
-.term-search-note-card.is-read-completed .card-cat-pill,
-.term-search-note-card.is-read-completed .card-tag-pill {
-  background-color: rgba(148, 163, 184, 0.12) !important;
-  border-color: rgba(148, 163, 184, 0.28) !important;
-}
-
-@media (prefers-color-scheme: light) {
-  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-search-note-card.is-read-completed {
-    background-color: #eef0f2 !important;
-    border-color: #cbd2d9 !important;
-  }
-  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-search-note-card.is-read-completed .term-search-note-title,
-  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-search-note-card.is-read-completed .card-cat-pill,
-  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-search-note-card.is-read-completed .card-tag-pill,
-  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .term-search-note-card.is-read-completed .term-search-note-meta i {
-    color: #525860 !important;
-  }
-}
-
-html[data-mode="light"] .term-search-note-card.is-read-completed,
-html[data-bs-theme="light"] .term-search-note-card.is-read-completed {
-  background-color: #eef0f2 !important;
-  border-color: #cbd2d9 !important;
-}
-
-html[data-mode="light"] .term-search-note-card.is-read-completed .term-search-note-title,
-html[data-bs-theme="light"] .term-search-note-card.is-read-completed .term-search-note-title,
-html[data-mode="light"] .term-search-note-card.is-read-completed .card-cat-pill,
-html[data-bs-theme="light"] .term-search-note-card.is-read-completed .card-cat-pill,
-html[data-mode="light"] .term-search-note-card.is-read-completed .card-tag-pill,
-html[data-bs-theme="light"] .term-search-note-card.is-read-completed .card-tag-pill,
-html[data-mode="light"] .term-search-note-card.is-read-completed .term-search-note-meta i,
-html[data-bs-theme="light"] .term-search-note-card.is-read-completed .term-search-note-meta i {
-  color: #525860 !important;
+.term-search-note-card.is-read-completed .term-search-note-meta::after {
+  content: "✓ READ";
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  padding: 0.08rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--t-accent);
+  background-color: var(--t-accent-soft);
+  border: 1px dotted var(--t-accent-border);
+  white-space: nowrap;
 }
 
 .term-search-hit {

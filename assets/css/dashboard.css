@@ -629,101 +629,50 @@ nav[aria-label="Page Navigation"] .pagination {
   cursor: default;
 }
 
-/* Completed Reading Cards: opaque neutral grey surface (blocks gridlines behind card) */
+/* Completed Reading Cards: subtle calm contrast + crisp READ pill (preserves theme colors & hover) */
 #post-list .card-wrapper.is-read-completed {
-  background-color: #141817 !important;
-  border-color: rgba(148, 163, 184, 0.28) !important;
-  box-shadow: none !important;
-  opacity: 1 !important;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-#post-list .card-wrapper.is-read-completed .post-preview {
-  filter: grayscale(1);
-  opacity: 0.72;
-  transition: opacity 0.2s ease;
-}
-
-#post-list .card-wrapper.is-read-completed::before,
-#post-list .card-wrapper.is-read-completed::after {
-  display: none !important;
-  opacity: 0 !important;
+  background-color: var(--t-surface) !important;
+  border-color: var(--t-border) !important;
+  opacity: 0.92;
+  transition: border-color 0.22s ease, background-color 0.22s ease, opacity 0.22s ease, box-shadow 0.22s ease;
 }
 
 #post-list .card-wrapper.is-read-completed:hover,
 #post-list .card-wrapper.is-read-completed:active,
 #post-list .card-wrapper.is-read-completed.is-touch-active {
-  border-color: rgba(148, 163, 184, 0.45) !important;
-  box-shadow: none !important;
-  transform: none !important;
+  border-color: var(--t-accent-border) !important;
+  opacity: 1;
 }
 
-#post-list .card-wrapper.is-read-completed:hover .post-preview,
-#post-list .card-wrapper.is-read-completed:active .post-preview,
-#post-list .card-wrapper.is-read-completed.is-touch-active .post-preview {
+#post-list .card-wrapper.is-read-completed .preview-img img {
+  filter: saturate(0.75);
+  opacity: 0.86;
+  transition: filter 0.22s ease, opacity 0.22s ease;
+}
+
+#post-list .card-wrapper.is-read-completed:hover .preview-img img {
+  filter: saturate(0.95);
+  opacity: 1;
+}
+
+#post-list .card-wrapper.is-read-completed .card-body .card-title {
   opacity: 0.88;
 }
 
-#post-list .card-wrapper.is-read-completed .card-body .card-title,
-#post-list .card-wrapper.is-read-completed:hover .card-body .card-title,
-#post-list .card-wrapper.is-read-completed .card-body .card-title .card-title-pin,
-#post-list .card-wrapper.is-read-completed .post-meta,
-#post-list .card-wrapper.is-read-completed .post-meta i,
-#post-list .card-wrapper.is-read-completed .card-cat-pill,
-#post-list .card-wrapper.is-read-completed .card-tag-pill {
-  color: #9ca3af !important;
-}
-
-#post-list .card-wrapper.is-read-completed .card-cat-pill,
-#post-list .card-wrapper.is-read-completed .card-tag-pill,
-#post-list .card-wrapper.is-read-completed:hover .card-cat-pill,
-#post-list .card-wrapper.is-read-completed:hover .card-tag-pill,
-#post-list .card-wrapper.is-read-completed .card-kind-badge {
-  background-color: rgba(148, 163, 184, 0.14) !important;
-  border-color: rgba(148, 163, 184, 0.28) !important;
-  color: #9ca3af !important;
-  box-shadow: none !important;
-}
-
-#post-list .card-wrapper.is-read-completed .card-text.content p {
-  color: #9ca3af !important;
-}
-
-@media (prefers-color-scheme: light) {
-  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) #post-list .card-wrapper.is-read-completed {
-    background-color: #ebedef !important;
-    border-color: #cbd2d9 !important;
-  }
-  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) #post-list .card-wrapper.is-read-completed .card-body .card-title,
-  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) #post-list .card-wrapper.is-read-completed .post-meta,
-  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) #post-list .card-wrapper.is-read-completed .post-meta i,
-  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) #post-list .card-wrapper.is-read-completed .card-cat-pill,
-  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) #post-list .card-wrapper.is-read-completed .card-tag-pill,
-  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) #post-list .card-wrapper.is-read-completed .card-kind-badge,
-  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) #post-list .card-wrapper.is-read-completed .card-text.content p {
-    color: #525860 !important;
-  }
-}
-
-html[data-mode="light"] #post-list .card-wrapper.is-read-completed,
-html[data-bs-theme="light"] #post-list .card-wrapper.is-read-completed {
-  background-color: #ebedef !important;
-  border-color: #cbd2d9 !important;
-}
-
-html[data-mode="light"] #post-list .card-wrapper.is-read-completed .card-body .card-title,
-html[data-bs-theme="light"] #post-list .card-wrapper.is-read-completed .card-body .card-title,
-html[data-mode="light"] #post-list .card-wrapper.is-read-completed .post-meta,
-html[data-bs-theme="light"] #post-list .card-wrapper.is-read-completed .post-meta,
-html[data-mode="light"] #post-list .card-wrapper.is-read-completed .post-meta i,
-html[data-bs-theme="light"] #post-list .card-wrapper.is-read-completed .post-meta i,
-html[data-mode="light"] #post-list .card-wrapper.is-read-completed .card-cat-pill,
-html[data-bs-theme="light"] #post-list .card-wrapper.is-read-completed .card-cat-pill,
-html[data-mode="light"] #post-list .card-wrapper.is-read-completed .card-tag-pill,
-html[data-bs-theme="light"] #post-list .card-wrapper.is-read-completed .card-tag-pill,
-html[data-mode="light"] #post-list .card-wrapper.is-read-completed .card-kind-badge,
-html[data-bs-theme="light"] #post-list .card-wrapper.is-read-completed .card-kind-badge,
-html[data-mode="light"] #post-list .card-wrapper.is-read-completed .card-text.content p,
-html[data-bs-theme="light"] #post-list .card-wrapper.is-read-completed .card-text.content p {
-  color: #525860 !important;
+#post-list .card-wrapper.is-read-completed .post-meta::after {
+  content: "✓ READ";
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  width: fit-content;
+  margin-top: 0.1rem;
+  padding: 0.08rem 0.52rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--t-accent);
+  background-color: var(--t-accent-soft);
+  border: 1px dotted var(--t-accent-border);
+  white-space: nowrap;
 }
