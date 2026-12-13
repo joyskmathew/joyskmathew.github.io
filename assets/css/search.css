@@ -11,7 +11,7 @@
 
 @media (min-width: 850px) {
   #topbar {
-    align-items: center !important;
+    align-items: flex-start !important;
     height: auto !important;
   }
 }
