@@ -221,7 +221,7 @@
       var key = opts.key || (prefix + cmd);
       var speed = opts.speed || 22;
 
-      if (activeKeys.get(el) === key || doneKeys.get(el) === key) return;
+      if (!opts.force && (activeKeys.get(el) === key || doneKeys.get(el) === key)) return;
 
       var prevTimer = timers.get(el);
       if (prevTimer) {

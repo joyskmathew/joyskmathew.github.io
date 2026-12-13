@@ -61,7 +61,7 @@
     if (!textEl) return;
     var tocCmd = getPageTocCommand();
     if (window.CyNj4xTypeCommand) {
-      window.CyNj4xTypeCommand(textEl, tocCmd, { key: 'toc:' + tocCmd });
+      window.CyNj4xTypeCommand(textEl, tocCmd, { key: 'toc:' + tocCmd, force: true });
     } else {
       textEl.textContent = tocCmd;
     }
@@ -312,19 +312,30 @@
         container.appendChild(createMinimap());
         document.body.appendChild(container);
 
+        var flyoutOpen = false;
         container.addEventListener('mouseenter', function () {
           if (window.innerWidth >= 850) setBlogBlur(true);
-          animateTocCmd(flyout);
+          if (!flyoutOpen) {
+            flyoutOpen = true;
+            animateTocCmd(flyout);
+          }
         });
         container.addEventListener('mouseleave', function () {
+          flyoutOpen = false;
           if (window.innerWidth >= 850) setBlogBlur(false);
         });
         container.addEventListener('focusin', function () {
           if (window.innerWidth >= 850) setBlogBlur(true);
-          animateTocCmd(flyout);
+          if (!flyoutOpen) {
+            flyoutOpen = true;
+            animateTocCmd(flyout);
+          }
         });
         container.addEventListener('focusout', function (e) {
-          if (window.innerWidth >= 850 && !container.contains(e.relatedTarget)) setBlogBlur(false);
+          if (!container.contains(e.relatedTarget)) {
+            flyoutOpen = false;
+            if (window.innerWidth >= 850) setBlogBlur(false);
+          }
         });
       }
 
