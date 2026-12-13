@@ -19,10 +19,12 @@
 .term-prompt-matches {
   color: var(--t-accent) !important;
   font-weight: 700 !important;
-  margin-left: 0.55rem;
+  margin: 0.22rem auto 0;
   white-space: nowrap !important;
   word-break: keep-all !important;
-  display: inline-block;
+  display: block;
+  width: 100%;
+  text-align: center;
 }
 
 #topbar search {
