@@ -7,6 +7,14 @@
 
 html {
   font-size: 17px;
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  * {
+    scroll-behavior: auto !important;
+  }
 }
 
 @media (min-width: 1200px) {

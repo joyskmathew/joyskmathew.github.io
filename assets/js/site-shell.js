@@ -258,12 +258,139 @@
     };
   })();
 
+  function initSmoothScroll() {
+    if (window.__cynj4xSmoothScroll) return;
+    window.__cynj4xSmoothScroll = true;
+
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var coarse = window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches;
+    if (reduced || coarse) return;
+
+    var activeStates = new Map();
+
+    function getRootScroller() {
+      return document.scrollingElement || document.documentElement;
+    }
+
+    function canScrollInDir(el, dy) {
+      if (!el) return false;
+      var maxScroll = el.scrollHeight - el.clientHeight;
+      if (maxScroll <= 1) return false;
+      if (dy < 0) return el.scrollTop > 0.5;
+      if (dy > 0) return el.scrollTop < maxScroll - 0.5;
+      return false;
+    }
+
+    function findScrollTarget(startEl, dy) {
+      var root = getRootScroller();
+      var node = startEl && startEl.nodeType === 1 ? startEl : root;
+      while (node && node !== document.body && node !== document.documentElement) {
+        var st = window.getComputedStyle(node);
+        var oy = st ? st.overflowY : '';
+        if ((oy === 'auto' || oy === 'scroll') && canScrollInDir(node, dy)) {
+          return node;
+        }
+        node = node.parentElement;
+      }
+      return canScrollInDir(root, dy) ? root : null;
+    }
+
+    function stopState(el) {
+      var st = activeStates.get(el);
+      if (!st) return;
+      if (st.raf) window.cancelAnimationFrame(st.raf);
+      el.style.scrollBehavior = st.prevBehavior || '';
+      activeStates.delete(el);
+    }
+
+    function normalizeDelta(e) {
+      var dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 34;
+      else if (e.deltaMode === 2) dy *= window.innerHeight * 0.85;
+      return dy;
+    }
+
+    function stepElement(el, now) {
+      var st = activeStates.get(el);
+      if (!st) return;
+      var dt = Math.min(48, Math.max(4, now - st.lastTime));
+      st.lastTime = now;
+
+      var factor = 1 - Math.pow(1 - 0.26, dt / 16.67);
+      var diff = st.target - st.current;
+
+      if (Math.abs(diff) <= 0.6) {
+        el.scrollTop = st.target;
+        el.style.scrollBehavior = st.prevBehavior || '';
+        activeStates.delete(el);
+        return;
+      }
+
+      st.current += diff * factor;
+      el.scrollTop = st.current;
+      st.raf = window.requestAnimationFrame(function (ts) {
+        stepElement(el, ts);
+      });
+    }
+
+    window.addEventListener('wheel', function (e) {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+
+      var dy = normalizeDelta(e);
+      if (!dy || (e.deltaMode === 0 && Math.abs(dy) < 4)) return;
+
+      var target = findScrollTarget(e.target, dy);
+      if (!target) return;
+
+      e.preventDefault();
+
+      var maxScroll = Math.max(0, target.scrollHeight - target.clientHeight);
+      var st = activeStates.get(target);
+      if (!st) {
+        st = {
+          current: target.scrollTop,
+          target: target.scrollTop,
+          lastTime: performance.now(),
+          raf: 0,
+          prevBehavior: target.style.scrollBehavior
+        };
+        target.style.scrollBehavior = 'auto';
+        activeStates.set(target, st);
+      } else if (Math.abs(target.scrollTop - st.current) > 4) {
+        st.current = target.scrollTop;
+        st.target = target.scrollTop;
+      }
+
+      st.target = Math.max(0, Math.min(maxScroll, st.target + dy));
+      if (!st.raf) {
+        st.lastTime = performance.now();
+        st.raf = window.requestAnimationFrame(function (ts) {
+          stepElement(target, ts);
+        });
+      }
+    }, { passive: false });
+
+    function cancelAll() {
+      Array.from(activeStates.keys()).forEach(stopState);
+    }
+
+    window.addEventListener('pointerdown', cancelAll, { passive: true });
+    window.addEventListener('touchstart', cancelAll, { passive: true });
+    window.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'PageUp' || e.key === 'PageDown' || e.key === 'Home' || e.key === 'End' || e.key === ' ') {
+        cancelAll();
+      }
+    }, { passive: true });
+  }
+
   function initAll() {
     initSidebarDrawer();
     initSearchViewToggle();
     initBackToTopBehavior();
     initImagePopups();
     initCyberGridHover();
+    initSmoothScroll();
   }
 
   if (document.readyState === 'loading') {
