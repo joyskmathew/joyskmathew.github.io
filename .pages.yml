@@ -43,26 +43,15 @@ content:
           multiple: true
           max: 2
           values:
-            - Testing
-            - Testing 2
-            - Testing 3
-            - Testing 4 Testing 4 Testing 4
-            - Testing 6
-            - Testing 7
-            - Testing 8
-            - Testing 9
             - Testing 10
             - Testing 11
             - Testing 12
-            - Testing 13
-            - Testing 14
-            - Testing 15
-            - Testing 16
-            - Testing 17
-            - Testing 18
             - Testing 19
+            - Testing 2
             - Testing 20
-            - mnbm
+            - Testing 7
+            - Testing 8
+            - Testing 9
 
       - name: new_categories
         label: New Categories (Optional)
@@ -76,19 +65,7 @@ content:
         options:
           multiple: true
           values:
-            - Are you sure?
-            - Hello
-            - Hello My Dear
-            - Play Time
             - Test
-            - Test Book
-            - World
-            - Blue Team
-            - Logs
-            - Phishing
-            - Ports
-            - Protocols
-            - SIEM
 
       - name: new_tags
         label: New Tags (Optional)
@@ -191,29 +168,15 @@ content:
           multiple: true
           max: 2
           values:
-            - SOC Operations
-            - Network Security
-            - Incident Response
-            - Malware Analysis
-            - Testing
             - Testing 10
             - Testing 11
             - Testing 12
-            - Testing 13
-            - Testing 14
-            - Testing 15
-            - Testing 16
-            - Testing 17
-            - Testing 18
             - Testing 19
             - Testing 2
             - Testing 20
-            - Testing 4 Testing 4 Testing 4
-            - Testing 6
             - Testing 7
             - Testing 8
             - Testing 9
-            - mnbm
 
       - name: new_categories
         label: New Categories (Optional)
@@ -227,19 +190,7 @@ content:
         options:
           multiple: true
           values:
-            - Ports
-            - Protocols
-            - Blue Team
-            - Phishing
-            - SIEM
-            - Logs
-            - Are you sure?
-            - Hello
-            - Hello My Dear
-            - Play Time
             - Test
-            - Test Book
-            - World
 
       - name: new_tags
         label: New Tags (Optional)
@@ -376,29 +327,15 @@ content:
           multiple: true
           max: 2
           values:
-            - SOC Operations
-            - Network Security
-            - Incident Response
-            - Malware Analysis
-            - Testing
             - Testing 10
             - Testing 11
             - Testing 12
-            - Testing 13
-            - Testing 14
-            - Testing 15
-            - Testing 16
-            - Testing 17
-            - Testing 18
             - Testing 19
             - Testing 2
             - Testing 20
-            - Testing 4 Testing 4 Testing 4
-            - Testing 6
             - Testing 7
             - Testing 8
             - Testing 9
-            - mnbm
 
       - name: new_categories
         label: New Categories (Optional)
@@ -412,20 +349,7 @@ content:
         options:
           multiple: true
           values:
-            - Phishing
-            - Logs
-            - SIEM
-            - Blue Team
-            - DFIR
-            - Are you sure?
-            - Hello
-            - Hello My Dear
-            - Play Time
-            - Ports
-            - Protocols
             - Test
-            - Test Book
-            - World
 
       - name: new_tags
         label: New Tags (Optional)

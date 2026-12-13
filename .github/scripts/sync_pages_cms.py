@@ -236,43 +236,51 @@ def gather_taxonomy():
     return list(all_cats.values()), list(all_tags.values())
 
 
-def append_missing_yaml_list_values(yml_text: str, field_name: str, discovered_values):
-    """Append missing values inside each `name: <field_name>` select values block cleanly."""
+def sync_yaml_list_values(yml_text: str, field_name: str, active_values):
+    """Sync `values:` inside each `name: <field_name>` select block to match active_values (add new, remove unused)."""
     lines = yml_text.splitlines(keepends=True)
     out = []
     i = 0
     changed = False
+    sorted_vals = sorted(active_values, key=lambda s: s.lower())
 
     while i < len(lines):
         line = lines[i]
         out.append(line)
         if re.match(rf"^\s*-\s*name:\s*{re.escape(field_name)}\s*$", line):
-            # Scan forward within this field until `values:`
             j = i + 1
             while j < len(lines) and not re.match(r"^\s*-\s*name:\s*", lines[j]) and not re.match(r"^\s*-\s*label:\s*", lines[j]):
-                out.append(lines[j])
-                if re.match(r"^\s*values:\s*$", lines[j]):
+                if re.match(r"^\s*values:(?:\s*\[\s*\])?\s*$", lines[j]):
                     val_indent_m = re.match(r"^(\s*)values:", lines[j])
-                    item_indent = (val_indent_m.group(1) if val_indent_m else "          ") + "  "
-                    existing_lc = set()
+                    val_indent = val_indent_m.group(1) if val_indent_m else "          "
+                    item_indent = val_indent + "  "
+
+                    existing_lines = []
                     k = j + 1
                     while k < len(lines):
                         m_item = re.match(r"^\s*-\s+(.+?)\s*$", lines[k])
-                        if m_item and (lines[k].startswith(item_indent)):
-                            existing_lc.add(m_item.group(1).strip().strip("'\"").lower())
-                            out.append(lines[k])
+                        if m_item and lines[k].startswith(item_indent):
+                            existing_lines.append(lines[k])
                             k += 1
                         else:
                             break
-                    for v in sorted(discovered_values, key=lambda s: s.lower()):
-                        if v.lower() not in existing_lc:
+
+                    if sorted_vals:
+                        new_block = [f"{val_indent}values:\n"]
+                        for v in sorted_vals:
                             safe_v = v.replace('"', '\\"')
                             formatted = f'"{safe_v}"' if any(c in v for c in ":#[]{}&*!|>'\"%@`") else v
-                            out.append(f"{item_indent}- {formatted}\n")
-                            existing_lc.add(v.lower())
-                            changed = True
+                            new_block.append(f"{item_indent}- {formatted}\n")
+                    else:
+                        new_block = [f"{val_indent}values: []\n"]
+
+                    old_block = [lines[j]] + existing_lines
+                    if new_block != old_block:
+                        changed = True
+                    out.extend(new_block)
                     j = k
                     break
+                out.append(lines[j])
                 j += 1
             i = j
             continue
@@ -286,8 +294,8 @@ def sync_pages_yml():
         return False
     cats, tags = gather_taxonomy()
     orig = PAGES_YML.read_text(encoding="utf-8")
-    updated, c1 = append_missing_yaml_list_values(orig, "categories", cats)
-    updated, c2 = append_missing_yaml_list_values(updated, "tags", tags)
+    updated, c1 = sync_yaml_list_values(orig, "categories", cats)
+    updated, c2 = sync_yaml_list_values(updated, "tags", tags)
     if (c1 or c2) and updated != orig:
         PAGES_YML.write_text(updated, encoding="utf-8")
         return True
