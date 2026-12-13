@@ -429,28 +429,33 @@
           asciiEl.className = 'kp-ascii';
           asciiEl.setAttribute('aria-hidden', 'true');
           asciiEl.textContent = [
-            '      .---.',
-            '     /     \\',
-            '    | () () |   [ KERNEL PANIC ]',
-            '     \\  ^  /    not syncing: VFS',
-            '      |||||',
-            "      '---'"
+            ' _  __                    _   ____             _      ',
+            '| |/ /___ _ __ _ __   ___| | |  _ \\ __ _ _ __ (_) ___ ',
+            "| ' // _ \\ '__| '_ \\ / _ \\ | | |_) / _` | '_ \\| |/ __|",
+            '| . \\  __/ |  | | | |  __/ | |  __/ (_| | | | | | (__ ',
+            '|_|\\_\\___|_|  |_| |_|\\___|_| |_|   \\__,_|_| |_|_|\\___|'
           ].join('\n');
 
-          var badgeEl = document.createElement('div');
+          var headerRow = document.createElement('div');
+          headerRow.className = 'kp-header-row';
+
+          var badgeEl = document.createElement('span');
           badgeEl.className = 'kp-status-badge';
           badgeEl.innerHTML =
             '<span class="kp-pulse-dot" aria-hidden="true"></span>' +
-            '<span>0 MATCHES · INDEX EXHAUSTED</span>';
+            '<span>0 MATCHES · NOT SYNCING</span>';
 
-          var titleEl = document.createElement('div');
-          titleEl.className = 'kp-title';
-          titleEl.appendChild(document.createTextNode('Kernel panic - not syncing: VFS: No index hit for "'));
+          var subTag = document.createElement('span');
+          subTag.className = 'kp-sub-tag';
+          subTag.appendChild(document.createTextNode('VFS: No index hit for "'));
           var qSpan = document.createElement('span');
           qSpan.className = 'kp-query-val';
           qSpan.textContent = q;
-          titleEl.appendChild(qSpan);
-          titleEl.appendChild(document.createTextNode('"'));
+          subTag.appendChild(qSpan);
+          subTag.appendChild(document.createTextNode('"'));
+
+          headerRow.appendChild(badgeEl);
+          headerRow.appendChild(subTag);
 
           var subEl = document.createElement('p');
           subEl.className = 'kp-subtitle';
@@ -480,8 +485,7 @@
           actionsEl.appendChild(homeBtn);
 
           termEmpty.appendChild(asciiEl);
-          termEmpty.appendChild(badgeEl);
-          termEmpty.appendChild(titleEl);
+          termEmpty.appendChild(headerRow);
           termEmpty.appendChild(subEl);
           termEmpty.appendChild(logBox);
           termEmpty.appendChild(actionsEl);

@@ -6,22 +6,21 @@ dynamic_title: false
 ---
 
 <div class="kp-panic-screen" role="status">
-  <pre class="kp-ascii" aria-hidden="true">
-      .---.
-     /     \
-    | () () |   [ KERNEL PANIC ]
-     \  ^  /    not syncing: VFS
-      |||||
-      '---'
-  </pre>
+  <pre class="kp-ascii" aria-hidden="true"> _  __                    _   ____             _      
+| |/ /___ _ __ _ __   ___| | |  _ \ __ _ _ __ (_) ___ 
+| ' // _ \ '__| '_ \ / _ \ | | |_) / _` | '_ \| |/ __|
+| . \  __/ |  | | | |  __/ | |  __/ (_| | | | | | (__ 
+|_|\_\___|_|  |_| |_|\___|_| |_|   \__,_|_| |_|_|\___|</pre>
 
-  <div class="kp-status-badge">
-    <span class="kp-pulse-dot" aria-hidden="true"></span>
-    <span>HTTP 404 · PAGE NOT FOUND</span>
+  <div class="kp-header-row">
+    <span class="kp-status-badge">
+      <span class="kp-pulse-dot" aria-hidden="true"></span>
+      <span>HTTP 404 · NOT SYNCING</span>
+    </span>
+    <span class="kp-sub-tag">VFS: Unable to mount requested route</span>
   </div>
 
-  <h1 class="kp-title">Kernel panic - not syncing: VFS: Unable to mount requested route</h1>
-  <p class="kp-subtitle">The requested path could not be located in ~/write-ups/.</p>
+  <p class="kp-subtitle">The requested path could not be located in <code>~/write-ups/</code>.</p>
 
   <div class="kp-dmesg" aria-label="Kernel panic call trace">
     <div class="kp-dmesg-line"><span class="kp-ts">[    0.000000]</span> <span class="kp-lvl-sys">[CPU0]</span> <span class="kp-msg">PID: 404 Comm: httpd Not tainted</span></div>
