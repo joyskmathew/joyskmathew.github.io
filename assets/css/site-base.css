@@ -229,7 +229,7 @@ html[data-mode="light"] #avatar {
 }
 
 #main-wrapper::after {
-  background-color: var(--t-grid-spot, rgba(74, 222, 128, 0.075));
+  background-color: transparent;
   background-image:
     linear-gradient(var(--t-grid-glow, rgba(74, 222, 128, 0.34)) 1px, transparent 1px),
     linear-gradient(90deg, var(--t-grid-glow, rgba(74, 222, 128, 0.34)) 1px, transparent 1px);
