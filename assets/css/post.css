@@ -2071,10 +2071,13 @@ html[data-bs-theme="light"] .term-callout-note .term-callout-label {
   color: #0369a1;
 }
 
-/* Cursor-following torchlight glow for callouts and tables */
+/* Cursor-following torchlight glow for codeblocks, tables, spoilers, and callouts */
+article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge,
+article:not(.card-wrapper) .content figure.highlight,
+article:not(.card-wrapper) .content .table-wrapper,
+.term-spoiler-block,
 .term-callout-block,
-.term-callout-inline,
-article:not(.card-wrapper) .content .table-wrapper {
+.term-callout-inline {
   position: relative !important;
   z-index: 2 !important;
 }
@@ -2084,31 +2087,34 @@ article:not(.card-wrapper) .content .table-wrapper {
   overflow: hidden !important;
 }
 
+article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge::before,
+article:not(.card-wrapper) .content figure.highlight::before,
+article:not(.card-wrapper) .content .table-wrapper::before,
+.term-spoiler-block::before,
 .term-callout-block::before,
-.term-callout-inline::before,
-article:not(.card-wrapper) .content .table-wrapper::before {
+.term-callout-inline::before {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 3;
+  border-radius: inherit;
   pointer-events: none;
   opacity: 0;
-  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), var(--t-card-spotlight), transparent 65%);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--t-card-spotlight), transparent 65%);
   transition: opacity 0.28s ease;
 }
 
-.term-callout-block > *,
-.term-callout-inline > *,
-article:not(.card-wrapper) .content .table-wrapper > * {
-  position: relative;
-  z-index: 2;
-}
-
+article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge:hover::before,
+article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge:active::before,
+article:not(.card-wrapper) .content figure.highlight:hover::before,
+article:not(.card-wrapper) .content figure.highlight:active::before,
+article:not(.card-wrapper) .content .table-wrapper:hover::before,
+article:not(.card-wrapper) .content .table-wrapper:active::before,
+.term-spoiler-block:hover::before,
+.term-spoiler-block:active::before,
 .term-callout-block:hover::before,
 .term-callout-block:active::before,
 .term-callout-inline:hover::before,
-.term-callout-inline:active::before,
-article:not(.card-wrapper) .content .table-wrapper:hover::before,
-article:not(.card-wrapper) .content .table-wrapper:active::before {
+.term-callout-inline:active::before {
   opacity: 1;
 }
