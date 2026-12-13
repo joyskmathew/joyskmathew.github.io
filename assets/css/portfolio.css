@@ -371,11 +371,6 @@ html[data-bs-theme="light"] .tp-body {
   font-size: 0.86rem;
 }
 
-.tp-social-btn.is-primary {
-  background-color: var(--t-accent-soft);
-  border-color: var(--t-accent-border);
-}
-
 .tp-social-btn:hover,
 .tp-social-btn:focus-visible {
   border-color: var(--t-accent);
