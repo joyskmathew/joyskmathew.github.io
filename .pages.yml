@@ -42,10 +42,7 @@ content:
         options:
           multiple: true
           max: 2
-          values:
-            - Testing 10
-            - Testing 8
-            - Testing 9
+          values: []
 
       - name: new_categories
         label: New Categories (Optional)
@@ -58,8 +55,7 @@ content:
         type: select
         options:
           multiple: true
-          values:
-            - Test
+          values: []
 
       - name: new_tags
         label: New Tags (Optional)
@@ -161,10 +157,7 @@ content:
         options:
           multiple: true
           max: 2
-          values:
-            - Testing 10
-            - Testing 8
-            - Testing 9
+          values: []
 
       - name: new_categories
         label: New Categories (Optional)
@@ -177,8 +170,7 @@ content:
         type: select
         options:
           multiple: true
-          values:
-            - Test
+          values: []
 
       - name: new_tags
         label: New Tags (Optional)
@@ -314,10 +306,7 @@ content:
         options:
           multiple: true
           max: 2
-          values:
-            - Testing 10
-            - Testing 8
-            - Testing 9
+          values: []
 
       - name: new_categories
         label: New Categories (Optional)
@@ -330,8 +319,7 @@ content:
         type: select
         options:
           multiple: true
-          values:
-            - Test
+          values: []
 
       - name: new_tags
         label: New Tags (Optional)
