@@ -145,9 +145,12 @@
   function initCyberGridHover() {
     var mainWrap = document.getElementById('main-wrapper');
     if (!mainWrap) return;
-    if (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+    function isMobileOrTouch() {
+      return window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse), (max-width: 849.98px)').matches;
+    }
+
+    if (isMobileOrTouch()) {
       mainWrap.classList.remove('is-grid-active');
-      return;
     }
 
     var lastClientX = null;
@@ -166,6 +169,10 @@
     }
 
     function onMove(clientX, clientY) {
+      if (isMobileOrTouch()) {
+        mainWrap.classList.remove('is-grid-active');
+        return;
+      }
       if (typeof clientX !== 'number' || typeof clientY !== 'number') return;
       var rect = mainWrap.getBoundingClientRect();
       if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
