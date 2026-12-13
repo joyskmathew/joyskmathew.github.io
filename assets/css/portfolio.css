@@ -269,8 +269,7 @@ html[data-bs-theme="light"] .tp-body {
 
 /* Overview Tab Layout */
 .tp-overview-layout {
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 0 0 auto;
   width: 100%;
   max-width: 100%;
   margin: 0 auto;
@@ -279,7 +278,7 @@ html[data-bs-theme="light"] .tp-body {
   align-items: center;
   justify-content: flex-start;
   gap: 1.05rem;
-  padding: 0.35rem 0;
+  padding: 0.35rem 0 1.15rem;
 }
 
 .tp-hero {
@@ -1266,6 +1265,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
+  padding-bottom: 1.15rem;
 }
 
 .tp-cred-group {
@@ -1430,6 +1430,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
+  padding-bottom: 1.15rem;
 }
 
 .tp-skill-group {
