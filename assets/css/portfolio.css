@@ -709,16 +709,6 @@ html[data-bs-theme="light"] .tp-body {
   scrollbar-color: transparent transparent;
 }
 
-.tp-tl-rail::before {
-  content: '';
-  position: absolute;
-  left: 5px;
-  top: 10px;
-  bottom: 10px;
-  width: 2px;
-  background: linear-gradient(180deg, var(--t-accent), var(--t-accent-border) 75%, transparent);
-}
-
 .tp-tl-item {
   position: relative;
   width: 100%;
@@ -731,11 +721,31 @@ html[data-bs-theme="light"] .tp-body {
   transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
 }
 
+.tp-tl-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.35rem + 5px);
+  top: -0.55rem;
+  bottom: -0.55rem;
+  width: 2px;
+  background-color: var(--t-accent-border);
+  pointer-events: none;
+}
+
+.tp-tl-item:first-child::before {
+  top: 50%;
+}
+
+.tp-tl-item:last-child::before {
+  bottom: 50%;
+}
+
 .tp-tl-node {
   position: absolute;
   left: -1.35rem;
   top: 50%;
   transform: translateY(-50%);
+  z-index: 2;
   width: 12px;
   height: 12px;
   border-radius: 50%;
