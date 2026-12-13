@@ -1570,7 +1570,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
   border-radius: 10px;
   background-color: var(--t-bg);
   border: 1.5px dotted var(--t-accent-border);
-  box-shadow: 0 8px 0 -3px var(--t-surface), 0 8px 0 -2px var(--t-accent-border);
+  box-shadow: none;
   transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -1599,7 +1599,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
 .tp-proj-card:hover {
   border-color: var(--t-accent);
   background-color: var(--t-surface-hover);
-  box-shadow: 0 8px 0 -3px var(--t-surface), 0 8px 0 -2px var(--t-accent), 0 0 14px var(--t-accent-glow);
+  box-shadow: 0 0 14px var(--t-accent-glow);
 }
 
 .tp-proj-head {
