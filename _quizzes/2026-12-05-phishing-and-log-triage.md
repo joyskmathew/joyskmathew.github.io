@@ -15,7 +15,8 @@ image:
   alt: Phishing and Log Triage Practice
 pin: false
 questions:
-  - question: >-
+  - question_type: single
+    question: >-
       Which email header indicates where replies go if it differs from the
       visible From address?
     multiple: false
@@ -38,7 +39,8 @@ questions:
         explanation: >-
           Content-Transfer-Encoding specifies MIME body encoding (e.g., base64
           or quoted-printable).
-  - question: >-
+  - question_type: single
+    question: >-
       Which of the following Windows Security Event IDs relate to logon activity
       or account creation? (Select all that apply)
     multiple: true
@@ -57,7 +59,8 @@ questions:
       - text: 4720 — A user account was created
         is_correct: true
         explanation: Alerts analysts when persistence via new local/domain accounts occurs.
-  - question: >-
+  - question_type: single
+    question: >-
       A user clicks a link in a phishing email and Outlook spawns powershell.exe
       with an encoded command. What MITRE ATT&CK tactic best describes that
       step?
@@ -72,11 +75,21 @@ questions:
         explanation: >-
           Running encoded PowerShell scripts from an email client child process
           falls under Execution (T1059.001).
-  - question: Hello world
+  - question_type: single
+    question: Hello world
     multiple: false
     options:
       - text: Hi
         is_correct: false
       - text: Hello
         is_correct: false
+  - question_type: drag_drop
+    question: cHi dmvckd
+    multiple: false
+    options:
+      - text: Hi
+        is_correct: false
+    pairs:
+      - prompt: fdf
+        answer: zfdf
 ---
