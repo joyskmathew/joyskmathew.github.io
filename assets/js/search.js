@@ -175,8 +175,11 @@
       matchesEl = document.createElement('span');
       matchesEl.className = 'term-prompt-matches';
       var cursor = breadcrumb.querySelector('.term-cursor');
-      if (cursor) breadcrumb.insertBefore(matchesEl, cursor);
-      else breadcrumb.appendChild(matchesEl);
+      if (cursor && cursor.parentNode === breadcrumb) {
+        breadcrumb.insertBefore(matchesEl, cursor.nextSibling);
+      } else {
+        breadcrumb.appendChild(matchesEl);
+      }
     }
     var n = Number(shownCount) || 0;
     matchesEl.textContent = '[' + n + (n === 1 ? ' match]' : ' matches]');
