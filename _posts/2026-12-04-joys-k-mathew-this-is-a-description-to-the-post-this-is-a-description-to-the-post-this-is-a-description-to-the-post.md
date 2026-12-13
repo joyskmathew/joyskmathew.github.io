@@ -168,6 +168,6 @@ How had she been so wrong? All her instincts and intuition completely failed her
 
 \[warning\]Important warning here\[/warning\]
 
-\[note\]Key note here\[/note\]  
+\[note\]Key note here\[/note\]
 
 \[info\]Key info here\[/info\]
