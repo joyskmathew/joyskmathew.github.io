@@ -26,7 +26,7 @@ html[data-bs-theme="dark"] {
   --t-title-glow: rgba(74, 222, 128, 0.28);
   --t-glitch-a: #22d3ee;
   --t-glitch-b: #f87171;
-  --t-card-spotlight: rgba(74, 222, 128, 0.055);
+  --t-card-spotlight: rgba(74, 222, 128, 0.025);
   --t-card-shimmer: rgba(134, 239, 172, 0.14);
   --t-card-hover-shadow: rgba(0, 0, 0, 0.5);
   --t-tag-bg: rgba(74, 222, 128, 0.06);
@@ -107,7 +107,7 @@ html[data-bs-theme="dark"] {
     --t-title-glow: rgba(21, 128, 61, 0.26);
     --t-glitch-a: #0284c7;
     --t-glitch-b: #dc2626;
-    --t-card-spotlight: rgba(21, 128, 61, 0.08);
+    --t-card-spotlight: rgba(21, 128, 61, 0.035);
     --t-card-shimmer: rgba(34, 197, 94, 0.3);
     --t-card-hover-shadow: rgba(21, 128, 61, 0.22);
     --t-tag-bg: rgba(21, 128, 61, 0.1);
@@ -171,7 +171,7 @@ html[data-bs-theme="light"] {
   --t-title-glow: rgba(21, 128, 61, 0.26);
   --t-glitch-a: #0284c7;
   --t-glitch-b: #dc2626;
-  --t-card-spotlight: rgba(21, 128, 61, 0.08);
+  --t-card-spotlight: rgba(21, 128, 61, 0.035);
   --t-card-shimmer: rgba(34, 197, 94, 0.3);
   --t-card-hover-shadow: rgba(21, 128, 61, 0.22);
   --t-tag-bg: rgba(21, 128, 61, 0.1);

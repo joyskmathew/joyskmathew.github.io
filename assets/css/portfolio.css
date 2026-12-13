@@ -933,7 +933,7 @@
   --tp-tone-border: rgba(248, 113, 113, 0.52);
   --tp-tone-soft: rgba(248, 113, 113, 0.08);
   --tp-tone-glow: rgba(248, 113, 113, 0.22);
-  --tp-tone-spotlight: rgba(248, 113, 113, 0.07);
+  --tp-tone-spotlight: rgba(248, 113, 113, 0.03);
 }
 
 .tp-tone-1 {
@@ -941,7 +941,7 @@
   --tp-tone-border: rgba(34, 211, 238, 0.48);
   --tp-tone-soft: rgba(34, 211, 238, 0.08);
   --tp-tone-glow: rgba(34, 211, 238, 0.2);
-  --tp-tone-spotlight: rgba(34, 211, 238, 0.07);
+  --tp-tone-spotlight: rgba(34, 211, 238, 0.03);
 }
 
 html[data-mode="light"] .tp-tone-0,
@@ -950,7 +950,7 @@ html[data-bs-theme="light"] .tp-tone-0 {
   --tp-tone-border: rgba(220, 38, 38, 0.48);
   --tp-tone-soft: rgba(220, 38, 38, 0.07);
   --tp-tone-glow: rgba(220, 38, 38, 0.18);
-  --tp-tone-spotlight: rgba(220, 38, 38, 0.08);
+  --tp-tone-spotlight: rgba(220, 38, 38, 0.035);
 }
 
 html[data-mode="light"] .tp-tone-1,
@@ -959,7 +959,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
   --tp-tone-border: rgba(2, 132, 199, 0.45);
   --tp-tone-soft: rgba(2, 132, 199, 0.08);
   --tp-tone-glow: rgba(2, 132, 199, 0.16);
-  --tp-tone-spotlight: rgba(2, 132, 199, 0.08);
+  --tp-tone-spotlight: rgba(2, 132, 199, 0.035);
 }
 
 @media (prefers-color-scheme: light) {
@@ -968,7 +968,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
     --tp-tone-border: rgba(220, 38, 38, 0.48);
     --tp-tone-soft: rgba(220, 38, 38, 0.07);
     --tp-tone-glow: rgba(220, 38, 38, 0.18);
-    --tp-tone-spotlight: rgba(220, 38, 38, 0.08);
+    --tp-tone-spotlight: rgba(220, 38, 38, 0.035);
   }
 
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .tp-tone-1 {
@@ -976,7 +976,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
     --tp-tone-border: rgba(2, 132, 199, 0.45);
     --tp-tone-soft: rgba(2, 132, 199, 0.08);
     --tp-tone-glow: rgba(2, 132, 199, 0.16);
-    --tp-tone-spotlight: rgba(2, 132, 199, 0.08);
+    --tp-tone-spotlight: rgba(2, 132, 199, 0.035);
   }
 }
 
