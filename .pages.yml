@@ -63,6 +63,7 @@ content:
             - Testing 18
             - Testing 19
             - Testing 20
+            - mnbm
 
       - name: new_categories
         label: Add New Categories
@@ -216,6 +217,7 @@ content:
             - Testing 7
             - Testing 8
             - Testing 9
+            - mnbm
 
       - name: new_categories
         label: Add New Categories
@@ -366,6 +368,7 @@ content:
             - Testing 7
             - Testing 8
             - Testing 9
+            - mnbm
 
       - name: new_categories
         label: Add New Categories
