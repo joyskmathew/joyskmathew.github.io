@@ -273,7 +273,9 @@
     var isPlaying = false;
     var isPaused = false;
     var activeEl = null;
+    var activeUtterance = null;
     var speakToken = 0;
+    var errorNote = '';
 
     var widget = document.createElement('aside');
     widget.id = 'tts-widget';
@@ -358,6 +360,8 @@
         labelEl.textContent = segments[currentIdx].label;
       } else if (isPaused) {
         labelEl.textContent = 'Paused';
+      } else if (errorNote) {
+        labelEl.textContent = errorNote;
       } else {
         labelEl.textContent = 'Ready';
       }
@@ -368,28 +372,41 @@
       toggleBtn.setAttribute('aria-label', collapsed ? 'Expand controls' : 'Collapse controls');
     }
 
-    function stopPlayback() {
+    function stopPlayback(note) {
       speakToken++;
       isPlaying = false;
       isPaused = false;
       currentIdx = 0;
+      activeUtterance = null;
+      errorNote = (typeof note === 'string') ? note : '';
       clearHighlight();
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+      } catch (e) {}
       syncUI();
     }
 
     function speakAt(idx) {
       if (!segments.length) segments = buildSegments();
       if (!segments.length || idx < 0 || idx >= segments.length) {
-        stopPlayback();
+        stopPlayback('');
         return;
       }
 
+      errorNote = '';
       currentIdx = idx;
       isPlaying = true;
       isPaused = false;
       var myToken = ++speakToken;
-      try { window.speechSynthesis.cancel(); } catch (e) {}
+
+      var wasBusy = false;
+      try {
+        wasBusy = Boolean(window.speechSynthesis.speaking || window.speechSynthesis.pending);
+        if (wasBusy) window.speechSynthesis.cancel();
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      } catch (e) {}
 
       var seg = segments[currentIdx];
       clearHighlight();
@@ -399,6 +416,7 @@
       }
 
       var utt = new SpeechSynthesisUtterance(seg.text);
+      activeUtterance = utt;
       var picked = pickVoice(prefs.gender);
       if (picked.voice) utt.voice = picked.voice;
       utt.lang = (picked.voice && picked.voice.lang) || 'en-US';
@@ -407,24 +425,33 @@
 
       utt.onend = function () {
         if (myToken !== speakToken) return;
+        activeUtterance = null;
         if (currentIdx + 1 < segments.length) {
           speakAt(currentIdx + 1);
         } else {
-          stopPlayback();
+          stopPlayback('');
         }
       };
 
-      utt.onerror = function () {
+      utt.onerror = function (ev) {
         if (myToken !== speakToken) return;
-        stopPlayback();
+        var err = ev && ev.error ? String(ev.error) : '';
+        if (err === 'interrupted' || err === 'canceled') return;
+        var msg = (err === 'not-allowed') ? 'Audio blocked' : 'No OS voice';
+        stopPlayback(msg);
       };
 
       syncUI();
-      try {
-        window.speechSynthesis.speak(utt);
-      } catch (e) {
-        stopPlayback();
+      function doSpeak() {
+        if (myToken !== speakToken) return;
+        try {
+          window.speechSynthesis.speak(utt);
+        } catch (e) {
+          stopPlayback('TTS unavailable');
+        }
       }
+      if (wasBusy) setTimeout(doSpeak, 50);
+      else doSpeak();
     }
 
     playBtn.addEventListener('click', function () {
