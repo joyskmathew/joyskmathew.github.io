@@ -11,7 +11,7 @@ description: >-
   malicious execution patterns.
 duration: 5 min
 image:
-  path: /assets/img/posts/task1.jpeg
+  path: /assets/img/posts/Phishing_and_Log_Triage_Drill/task1.jpeg
   alt: Phishing and Log Triage Practice
 pin: false
 questions:

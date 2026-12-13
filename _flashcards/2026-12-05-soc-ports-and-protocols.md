@@ -12,7 +12,7 @@ description: >-
   indicators for SOC alert analysis.
 duration: 4 min
 image:
-  path: /assets/img/posts/task11.jpeg
+  path: /assets/img/posts/SOC_Tier_1_Ports_and_Protocols/task11.jpeg
   alt: SOC Network Ports and Protocols Review
 pin: false
 cards:
