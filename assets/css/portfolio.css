@@ -769,13 +769,16 @@ html[data-bs-theme="light"] .tp-body {
 
 .tp-exp-top {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.65rem;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
 }
 
-.tp-exp-detail-top {
+.tp-exp-company-row {
+  display: flex;
   align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
 }
 
 .tp-exp-logo {

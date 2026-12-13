@@ -248,7 +248,12 @@
                   <button type="button" class="tp-tl-item{% if forloop.first %} is-active{% endif %}" role="option" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-tp-tl-item="{{ forloop.index0 }}">
                     <span class="tp-tl-node" aria-hidden="true"></span>
                     <span class="tp-tl-item-body">
-                      <span class="tp-exp-top">
+                      {% if job.period and job.period != '' %}
+                        <span class="tp-exp-top">
+                          <span class="tp-exp-period">{{ job.period }}</span>
+                        </span>
+                      {% endif %}
+                      <span class="tp-exp-company-row">
                         <span class="tp-exp-logo" aria-hidden="true">
                           {% if job.logo and job.logo != '' %}
                             <img src="{{ job.logo | relative_url }}" alt="{{ job.organization }} logo" loading="lazy">
@@ -259,18 +264,15 @@
                             <i class="fas fa-briefcase" aria-hidden="true"></i>
                           {% endif %}
                         </span>
-                        {% if job.period and job.period != '' %}
-                          <span class="tp-exp-period">{{ job.period }}</span>
-                        {% endif %}
-                      </span>
-                      <span class="tp-exp-meta">
-                        <span class="tp-exp-org">{{ job.organization }}</span>
-                        {% if job.location and job.location != '' %}
-                          <span class="tp-exp-loc">
-                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                            <span>{{ job.location }}</span>
-                          </span>
-                        {% endif %}
+                        <span class="tp-exp-meta">
+                          <span class="tp-exp-org">{{ job.organization }}</span>
+                          {% if job.location and job.location != '' %}
+                            <span class="tp-exp-loc">
+                              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                              <span>{{ job.location }}</span>
+                            </span>
+                          {% endif %}
+                        </span>
                       </span>
                       <span class="tp-tl-item-title">{{ job.role }}</span>
                     </span>
@@ -297,7 +299,12 @@
                   {% assign job_domain = 'www.ajce.in' %}
                 {% endif %}
                 <article class="tp-tl-detail{% if forloop.first %} is-active{% endif %}" data-tp-tl-detail="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
-                  <div class="tp-exp-top tp-exp-detail-top">
+                  {% if job.period and job.period != '' %}
+                    <div class="tp-exp-top tp-exp-detail-top">
+                      <span class="tp-exp-period">{{ job.period }}</span>
+                    </div>
+                  {% endif %}
+                  <div class="tp-exp-company-row">
                     <div class="tp-exp-logo tp-exp-logo-lg" aria-hidden="true">
                       {% if job.logo and job.logo != '' %}
                         <img src="{{ job.logo | relative_url }}" alt="{{ job.organization }} logo" loading="lazy">
@@ -308,18 +315,15 @@
                         <i class="fas fa-briefcase" aria-hidden="true"></i>
                       {% endif %}
                     </div>
-                    {% if job.period and job.period != '' %}
-                      <span class="tp-exp-period">{{ job.period }}</span>
-                    {% endif %}
-                  </div>
-                  <div class="tp-exp-meta">
-                    <div class="tp-detail-org">{{ job.organization }}</div>
-                    {% if job.location and job.location != '' %}
-                      <div class="tp-detail-loc">
-                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                        <span>{{ job.location }}</span>
-                      </div>
-                    {% endif %}
+                    <div class="tp-exp-meta">
+                      <div class="tp-detail-org">{{ job.organization }}</div>
+                      {% if job.location and job.location != '' %}
+                        <div class="tp-detail-loc">
+                          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                          <span>{{ job.location }}</span>
+                        </div>
+                      {% endif %}
+                    </div>
                   </div>
 
                   <h2 class="tp-detail-title">{{ job.role }}</h2>
