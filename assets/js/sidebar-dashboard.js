@@ -661,10 +661,21 @@
         '<span class="term-cursor" aria-hidden="true"></span>';
 
       breadcrumb.setAttribute('data-base-cmd', cmd);
-      breadcrumb.querySelector('.term-prompt-cmd').textContent = cmd;
+      var cmdEl = breadcrumb.querySelector('.term-prompt-cmd');
+      if (window.CyNj4xTypeCommand) {
+        window.CyNj4xTypeCommand(cmdEl, cmd, { key: 'nav:' + cmd });
+      } else {
+        cmdEl.textContent = cmd;
+      }
       var tocCmd = cmd.replace(/\/+$/, '');
       if (!/\/\.toc$/.test(tocCmd)) tocCmd += '/.toc';
-      document.querySelectorAll('.toc-cmd-text').forEach(function (el) { el.textContent = tocCmd; });
+      document.querySelectorAll('.toc-cmd-text').forEach(function (el) {
+        if (window.CyNj4xTypeCommand) {
+          window.CyNj4xTypeCommand(el, tocCmd, { key: 'toc:' + tocCmd });
+        } else {
+          el.textContent = tocCmd;
+        }
+      });
     } catch (e) {
       console.error('Terminal prompt error:', e);
     }
@@ -1089,6 +1100,9 @@
           '<span class="whoami-cmd">whoami</span>' +
           '<span class="whoami-cursor" aria-hidden="true"></span>';
         bottom.appendChild(whoami);
+        if (window.CyNj4xTypeCommand) {
+          window.CyNj4xTypeCommand(whoami.querySelector('.whoami-cmd'), 'whoami', { key: 'sidebar:whoami', speed: 35 });
+        }
       }
 
       if (isHomeOrPaginated) renderUnifiedHomepageFeed(data, currentPath);
