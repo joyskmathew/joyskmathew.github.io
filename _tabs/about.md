@@ -23,9 +23,7 @@ platforms:
   - name: Codelively
     url: "https://www.codelively.com"
   - name: SOC Simulator
-    url: "https://tryhackme.com/soc-simulator"
-  - name: Medium
-    url: "https://medium.com/@joyskmathew"
+    url: "https://www.socsimulator.com/u/0xcynj4x"
 
 summary: >-
   Blue-team defender who enjoys untangling real-world alerts, tracing attacker footprints from initial lure to root cause, and turning complex investigations into practical write-ups and repeatable playbooks.
