@@ -669,15 +669,6 @@
           cmdEl.textContent = cmd;
         }
       }
-      var tocCmd = cmd.replace(/\/+$/, '');
-      if (!/\/\.toc$/.test(tocCmd)) tocCmd += '/.toc';
-      document.querySelectorAll('.toc-cmd-text').forEach(function (el) {
-        if (window.CyNj4xTypeCommand) {
-          window.CyNj4xTypeCommand(el, tocCmd, { key: 'toc:' + tocCmd });
-        } else {
-          el.textContent = tocCmd;
-        }
-      });
     } catch (e) {
       console.error('Terminal prompt error:', e);
     }

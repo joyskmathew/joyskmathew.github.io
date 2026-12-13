@@ -1210,7 +1210,7 @@ article:not(.card-wrapper) .content > :last-child {
 /* Terminal command line displayed inside TOC body */
 .toc-terminal-cmd {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.45rem 0.65rem 0.65rem;
@@ -1218,14 +1218,15 @@ article:not(.card-wrapper) .content > :last-child {
   border-bottom: 1px dotted var(--t-accent-border);
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.76rem;
-  line-height: 1.35;
+  line-height: 1.45;
 }
 
 .toc-terminal-cmd-left {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
+  display: block;
+  flex: 1 1 auto;
   min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .toc-cmd-user {
@@ -1240,6 +1241,16 @@ article:not(.card-wrapper) .content > :last-child {
 
 .toc-cmd-text {
   color: var(--t-text-strong);
+}
+
+.toc-cmd-cursor {
+  display: inline-block;
+  width: 0.46rem;
+  height: 1.05em;
+  background-color: var(--t-accent);
+  margin-left: 0;
+  vertical-align: -0.15em;
+  animation: term-blink 1s step-end infinite;
 }
 
 .toc-cmd-count {

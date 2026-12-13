@@ -52,6 +52,19 @@
     if (activeItem) {
       try { activeItem.scrollIntoView({ block: 'center' }); } catch (e) {}
     }
+    animateTocCmd(popup);
+  }
+
+  function animateTocCmd(rootEl) {
+    if (!rootEl) return;
+    var textEl = rootEl.querySelector('.toc-cmd-text');
+    if (!textEl) return;
+    var tocCmd = getPageTocCommand();
+    if (window.CyNj4xTypeCommand) {
+      window.CyNj4xTypeCommand(textEl, tocCmd, { key: 'toc:' + tocCmd });
+    } else {
+      textEl.textContent = tocCmd;
+    }
   }
 
   function updateActiveHeading() {
@@ -113,16 +126,16 @@
     var tocCmd = getPageTocCommand();
     var text = document.createElement('span');
     text.className = 'toc-cmd-text';
+    text.textContent = tocCmd;
+
+    var cursor = document.createElement('span');
+    cursor.className = 'toc-cmd-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
 
     left.appendChild(user);
     left.appendChild(sep);
     left.appendChild(text);
-
-    if (window.CyNj4xTypeCommand) {
-      window.CyNj4xTypeCommand(text, tocCmd, { key: 'toc:' + tocCmd });
-    } else {
-      text.textContent = tocCmd;
-    }
+    left.appendChild(cursor);
 
     var cnt = document.createElement('span');
     cnt.className = 'toc-cmd-count';
@@ -301,12 +314,14 @@
 
         container.addEventListener('mouseenter', function () {
           if (window.innerWidth >= 850) setBlogBlur(true);
+          animateTocCmd(flyout);
         });
         container.addEventListener('mouseleave', function () {
           if (window.innerWidth >= 850) setBlogBlur(false);
         });
         container.addEventListener('focusin', function () {
           if (window.innerWidth >= 850) setBlogBlur(true);
+          animateTocCmd(flyout);
         });
         container.addEventListener('focusout', function (e) {
           if (window.innerWidth >= 850 && !container.contains(e.relatedTarget)) setBlogBlur(false);
@@ -356,9 +371,6 @@
       }
 
       updateActiveHeading();
-      document.querySelectorAll('.toc-cmd-text').forEach(function (el) {
-        el.textContent = getPageTocCommand();
-      });
     } catch (e) {
       console.error('TOC build error:', e);
     }
