@@ -1,8 +1,8 @@
 ---
 title: SOC Tier 1 Ports and Protocols
 date: 2026-12-05 18:00:00
-categories:
-  - Testing
+new_categories:
+  - mnbm
 tags:
   - Ports
   - Protocols
@@ -16,9 +16,10 @@ image:
   alt: SOC Network Ports and Protocols Review
 pin: false
 cards:
-  - front: >-
+  - front: >+
       Which TCP port does SMB (Server Message Block) run over directly without
       NetBIOS?
+
     back: >-
       TCP 445 — Frequently targeted for lateral movement (PsExec, WMIexec, SMB
       relay) and ransomware propagation.
@@ -38,4 +39,5 @@ cards:
       uses 4444; test/C2 payloads often use 1337).
   - front: Hello World
     back: Hi World
+categories: []
 ---
