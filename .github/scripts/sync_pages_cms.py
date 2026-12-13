@@ -7,17 +7,22 @@ images uploaded to root `assets/img/posts/` into `assets/img/posts/<Blog_Title_W
 import os
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 POSTS_DIR = ROOT / "_posts"
-STUDY_DIRS = [ROOT / "_flashcards", ROOT / "_quizzes", ROOT / "_tabs"]
+FLASHCARDS_DIR = ROOT / "_flashcards"
+QUIZZES_DIR = ROOT / "_quizzes"
+CONTENT_DIRS = [POSTS_DIR, FLASHCARDS_DIR, QUIZZES_DIR]
+STUDY_DIRS = [FLASHCARDS_DIR, QUIZZES_DIR, ROOT / "_tabs"]
 IMG_POSTS_DIR = ROOT / "assets" / "img" / "posts"
 PAGES_YML = ROOT / ".pages.yml"
 
 FM_RE = re.compile(r"\A---\s*\r?\n(.*?)\r?\n---\s*(?:\r?\n|$)", re.S)
 ROOT_IMG_RE = re.compile(r"/assets/img/posts/([^/\s\"')>]+)")
+ANY_POST_IMG_RE = re.compile(r"(?:/assets/img/posts/|assets/img/posts/)([^\s\"')>]+)")
 
 
 def parse_frontmatter(text: str):
@@ -84,54 +89,130 @@ def read_doc_meta(path: Path):
     return data, text
 
 
+def collect_all_referenced_post_images():
+    """Return set of relative paths (under assets/img/posts/) referenced by any remaining site file."""
+    refs = set()
+    scan_dirs = [POSTS_DIR, FLASHCARDS_DIR, QUIZZES_DIR, ROOT / "_tabs", ROOT / "_layouts", ROOT / "_includes", ROOT / "_data"]
+    scan_files = [ROOT / "_config.yml"]
+    for d in scan_dirs:
+        if d.is_dir():
+            scan_files.extend(p for p in d.rglob("*") if p.is_file())
+    for sf in scan_files:
+        if not sf.is_file():
+            continue
+        txt = sf.read_text(encoding="utf-8", errors="ignore")
+        for rel in ANY_POST_IMG_RE.findall(txt):
+            refs.add(rel.lstrip("/"))
+    return refs
+
+
+def get_deleted_doc_images():
+    """Inspect HEAD~1..HEAD for deleted _posts/_flashcards/_quizzes files and collect their image refs."""
+    deleted_imgs = set()
+    try:
+        res = subprocess.run(
+            ["git", "diff", "--diff-filter=D", "--name-only", "HEAD~1", "HEAD", "--", "_posts", "_flashcards", "_quizzes"],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if res.returncode != 0:
+            return deleted_imgs
+        for rel_path in res.stdout.splitlines():
+            rel_path = rel_path.strip()
+            if not rel_path:
+                continue
+            show = subprocess.run(
+                ["git", "show", f"HEAD~1:{rel_path}"],
+                cwd=ROOT,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            if show.returncode == 0 and show.stdout:
+                for img_rel in ANY_POST_IMG_RE.findall(show.stdout):
+                    deleted_imgs.add(img_rel.lstrip("/"))
+    except Exception:
+        pass
+    return deleted_imgs
+
+
 def organize_post_images():
-    if not POSTS_DIR.is_dir() or not IMG_POSTS_DIR.is_dir():
+    if not IMG_POSTS_DIR.is_dir():
         return False
 
     changed = False
-    for post_file in sorted(POSTS_DIR.glob("*.md")):
-        meta, text = read_doc_meta(post_file)
-        title = str(meta.get("title") or post_file.stem).strip()
-        folder = sanitize_folder_name(title)
+    moved_root_files = set()
 
-        matches = sorted(set(ROOT_IMG_RE.findall(text)))
-        if not matches:
+    for content_dir in CONTENT_DIRS:
+        if not content_dir.is_dir():
             continue
+        for doc_file in sorted(content_dir.glob("*.md")):
+            meta, text = read_doc_meta(doc_file)
+            title = str(meta.get("title") or doc_file.stem).strip()
+            folder = sanitize_folder_name(title)
 
-        updated_text = text
-        for filename in matches:
-            src = IMG_POSTS_DIR / filename
-            if not src.is_file():
+            matches = sorted(set(ROOT_IMG_RE.findall(text)))
+            if not matches:
                 continue
-            dest_dir = IMG_POSTS_DIR / folder
-            dest_dir.mkdir(parents=True, exist_ok=True)
-            dest = dest_dir / filename
-            if not dest.exists():
-                shutil.copy2(src, dest)
+
+            updated_text = text
+            for filename in matches:
+                src = IMG_POSTS_DIR / filename
+                if not src.is_file():
+                    continue
+                dest_dir = IMG_POSTS_DIR / folder
+                dest_dir.mkdir(parents=True, exist_ok=True)
+                dest = dest_dir / filename
+                if not dest.exists():
+                    shutil.copy2(src, dest)
+                    changed = True
+                moved_root_files.add(filename)
+                old_url = f"/assets/img/posts/{filename}"
+                new_url = f"/assets/img/posts/{folder}/{filename}"
+                if old_url in updated_text:
+                    updated_text = updated_text.replace(old_url, new_url)
+
+            if updated_text != text:
+                doc_file.write_text(updated_text, encoding="utf-8")
                 changed = True
-            old_url = f"/assets/img/posts/{filename}"
-            new_url = f"/assets/img/posts/{folder}/{filename}"
-            if old_url in updated_text:
-                updated_text = updated_text.replace(old_url, new_url)
 
-        if updated_text != text:
-            post_file.write_text(updated_text, encoding="utf-8")
-            changed = True
+    still_referenced = collect_all_referenced_post_images()
+    deleted_doc_imgs = get_deleted_doc_images()
 
-    # Remove root assets/img/posts/<file> only when no markdown or config file references it anymore
-    still_referenced = set()
-    scan_files = list(POSTS_DIR.glob("*.md"))
-    for d in STUDY_DIRS:
-        if d.is_dir():
-            scan_files.extend(d.glob("*.md"))
-    for sf in scan_files:
-        txt = sf.read_text(encoding="utf-8", errors="ignore")
-        still_referenced.update(ROOT_IMG_RE.findall(txt))
-
+    # 1. Remove root files that were moved to subfolders or came from deleted posts/flashcards/quizzes
     for item in list(IMG_POSTS_DIR.iterdir()):
-        if item.is_file() and item.name not in still_referenced:
-            item.unlink()
-            changed = True
+        if item.is_file() and item.name != ".gitkeep":
+            rel = item.relative_to(IMG_POSTS_DIR).as_posix()
+            if rel not in still_referenced and (item.name in moved_root_files or rel in deleted_doc_imgs):
+                item.unlink()
+                changed = True
+
+    # 2. Remove any files inside per-post subfolders that are no longer referenced by any remaining content
+    for subdir in sorted(IMG_POSTS_DIR.iterdir()):
+        if not subdir.is_dir():
+            continue
+        for f in list(subdir.rglob("*")):
+            if f.is_file() and f.name != ".gitkeep":
+                rel = f.relative_to(IMG_POSTS_DIR).as_posix()
+                if rel not in still_referenced:
+                    f.unlink()
+                    changed = True
+        # Remove empty directories bottom-up
+        for d in sorted((p for p in subdir.rglob("*") if p.is_dir()), reverse=True):
+            try:
+                if not any(d.iterdir()):
+                    d.rmdir()
+                    changed = True
+            except OSError:
+                pass
+        try:
+            if not any(subdir.iterdir()):
+                subdir.rmdir()
+                changed = True
+        except OSError:
+            pass
 
     return changed
 
