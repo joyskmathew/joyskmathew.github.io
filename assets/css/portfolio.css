@@ -272,7 +272,7 @@ html[data-bs-theme="light"] .tp-body {
   flex: 1 1 auto;
   min-height: 0;
   width: 100%;
-  max-width: 720px;
+  max-width: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -337,7 +337,7 @@ html[data-bs-theme="light"] .tp-body {
 }
 
 .tp-hero-bio {
-  max-width: 58ch;
+  max-width: 72ch;
   margin: 0.2rem 0 0.35rem;
   font-size: 0.82rem;
   line-height: 1.62;
@@ -941,12 +941,12 @@ html[data-bs-theme="light"] .tp-body {
 /* Reversed Year Grid Board (2027 top -> 2018 bottom) */
 .tp-edu-board {
   position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
+  flex: 1 0 auto;
+  min-height: max-content;
   display: grid;
   grid-template-columns: 78px 24px minmax(0, 1fr);
-  grid-template-rows: repeat(var(--tp-year-rows, 10), minmax(0, 1fr));
-  row-gap: 0.14rem;
+  grid-template-rows: repeat(var(--tp-year-rows, 10), minmax(42px, auto));
+  row-gap: 0.25rem;
   align-items: stretch;
 }
 
@@ -1053,11 +1053,12 @@ html[data-bs-theme="light"] .tp-tone-1 {
 .tp-edu-slot {
   grid-column: 3;
   position: relative;
+  min-height: 0;
   margin-left: 1rem;
   margin-top: 3px;
   margin-bottom: 3px;
   display: flex;
-  align-items: center;
+  align-items: stretch;
 }
 
 .tp-span-connector {
@@ -1079,7 +1080,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
   position: relative;
   overflow: hidden;
   width: 100%;
-  max-width: 720px;
+  max-width: 100%;
   padding: 0.95rem 1.2rem;
   border-radius: 10px;
   background-color: var(--t-bg);
@@ -1124,6 +1125,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
 
 .tp-edu-card-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   gap: 0.85rem;
 }
