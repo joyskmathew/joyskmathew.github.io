@@ -2119,15 +2119,21 @@ article:not(.card-wrapper) .content .table-wrapper::before,
 
 article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge:hover::before,
 article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge:active::before,
+article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge.is-touch-active::before,
 article:not(.card-wrapper) .content figure.highlight:hover::before,
 article:not(.card-wrapper) .content figure.highlight:active::before,
+article:not(.card-wrapper) .content figure.highlight.is-touch-active::before,
 article:not(.card-wrapper) .content .table-wrapper:hover::before,
 article:not(.card-wrapper) .content .table-wrapper:active::before,
+article:not(.card-wrapper) .content .table-wrapper.is-touch-active::before,
 .term-spoiler-block:hover::before,
 .term-spoiler-block:active::before,
+.term-spoiler-block.is-touch-active::before,
 .term-callout-block:hover::before,
 .term-callout-block:active::before,
+.term-callout-block.is-touch-active::before,
 .term-callout-inline:hover::before,
-.term-callout-inline:active::before {
+.term-callout-inline:active::before,
+.term-callout-inline.is-touch-active::before {
   opacity: 1;
 }

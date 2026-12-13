@@ -1129,26 +1129,37 @@
     if (window.__cynj4xTorchBound) return;
     window.__cynj4xTorchBound = true;
 
-    function updateTargetTorch(target, clientX, clientY) {
+    var touchTimers = new WeakMap();
+
+    function updateTargetTorch(target, clientX, clientY, isTouch) {
       if (!target || typeof clientX !== 'number' || typeof clientY !== 'number') return;
       var el = target.closest ? target.closest(TORCH_SELECTOR) : null;
       if (!el) return;
       var rect = el.getBoundingClientRect();
       el.style.setProperty('--mx', (clientX - rect.left) + 'px');
       el.style.setProperty('--my', (clientY - rect.top) + 'px');
+      if (isTouch) {
+        var prev = touchTimers.get(el);
+        if (prev) clearTimeout(prev);
+        el.classList.add('is-touch-active');
+        touchTimers.set(el, setTimeout(function () {
+          el.classList.remove('is-touch-active');
+          touchTimers.delete(el);
+        }, 850));
+      }
     }
 
     document.addEventListener('mousemove', function (e) {
-      updateTargetTorch(e.target, e.clientX, e.clientY);
+      updateTargetTorch(e.target, e.clientX, e.clientY, false);
     }, { passive: true });
 
     document.addEventListener('pointerdown', function (e) {
-      updateTargetTorch(e.target, e.clientX, e.clientY);
+      updateTargetTorch(e.target, e.clientX, e.clientY, e.pointerType === 'touch');
     }, { passive: true });
 
     document.addEventListener('touchstart', function (e) {
       var pt = e.touches && e.touches[0];
-      if (pt) updateTargetTorch(e.target, pt.clientX, pt.clientY);
+      if (pt) updateTargetTorch(e.target, pt.clientX, pt.clientY, true);
     }, { passive: true });
   }
 
