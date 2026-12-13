@@ -1282,13 +1282,20 @@ html[data-bs-theme="light"] .tp-tone-1 {
 
 .tp-cred-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 0.78rem;
+}
+
+@media (min-width: 1180px) {
+  .tp-cred-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .tp-cred-mini {
   position: relative;
   overflow: hidden;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -1332,8 +1339,16 @@ html[data-bs-theme="light"] .tp-tone-1 {
 
 .tp-cred-top {
   display: flex;
-  align-items: flex-start;
-  gap: 0.65rem;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.tp-cred-body {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
 }
 
 .tp-cred-logo {
@@ -1376,6 +1391,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
   font-weight: 600;
   line-height: 1.35;
   color: var(--t-text-strong);
+  overflow-wrap: anywhere;
 }
 
 .tp-cred-date {

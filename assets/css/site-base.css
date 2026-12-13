@@ -238,14 +238,14 @@ html[data-mode="light"] #avatar {
   transition: opacity 0.28s ease;
   -webkit-mask-image: radial-gradient(
     220px circle at var(--gx, -999px) var(--gy, -999px),
-    rgba(0, 0, 0, 0.78) 0%,
-    rgba(0, 0, 0, 0.35) 45%,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.45) 45%,
     transparent 78%
   );
   mask-image: radial-gradient(
     220px circle at var(--gx, -999px) var(--gy, -999px),
-    rgba(0, 0, 0, 0.78) 0%,
-    rgba(0, 0, 0, 0.35) 45%,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.45) 45%,
     transparent 78%
   );
 }

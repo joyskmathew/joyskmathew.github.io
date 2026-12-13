@@ -512,7 +512,12 @@
                       {% assign cert_domain = 'ine.com' %}
                     {% endif %}
                     <article class="tp-cred-mini">
-                      <div class="tp-cred-top">
+                      {% if cert.date and cert.date != '' %}
+                        <div class="tp-cred-top">
+                          <span class="tp-cred-date">{{ cert.date }}</span>
+                        </div>
+                      {% endif %}
+                      <div class="tp-cred-body">
                         <div class="tp-cred-logo" aria-hidden="true">
                           {% if cert.logo and cert.logo != '' %}
                             <img src="{{ cert.logo | relative_url }}" alt="{{ cert.issuer | default: cert.name }} logo" loading="lazy">
@@ -524,9 +529,6 @@
                           {% endif %}
                         </div>
                         <div class="tp-cred-name">{{ cert.name }}</div>
-                        {% if cert.date and cert.date != '' %}
-                          <span class="tp-cred-date">{{ cert.date }}</span>
-                        {% endif %}
                       </div>
                       {% if cert.issuer and cert.issuer != '' %}
                         <div class="tp-cred-site">{{ cert.issuer }}</div>
@@ -560,7 +562,12 @@
                       {% assign train_domain = 'www.diontraining.com' %}
                     {% endif %}
                     <article class="tp-cred-mini">
-                      <div class="tp-cred-top">
+                      {% if training.date and training.date != '' %}
+                        <div class="tp-cred-top">
+                          <span class="tp-cred-date">{{ training.date }}</span>
+                        </div>
+                      {% endif %}
+                      <div class="tp-cred-body">
                         <div class="tp-cred-logo" aria-hidden="true">
                           {% if training.logo and training.logo != '' %}
                             <img src="{{ training.logo | relative_url }}" alt="{{ training.provider | default: training.name }} logo" loading="lazy">
@@ -572,9 +579,6 @@
                           {% endif %}
                         </div>
                         <div class="tp-cred-name">{{ training.name }}</div>
-                        {% if training.date and training.date != '' %}
-                          <span class="tp-cred-date">{{ training.date }}</span>
-                        {% endif %}
                       </div>
                       {% if training.provider and training.provider != '' %}
                         <div class="tp-cred-site">{{ training.provider }}</div>
