@@ -1755,12 +1755,43 @@ html[data-bs-theme="light"] .tp-tone-1 {
 
 /* Responsive Breakpoints */
 @media (max-width: 849.98px) {
+  html:has(.tp-root),
+  body:has(.tp-root) {
+    height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
+
+  html:has(.tp-root) #main-wrapper {
+    height: 100dvh !important;
+    min-height: 0 !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+  }
+
+  html:has(.tp-root) #main-wrapper > .container,
+  html:has(.tp-root) #main-wrapper > .container > .row,
+  html:has(.tp-root) #main-wrapper main,
+  html:has(.tp-root) #main-wrapper article.px-1,
+  html:has(.tp-root) #main-wrapper .content {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  html:has(.tp-root) #tail-wrapper,
+  html:has(.tp-root) #back-to-top {
+    display: none !important;
+  }
+
   .tp-root {
-    margin: 0.6rem 0 2.5rem;
+    margin: 0.45rem 0 !important;
   }
 
   .tp-terminal {
-    height: clamp(460px, calc(100dvh - 5rem), 720px);
+    height: calc(100dvh - 4.45rem) !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 4.45rem) !important;
   }
 
   .tp-body {
