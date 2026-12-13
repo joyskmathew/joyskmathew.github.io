@@ -198,27 +198,9 @@
   }
 
   window.CyNj4xTypeCommand = (function () {
-    var STORE_KEY = 'cynj4x_typed_cmds_v1';
     var timers = new WeakMap();
     var activeKeys = new WeakMap();
-
-    function getSeenMap() {
-      try {
-        var raw = window.sessionStorage ? window.sessionStorage.getItem(STORE_KEY) : null;
-        return raw ? JSON.parse(raw) : {};
-      } catch (e) {
-        return {};
-      }
-    }
-
-    function markSeen(key) {
-      try {
-        if (!window.sessionStorage) return;
-        var map = getSeenMap();
-        map[key] = 1;
-        window.sessionStorage.setItem(STORE_KEY, JSON.stringify(map));
-      } catch (e) {}
-    }
+    var doneKeys = new WeakMap();
 
     return function typeCommand(el, text, opts) {
       if (!el) return;
@@ -228,22 +210,23 @@
       var key = opts.key || (prefix + cmd);
       var speed = opts.speed || 22;
 
+      if (activeKeys.get(el) === key || doneKeys.get(el) === key) return;
+
       var prevTimer = timers.get(el);
       if (prevTimer) {
-        if (activeKeys.get(el) === key) return;
         clearTimeout(prevTimer);
         timers.delete(el);
         activeKeys.delete(el);
       }
+      doneKeys.delete(el);
 
       var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var seen = getSeenMap();
-      if (reduced || !cmd || seen[key]) {
+      if (reduced || !cmd) {
         el.textContent = prefix + cmd;
+        doneKeys.set(el, key);
         return;
       }
 
-      markSeen(key);
       activeKeys.set(el, key);
       var idx = 0;
       el.textContent = prefix;
@@ -256,6 +239,7 @@
         } else {
           timers.delete(el);
           activeKeys.delete(el);
+          doneKeys.set(el, key);
         }
       }
 

@@ -652,20 +652,22 @@
 
       if (!breadcrumb) return;
 
-      breadcrumb.innerHTML =
-        '<a href="/" class="term-prompt-user">0xCyNj4X@CyberSec</a>' +
-        '<span class="term-prompt-sep">:</span>' +
-        '<span class="term-prompt-path">~</span>' +
-        '<span class="term-prompt-dollar">$</span>' +
-        '<span class="term-prompt-cmd"></span>' +
-        '<span class="term-cursor" aria-hidden="true"></span>';
+      if (breadcrumb.getAttribute('data-base-cmd') !== cmd || !breadcrumb.querySelector('.term-prompt-cmd')) {
+        breadcrumb.innerHTML =
+          '<a href="/" class="term-prompt-user">0xCyNj4X@CyberSec</a>' +
+          '<span class="term-prompt-sep">:</span>' +
+          '<span class="term-prompt-path">~</span>' +
+          '<span class="term-prompt-dollar">$</span>' +
+          '<span class="term-prompt-cmd"></span>' +
+          '<span class="term-cursor" aria-hidden="true"></span>';
 
-      breadcrumb.setAttribute('data-base-cmd', cmd);
-      var cmdEl = breadcrumb.querySelector('.term-prompt-cmd');
-      if (window.CyNj4xTypeCommand) {
-        window.CyNj4xTypeCommand(cmdEl, cmd, { key: 'nav:' + cmd });
-      } else {
-        cmdEl.textContent = cmd;
+        breadcrumb.setAttribute('data-base-cmd', cmd);
+        var cmdEl = breadcrumb.querySelector('.term-prompt-cmd');
+        if (window.CyNj4xTypeCommand) {
+          window.CyNj4xTypeCommand(cmdEl, cmd, { key: 'nav:' + cmd });
+        } else {
+          cmdEl.textContent = cmd;
+        }
       }
       var tocCmd = cmd.replace(/\/+$/, '');
       if (!/\/\.toc$/.test(tocCmd)) tocCmd += '/.toc';

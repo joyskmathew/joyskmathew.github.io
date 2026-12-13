@@ -110,13 +110,19 @@
     sep.className = 'toc-cmd-sep';
     sep.textContent = ':~$ ';
 
+    var tocCmd = getPageTocCommand();
     var text = document.createElement('span');
     text.className = 'toc-cmd-text';
-    text.textContent = getPageTocCommand();
 
     left.appendChild(user);
     left.appendChild(sep);
     left.appendChild(text);
+
+    if (window.CyNj4xTypeCommand) {
+      window.CyNj4xTypeCommand(text, tocCmd, { key: 'toc:' + tocCmd });
+    } else {
+      text.textContent = tocCmd;
+    }
 
     var cnt = document.createElement('span');
     cnt.className = 'toc-cmd-count';
