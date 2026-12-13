@@ -59,7 +59,7 @@ html[data-bs-theme="dark"] {
   --t-spoiler-badge-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
   --t-kbd-bg: #141e19;
   --t-grid: rgba(74, 222, 128, 0.068);
-  --t-grid-glow: rgba(74, 222, 128, 0.62);
+  --t-grid-glow: rgba(74, 222, 128, 0.24);
 
   --bs-body-font-family: 'JetBrains Mono', monospace;
   --main-bg: var(--t-bg) !important;
@@ -140,7 +140,7 @@ html[data-bs-theme="dark"] {
     --t-spoiler-badge-shadow: 0 6px 18px rgba(15, 23, 20, 0.14);
     --t-kbd-bg: #edf2ef;
     --t-grid: rgba(21, 128, 61, 0.085);
-    --t-grid-glow: rgba(21, 128, 61, 0.52);
+    --t-grid-glow: rgba(21, 128, 61, 0.22);
   }
 }
 
@@ -204,7 +204,7 @@ html[data-bs-theme="light"] {
   --t-spoiler-badge-shadow: 0 6px 18px rgba(15, 23, 20, 0.14);
   --t-kbd-bg: #edf2ef;
   --t-grid: rgba(21, 128, 61, 0.085);
-  --t-grid-glow: rgba(21, 128, 61, 0.52);
+  --t-grid-glow: rgba(21, 128, 61, 0.22);
 }
 
 /* Custom arrowless autohiding scrollbars (hidden unless hovered or actively scrolling) */
