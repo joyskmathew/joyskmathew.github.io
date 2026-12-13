@@ -429,11 +429,11 @@
           asciiEl.className = 'kp-ascii';
           asciiEl.setAttribute('aria-hidden', 'true');
           asciiEl.textContent = [
-            ' _  _    ___  _  _   ',
-            '| || |  / _ \\| || |  ',
-            '| || |_| | | | || |_ ',
-            '|__   _| | | |__   _|',
-            '   |_|  \\___/   |_|  '
+            ' _  _       ___      _  _   ',
+            '| || |     / _ \\    | || |  ',
+            '| || |_   | | | |   | || |_ ',
+            '|__   _|  | | | |   |__   _|',
+            '   |_|     \\___/       |_|  '
           ].join('\n');
 
           var titleEl = document.createElement('div');
@@ -457,7 +457,8 @@
           homeBtn.className = 'kp-action-btn';
           homeBtn.innerHTML = '<i class="fas fa-terminal" aria-hidden="true"></i><span>cd ~/write-ups/</span>';
           homeBtn.addEventListener('click', function () {
-            clearSearch(true);
+            var homeUrl = (window.CYNJ4X_SITE && window.CYNJ4X_SITE.homeUrl) || '/';
+            window.location.href = homeUrl;
           });
           actionsEl.appendChild(homeBtn);
 
