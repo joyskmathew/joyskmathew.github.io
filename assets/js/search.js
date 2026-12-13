@@ -422,98 +422,70 @@
 
           results.innerHTML = '';
           var termEmpty = document.createElement('div');
-          termEmpty.className = 'term-search-empty-term';
+          termEmpty.className = 'kp-panic-screen';
           termEmpty.setAttribute('role', 'status');
 
-          var win = document.createElement('div');
-          win.className = 'term-empty-window';
+          var asciiEl = document.createElement('pre');
+          asciiEl.className = 'kp-ascii';
+          asciiEl.setAttribute('aria-hidden', 'true');
+          asciiEl.textContent = [
+            '      .---.',
+            '     /     \\',
+            '    | () () |   [ KERNEL PANIC ]',
+            '     \\  ^  /    not syncing: VFS',
+            '      |||||',
+            "      '---'"
+          ].join('\n');
 
-          var head = document.createElement('div');
-          head.className = 'term-empty-titlebar';
-          head.innerHTML =
-            '<div class="empty-bar-left">' +
-              '<span class="empty-dots" aria-hidden="true">' +
-                '<span class="d-r"></span><span class="d-y"></span><span class="d-g"></span>' +
-              '</span>' +
-              '<span class="empty-tty">tty2 — find ~/write-ups/ — exit 1</span>' +
-            '</div>' +
-            '<span class="empty-status-pill">' +
-              '<span class="empty-pulse-dot" aria-hidden="true"></span>' +
-              '<span>0 MATCHES</span>' +
-            '</span>';
+          var badgeEl = document.createElement('div');
+          badgeEl.className = 'kp-status-badge';
+          badgeEl.innerHTML =
+            '<span class="kp-pulse-dot" aria-hidden="true"></span>' +
+            '<span>0 MATCHES · INDEX EXHAUSTED</span>';
 
-          var screenEl = document.createElement('div');
-          screenEl.className = 'term-empty-screen';
-
-          var heroEl = document.createElement('div');
-          heroEl.className = 'term-empty-hero';
-          var glitchEl = document.createElement('div');
-          glitchEl.className = 'term-empty-glitch';
-          glitchEl.setAttribute('data-text', '404');
-          glitchEl.setAttribute('aria-hidden', 'true');
-          glitchEl.textContent = '404';
-
-          var heroMeta = document.createElement('div');
-          heroMeta.className = 'term-empty-hero-meta';
-          var msgLine = document.createElement('div');
-          msgLine.className = 'term-search-empty-msg';
-          msgLine.appendChild(document.createTextNode('No index hit for "'));
+          var titleEl = document.createElement('div');
+          titleEl.className = 'kp-title';
+          titleEl.appendChild(document.createTextNode('Kernel panic - not syncing: VFS: No index hit for "'));
           var qSpan = document.createElement('span');
-          qSpan.className = 'empty-query-val';
+          qSpan.className = 'kp-query-val';
           qSpan.textContent = q;
-          msgLine.appendChild(qSpan);
-          msgLine.appendChild(document.createTextNode('"'));
-          var hintSub = document.createElement('p');
-          hintSub.className = 'term-search-empty-hint';
-          hintSub.textContent = 'find ~/write-ups/ returned 0 matching write-ups, flashcards, or quizzes.';
-          heroMeta.appendChild(msgLine);
-          heroMeta.appendChild(hintSub);
+          titleEl.appendChild(qSpan);
+          titleEl.appendChild(document.createTextNode('"'));
 
-          heroEl.appendChild(glitchEl);
-          heroEl.appendChild(heroMeta);
+          var subEl = document.createElement('p');
+          subEl.className = 'kp-subtitle';
+          subEl.textContent = 'find ~/write-ups/ returned 0 matching write-ups, flashcards, or quizzes.';
 
           var logBox = document.createElement('div');
-          logBox.className = 'term-empty-log-box';
+          logBox.className = 'kp-dmesg';
+          logBox.setAttribute('aria-label', 'Kernel panic call trace');
           logBox.innerHTML =
-            '<div class="e-log-line is-1"><span class="e-ts">[0.003s]</span><span class="e-lvl-sys">[FIND]</span><span class="e-msg">scanning ~/write-ups/, ~/write-ups/categories/, ~/write-ups/tags/, ~/write-ups/flashcards/, ~/write-ups/quizzes/, whoami</span></div>' +
-            '<div class="e-log-line is-2"><span class="e-ts">[0.017s]</span><span class="e-lvl-warn">[EXEC]</span><span class="e-msg empty-log-query"></span></div>' +
-            '<div class="e-log-line is-3"><span class="e-ts">[0.031s]</span><span class="e-lvl-err">[ERR ]</span><span class="e-msg is-err">exit status 1 — index exhausted without matches</span></div>' +
-            '<div class="e-log-line is-4"><span class="e-ts">[0.045s]</span><span class="e-lvl-ok">[HINT]</span><span class="e-msg is-ok">Adjust your query above or return to ~/write-ups/ below.</span></div>';
+            '<div class="kp-dmesg-line"><span class="kp-ts">[    0.000000]</span> <span class="kp-lvl-sys">[CPU0]</span> <span class="kp-msg">PID: 404 Comm: find Not tainted</span></div>' +
+            '<div class="kp-dmesg-line"><span class="kp-ts">[    0.012400]</span> <span class="kp-lvl-warn">[EXEC]</span> <span class="kp-msg empty-log-query"></span></div>' +
+            '<div class="kp-dmesg-line"><span class="kp-ts">[    0.024800]</span> <span class="kp-lvl-err">[ERR ]</span> <span class="kp-msg is-err">Call Trace: index_scan -&gt; empty_result_set -&gt; halt</span></div>' +
+            '<div class="kp-dmesg-line"><span class="kp-ts">[    0.036100]</span> <span class="kp-lvl-ok">[HALT]</span> <span class="kp-msg is-ok">---[ end Kernel panic - not syncing: 0 matches ]---</span></div>';
           var logQueryEl = logBox.querySelector('.empty-log-query');
           if (logQueryEl) logQueryEl.textContent = 'find ~/write-ups/ -iname "*' + cleanFind + '*" -> 0 matches';
 
-          var cliFooter = document.createElement('div');
-          cliFooter.className = 'term-empty-cli-footer';
-
-          var promptLine = document.createElement('div');
-          promptLine.className = 'term-empty-prompt-line';
-          promptLine.innerHTML =
-            '<span class="e-user">0xCyNj4X@CyberSec:~$</span>' +
-            '<span class="e-cmd-hint">edit search above, press [esc] clear, or run cd ~/write-ups/</span>' +
-            '<span class="empty-cursor" aria-hidden="true"></span>';
-
-          var suggRow = document.createElement('div');
-          suggRow.className = 'term-search-empty-suggestions';
+          var actionsEl = document.createElement('div');
+          actionsEl.className = 'kp-actions';
 
           var homeBtn = document.createElement('button');
           homeBtn.type = 'button';
-          homeBtn.className = 'term-search-sugg-chip';
+          homeBtn.className = 'kp-action-btn';
           homeBtn.innerHTML = '<i class="fas fa-terminal" aria-hidden="true"></i><span>cd ~/write-ups/</span>';
           homeBtn.addEventListener('click', function () {
             clearSearch(true);
           });
-          suggRow.appendChild(homeBtn);
+          actionsEl.appendChild(homeBtn);
 
-          cliFooter.appendChild(promptLine);
-          cliFooter.appendChild(suggRow);
+          termEmpty.appendChild(asciiEl);
+          termEmpty.appendChild(badgeEl);
+          termEmpty.appendChild(titleEl);
+          termEmpty.appendChild(subEl);
+          termEmpty.appendChild(logBox);
+          termEmpty.appendChild(actionsEl);
 
-          screenEl.appendChild(heroEl);
-          screenEl.appendChild(logBox);
-          screenEl.appendChild(cliFooter);
-
-          win.appendChild(head);
-          win.appendChild(screenEl);
-          termEmpty.appendChild(win);
           results.appendChild(termEmpty);
           return;
         }
