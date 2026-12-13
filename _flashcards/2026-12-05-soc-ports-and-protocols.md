@@ -23,6 +23,8 @@ cards:
     back: >-
       TCP 445 — Frequently targeted for lateral movement (PsExec, WMIexec, SMB
       relay) and ransomware propagation.
+    callout_type: tip
+    callout_text: This is a tip for you
   - front: Distinguish TCP 389 from TCP 636 in Active Directory environments.
     back: >-
       TCP 389 is LDAP (cleartext or StartTLS); TCP 636 is LDAPS (LDAP over
