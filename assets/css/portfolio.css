@@ -8,6 +8,8 @@
 .tp-root {
   margin: 0.9rem 0;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   font-family: 'JetBrains Mono', monospace;
 }
 
@@ -15,6 +17,8 @@
   display: flex;
   flex-direction: column;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   background-color: var(--t-surface) !important;
   border: 1.5px solid var(--t-accent-border);
   border-radius: 10px;
@@ -24,16 +28,8 @@
 
 @media (min-width: 850px) {
   .tp-terminal {
-    height: calc(100vh - 5.4rem);
-    height: calc(100dvh - 5.4rem);
-    min-height: 0;
-    max-height: 750px;
-  }
-}
-
-@media (min-width: 850px) and (max-height: 680px) {
-  .tp-terminal {
     height: auto;
+    min-height: min(560px, calc(100dvh - 5.4rem));
     max-height: none;
   }
 }
@@ -162,10 +158,7 @@
     linear-gradient(var(--tp-body-grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--tp-body-grid) 1px, transparent 1px);
   background-size: 26px 26px;
-  overflow-y: auto;
-  overflow-x: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: transparent transparent;
+  overflow: visible;
 }
 
 html[data-mode="light"] .tp-body,
@@ -683,9 +676,9 @@ html[data-bs-theme="light"] .tp-body {
 /* Master-Detail Interactive Vertical Timeline (Experience & Education) */
 .tp-tl-split {
   flex: 1 1 auto;
-  min-height: 0;
+  min-height: 440px;
   display: grid;
-  grid-template-columns: minmax(330px, 1.05fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(310px, 1fr) minmax(0, 1.3fr);
   gap: 1.05rem;
   align-items: stretch;
 }
@@ -1791,5 +1784,65 @@ html[data-bs-theme="light"] .tp-tone-1 {
 
   .tp-cred-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 1120px) {
+  .tp-tablist {
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+
+  .tp-tab-btn {
+    flex: 1 1 33.333%;
+    min-width: 110px;
+  }
+
+  .tp-proj-main {
+    gap: 0.65rem;
+  }
+
+  .tp-proj-arrow {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (max-width: 639.98px) {
+  .tp-proj-main {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .tp-proj-stage {
+    order: 1;
+    flex: 0 0 100%;
+  }
+
+  .tp-proj-arrow {
+    order: 2;
+  }
+
+  .tp-proj-card {
+    padding: 1.1rem 1rem;
+  }
+
+  .tp-edu-board {
+    grid-template-columns: 46px 14px minmax(0, 1fr);
+  }
+
+  .tp-year-tick {
+    grid-template-columns: 46px 14px;
+  }
+
+  .tp-edu-uni-link,
+  .tp-edu-uni-name,
+  .tp-edu-course {
+    overflow-wrap: anywhere;
+  }
+
+  .tp-edu-subject-pill {
+    white-space: normal;
+    text-align: center;
   }
 }
