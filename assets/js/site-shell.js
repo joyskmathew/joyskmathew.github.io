@@ -145,6 +145,10 @@
   function initCyberGridHover() {
     var mainWrap = document.getElementById('main-wrapper');
     if (!mainWrap) return;
+    if (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+      mainWrap.classList.remove('is-grid-active');
+      return;
+    }
 
     var lastClientX = null;
     var lastClientY = null;

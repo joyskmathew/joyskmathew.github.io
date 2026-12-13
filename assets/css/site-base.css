@@ -259,13 +259,13 @@ html[data-mode="light"] #avatar {
     background-color: transparent;
     -webkit-mask-image: none;
     mask-image: none;
-    animation: termGridMobilePulse 6s ease-in-out infinite;
+    animation: termGridMobilePulse 8s ease-in-out infinite;
   }
 }
 
 @keyframes termGridMobilePulse {
-  0%, 100% { opacity: 0.14; }
-  50% { opacity: 0.78; }
+  0%, 100% { opacity: 0.08; }
+  50% { opacity: 0.34; }
 }
 
 @media (prefers-reduced-motion: reduce) {
