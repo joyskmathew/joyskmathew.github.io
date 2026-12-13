@@ -150,6 +150,18 @@
   overflow-y: auto;
   overflow-x: hidden;
   scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.tp-body:hover,
+.tp-body:active,
+.tp-body.is-scrolling,
+.tp-tl-rail:hover,
+.tp-tl-rail:active,
+.tp-tl-rail.is-scrolling,
+.tp-tl-detail:hover,
+.tp-tl-detail:active,
+.tp-tl-detail.is-scrolling {
   scrollbar-color: var(--t-scroll-thumb) transparent;
 }
 
@@ -598,7 +610,7 @@
   flex-direction: column;
   gap: 0.55rem;
   scrollbar-width: thin;
-  scrollbar-color: var(--t-scroll-thumb) transparent;
+  scrollbar-color: transparent transparent;
 }
 
 .tp-tl-rail::before {
@@ -770,7 +782,7 @@
   border-radius: 8px;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--t-scroll-thumb) transparent;
+  scrollbar-color: transparent transparent;
 }
 
 .tp-tl-detail[hidden] {
