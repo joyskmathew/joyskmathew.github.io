@@ -2079,6 +2079,7 @@ article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge,
 article:not(.card-wrapper) .content figure.highlight,
 article:not(.card-wrapper) .content blockquote {
   position: relative !important;
+  z-index: 2 !important;
 }
 
 .term-callout-block,

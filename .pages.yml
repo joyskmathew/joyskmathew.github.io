@@ -4,6 +4,11 @@ media:
     input: assets/img/posts
     output: /assets/img/posts
     extensions: [png, jpg, jpeg, webp, gif, svg]
+  - name: site_images
+    label: Site & Portfolio Logos
+    input: assets/img
+    output: /assets/img
+    extensions: [png, jpg, jpeg, webp, gif, svg]
 
 content:
   - name: write-ups
@@ -34,10 +39,9 @@ content:
       - name: categories
         label: Categories
         type: select
-        description: "Select existing categories or type a new one (up to 2)"
+        description: "Select existing categories (to add a new one, type it in 'Add New Categories' below — it is saved to this dropdown automatically)"
         options:
           multiple: true
-          creatable: true
           max: 2
           values:
             - Testing
@@ -69,10 +73,9 @@ content:
       - name: tags
         label: Tags
         type: select
-        description: "Select existing tags to avoid duplicates"
+        description: "Select existing tags (to add a new one, type it in 'Add New Tags' below — it is saved to this dropdown automatically)"
         options:
           multiple: true
-          creatable: true
           values:
             - Are you sure?
             - Hello
@@ -189,7 +192,6 @@ content:
         type: select
         options:
           multiple: true
-          creatable: true
           max: 2
           values:
             - SOC Operations
@@ -226,7 +228,6 @@ content:
         type: select
         options:
           multiple: true
-          creatable: true
           values:
             - Ports
             - Protocols
@@ -341,7 +342,6 @@ content:
         type: select
         options:
           multiple: true
-          creatable: true
           max: 2
           values:
             - SOC Operations
@@ -378,7 +378,6 @@ content:
         type: select
         options:
           multiple: true
-          creatable: true
           values:
             - Phishing
             - Logs
@@ -618,7 +617,7 @@ content:
             label: Company Logo (Optional)
             type: image
             options:
-              media: images
+              media: site_images
           - name: location
             label: Location
             type: string
@@ -652,7 +651,7 @@ content:
             label: Certificate Logo (Optional)
             type: image
             options:
-              media: images
+              media: site_images
           - name: date
             label: Date / Validity
             type: string
@@ -679,7 +678,7 @@ content:
             label: Training Logo (Optional)
             type: image
             options:
-              media: images
+              media: site_images
           - name: date
             label: Date / Status
             type: string
@@ -704,7 +703,7 @@ content:
             label: University Logo (Optional)
             type: image
             options:
-              media: images
+              media: site_images
           - name: url
             label: Program URL (Optional)
             type: string

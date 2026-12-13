@@ -143,6 +143,7 @@
     // Single-Card Stack Carousel (Projects)
     root.querySelectorAll('[data-tp-proj-carousel]').forEach(function (carousel) {
       var cards = Array.prototype.slice.call(carousel.querySelectorAll('[data-tp-proj-card]'));
+      var dots = Array.prototype.slice.call(carousel.querySelectorAll('[data-tp-proj-dot]'));
       var prevBtn = carousel.querySelector('[data-tp-proj-prev]');
       var nextBtn = carousel.querySelector('[data-tp-proj-next]');
       if (!cards.length) return;
@@ -163,6 +164,11 @@
             }
           }
         });
+        dots.forEach(function (dot, idx) {
+          var isMatch = idx === activeIdx;
+          dot.classList.toggle('is-active', isMatch);
+          dot.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
       }
 
       if (prevBtn) {
@@ -176,6 +182,13 @@
           showProject(activeIdx + 1, 'is-enter-bottom');
         });
       }
+
+      dots.forEach(function (dot, idx) {
+        dot.addEventListener('click', function () {
+          if (idx === activeIdx) return;
+          showProject(idx, idx > activeIdx ? 'is-enter-bottom' : 'is-enter-top');
+        });
+      });
 
       if (cards.length <= 1) {
         if (prevBtn) prevBtn.hidden = true;

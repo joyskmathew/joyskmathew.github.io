@@ -217,7 +217,7 @@
   padding: 0.82rem 0.95rem;
   border-radius: 8px;
   border: 1.5px solid var(--t-border);
-  background: rgba(255, 255, 255, 0.015);
+  background: var(--t-surface);
   color: var(--t-text);
   font-size: 0.94rem;
   line-height: 1.5;

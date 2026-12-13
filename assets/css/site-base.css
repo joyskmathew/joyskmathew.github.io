@@ -276,7 +276,7 @@ html[data-mode="light"] #avatar {
 
 #main-wrapper > * {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 @media (min-width: 850px) {

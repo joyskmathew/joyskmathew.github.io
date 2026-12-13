@@ -201,40 +201,52 @@
       {% if page.projects and page.projects.size > 0 %}
         <section id="tp-panel-projects" class="tp-panel" role="tabpanel" aria-labelledby="tp-tab-projects" data-tp-panel="projects" hidden>
           <div class="tp-proj-carousel" data-tp-proj-carousel>
-            <button type="button" class="tp-proj-arrow tp-proj-prev" data-tp-proj-prev aria-label="Previous Project">
-              <i class="fas fa-chevron-left" aria-hidden="true"></i>
-            </button>
+            <div class="tp-proj-main">
+              <button type="button" class="tp-proj-arrow tp-proj-prev" data-tp-proj-prev aria-label="Previous Project">
+                <i class="fas fa-chevron-left" aria-hidden="true"></i>
+              </button>
 
-            <div class="tp-proj-stage">
-              {% for project in page.projects %}
-                {% if project.badge_url and project.badge_url != '' %}
-                  {% if project.badge_url contains '://' or project.badge_url contains '/' %}
-                    {% assign proj_href = project.badge_url %}
+              <div class="tp-proj-stage">
+                {% for project in page.projects %}
+                  {% if project.badge_url and project.badge_url != '' %}
+                    {% if project.badge_url contains '://' or project.badge_url contains '/' %}
+                      {% assign proj_href = project.badge_url %}
+                    {% else %}
+                      {% assign proj_href = project.badge_url | relative_url %}
+                    {% endif %}
                   {% else %}
-                    {% assign proj_href = project.badge_url | relative_url %}
+                    {% assign proj_href = 'https://github.com/joyskmathew' %}
                   {% endif %}
-                {% else %}
-                  {% assign proj_href = 'https://github.com/joyskmathew' %}
-                {% endif %}
-                <article class="tp-proj-card{% if forloop.first %} is-active{% endif %}" data-tp-proj-card="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
-                  <h2 class="tp-proj-title">
-                    <a class="tp-proj-link" href="{{ proj_href }}" target="_blank" rel="noopener noreferrer"><span>{{ project.title }}</span><i class="fas fa-arrow-up-right-from-square tp-ext-icon" aria-hidden="true"></i></a>
-                  </h2>
-                  <div class="tp-detail-divider" aria-hidden="true"></div>
-                  {% if project.highlights and project.highlights.size > 0 %}
-                    <ul class="tp-bullets">
-                      {% for point in project.highlights %}
-                        <li>{{ point }}</li>
-                      {% endfor %}
-                    </ul>
-                  {% endif %}
-                </article>
-              {% endfor %}
+                  <article class="tp-proj-card{% if forloop.first %} is-active{% endif %}" data-tp-proj-card="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+                    <header class="tp-proj-head">
+                      <h2 class="tp-proj-title">
+                        <a class="tp-proj-link" href="{{ proj_href }}" target="_blank" rel="noopener noreferrer"><span>{{ project.title }}</span><i class="fas fa-arrow-up-right-from-square tp-ext-icon" aria-hidden="true"></i></a>
+                      </h2>
+                    </header>
+                    <div class="tp-detail-divider" aria-hidden="true"></div>
+                    {% if project.highlights and project.highlights.size > 0 %}
+                      <ul class="tp-proj-points">
+                        {% for point in project.highlights %}
+                          <li class="tp-proj-point">{{ point }}</li>
+                        {% endfor %}
+                      </ul>
+                    {% endif %}
+                  </article>
+                {% endfor %}
+              </div>
+
+              <button type="button" class="tp-proj-arrow tp-proj-next" data-tp-proj-next aria-label="Next Project">
+                <i class="fas fa-chevron-right" aria-hidden="true"></i>
+              </button>
             </div>
 
-            <button type="button" class="tp-proj-arrow tp-proj-next" data-tp-proj-next aria-label="Next Project">
-              <i class="fas fa-chevron-right" aria-hidden="true"></i>
-            </button>
+            {% if page.projects.size > 1 %}
+              <div class="tp-proj-dots" role="tablist" aria-label="Project selector">
+                {% for project in page.projects %}
+                  <button type="button" class="tp-proj-dot{% if forloop.first %} is-active{% endif %}" data-tp-proj-dot="{{ forloop.index0 }}" aria-label="Show project {{ forloop.index }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"></button>
+                {% endfor %}
+              </div>
+            {% endif %}
           </div>
         </section>
       {% endif %}
@@ -257,14 +269,14 @@
                   {% elsif org_down contains 'arayaal' %}
                     {% assign job_domain = 'arayaal.de' %}
                   {% elsif org_down contains 'virtually' %}
-                    {% assign job_domain = 'virtuallytestingfoundation.org' %}
+                    {% assign job_domain = 'vt.foundation' %}
                   {% elsif org_down contains 'ajce' %}
                     {% assign job_domain = 'www.ajce.in' %}
                   {% endif %}
                   <button type="button" class="tp-tl-item{% if forloop.first %} is-active{% endif %}" role="option" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}" data-tp-tl-item="{{ forloop.index0 }}">
                     <span class="tp-tl-node" aria-hidden="true"></span>
                     <span class="tp-tl-item-body">
-                      <span class="tp-exp-head">
+                      <span class="tp-exp-top">
                         <span class="tp-exp-logo" aria-hidden="true">
                           {% if job.logo and job.logo != '' %}
                             <img src="{{ job.logo | relative_url }}" alt="{{ job.organization }} logo" loading="lazy">
@@ -275,17 +287,17 @@
                             <i class="fas fa-briefcase" aria-hidden="true"></i>
                           {% endif %}
                         </span>
-                        <span class="tp-exp-meta">
-                          <span class="tp-exp-org">{{ job.organization }}</span>
-                          {% if job.location and job.location != '' %}
-                            <span class="tp-exp-loc">
-                              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                              <span>{{ job.location }}</span>
-                            </span>
-                          {% endif %}
-                        </span>
                         {% if job.period and job.period != '' %}
                           <span class="tp-exp-period">{{ job.period }}</span>
+                        {% endif %}
+                      </span>
+                      <span class="tp-exp-meta">
+                        <span class="tp-exp-org">{{ job.organization }}</span>
+                        {% if job.location and job.location != '' %}
+                          <span class="tp-exp-loc">
+                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                            <span>{{ job.location }}</span>
+                          </span>
                         {% endif %}
                       </span>
                       <span class="tp-tl-item-title">{{ job.role }}</span>
@@ -308,12 +320,12 @@
                 {% elsif org_down contains 'arayaal' %}
                   {% assign job_domain = 'arayaal.de' %}
                 {% elsif org_down contains 'virtually' %}
-                  {% assign job_domain = 'virtuallytestingfoundation.org' %}
+                  {% assign job_domain = 'vt.foundation' %}
                 {% elsif org_down contains 'ajce' %}
                   {% assign job_domain = 'www.ajce.in' %}
                 {% endif %}
                 <article class="tp-tl-detail{% if forloop.first %} is-active{% endif %}" data-tp-tl-detail="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
-                  <div class="tp-exp-head tp-exp-detail-head">
+                  <div class="tp-exp-top tp-exp-detail-top">
                     <div class="tp-exp-logo tp-exp-logo-lg" aria-hidden="true">
                       {% if job.logo and job.logo != '' %}
                         <img src="{{ job.logo | relative_url }}" alt="{{ job.organization }} logo" loading="lazy">
@@ -324,17 +336,17 @@
                         <i class="fas fa-briefcase" aria-hidden="true"></i>
                       {% endif %}
                     </div>
-                    <div class="tp-exp-meta">
-                      <div class="tp-detail-org">{{ job.organization }}</div>
-                      {% if job.location and job.location != '' %}
-                        <div class="tp-detail-loc">
-                          <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                          <span>{{ job.location }}</span>
-                        </div>
-                      {% endif %}
-                    </div>
                     {% if job.period and job.period != '' %}
                       <span class="tp-exp-period">{{ job.period }}</span>
+                    {% endif %}
+                  </div>
+                  <div class="tp-exp-meta">
+                    <div class="tp-detail-org">{{ job.organization }}</div>
+                    {% if job.location and job.location != '' %}
+                      <div class="tp-detail-loc">
+                        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                        <span>{{ job.location }}</span>
+                      </div>
                     {% endif %}
                   </div>
 

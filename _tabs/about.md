@@ -152,7 +152,7 @@ experience:
 
   - role: "Cybersecurity Analyst Intern"
     organization: "Virtually Testing Foundation"
-    site_url: "https://virtuallytestingfoundation.org"
+    site_url: "https://vt.foundation"
     location: "Remote"
     period: "Sep 2023 - Dec 2023"
     highlights:
