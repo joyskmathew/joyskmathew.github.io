@@ -29,3 +29,7 @@
 {% if page.portfolio %}
 <script defer src="{{ '/assets/js/portfolio.js' | relative_url }}?v={{ asset_v }}"></script>
 {% endif %}
+{% if page.layout == 'post' or page.layout == 'flashcard' or page.layout == 'quiz' %}
+<link rel="stylesheet" href="{{ '/assets/css/tts.css' | relative_url }}?v={{ asset_v }}">
+<script defer src="{{ '/assets/js/tts.js' | relative_url }}?v={{ asset_v }}"></script>
+{% endif %}
