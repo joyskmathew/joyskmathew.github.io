@@ -529,23 +529,26 @@
                     {% elsif issuer_down contains 'ine' %}
                       {% assign cert_domain = 'ine.com' %}
                     {% endif %}
-                    <article class="tp-cred-mini" data-tp-shimmer-card>
-                      <div class="tp-cred-logo" aria-hidden="true">
-                        {% if cert.logo and cert.logo != '' %}
-                          <img src="{{ cert.logo | relative_url }}" alt="{{ cert.issuer | default: cert.name }} logo" loading="lazy">
-                        {% elsif cert_domain != '' %}
-                          <img src="https://www.google.com/s2/favicons?domain={{ cert_domain }}&sz=64" alt="{{ cert.issuer | default: cert.name }} favicon" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
-                          <span class="tp-cred-logo-fallback" style="display:none;"><i class="fas fa-certificate" aria-hidden="true"></i></span>
-                        {% else %}
-                          <i class="fas fa-certificate" aria-hidden="true"></i>
-                        {% endif %}
-                      </div>
-                      <div class="tp-cred-meta">
+                    <article class="tp-cred-mini">
+                      <div class="tp-cred-top">
+                        <div class="tp-cred-logo" aria-hidden="true">
+                          {% if cert.logo and cert.logo != '' %}
+                            <img src="{{ cert.logo | relative_url }}" alt="{{ cert.issuer | default: cert.name }} logo" loading="lazy">
+                          {% elsif cert_domain != '' %}
+                            <img src="https://www.google.com/s2/favicons?domain={{ cert_domain }}&sz=64" alt="{{ cert.issuer | default: cert.name }} favicon" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
+                            <span class="tp-cred-logo-fallback" style="display:none;"><i class="fas fa-certificate" aria-hidden="true"></i></span>
+                          {% else %}
+                            <i class="fas fa-certificate" aria-hidden="true"></i>
+                          {% endif %}
+                        </div>
                         <div class="tp-cred-name">{{ cert.name }}</div>
-                        {% if cert.issuer and cert.issuer != '' %}
-                          <div class="tp-cred-site">{{ cert.issuer }}</div>
+                        {% if cert.date and cert.date != '' %}
+                          <span class="tp-cred-date">{{ cert.date }}</span>
                         {% endif %}
                       </div>
+                      {% if cert.issuer and cert.issuer != '' %}
+                        <div class="tp-cred-site">{{ cert.issuer }}</div>
+                      {% endif %}
                     </article>
                   {% endfor %}
                 </div>
@@ -574,23 +577,26 @@
                     {% elsif prov_down contains 'dion' %}
                       {% assign train_domain = 'www.diontraining.com' %}
                     {% endif %}
-                    <article class="tp-cred-mini" data-tp-shimmer-card>
-                      <div class="tp-cred-logo" aria-hidden="true">
-                        {% if training.logo and training.logo != '' %}
-                          <img src="{{ training.logo | relative_url }}" alt="{{ training.provider | default: training.name }} logo" loading="lazy">
-                        {% elsif train_domain != '' %}
-                          <img src="https://www.google.com/s2/favicons?domain={{ train_domain }}&sz=64" alt="{{ training.provider | default: training.name }} favicon" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
-                          <span class="tp-cred-logo-fallback" style="display:none;"><i class="fas fa-laptop-code" aria-hidden="true"></i></span>
-                        {% else %}
-                          <i class="fas fa-laptop-code" aria-hidden="true"></i>
-                        {% endif %}
-                      </div>
-                      <div class="tp-cred-meta">
+                    <article class="tp-cred-mini">
+                      <div class="tp-cred-top">
+                        <div class="tp-cred-logo" aria-hidden="true">
+                          {% if training.logo and training.logo != '' %}
+                            <img src="{{ training.logo | relative_url }}" alt="{{ training.provider | default: training.name }} logo" loading="lazy">
+                          {% elsif train_domain != '' %}
+                            <img src="https://www.google.com/s2/favicons?domain={{ train_domain }}&sz=64" alt="{{ training.provider | default: training.name }} favicon" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';">
+                            <span class="tp-cred-logo-fallback" style="display:none;"><i class="fas fa-laptop-code" aria-hidden="true"></i></span>
+                          {% else %}
+                            <i class="fas fa-laptop-code" aria-hidden="true"></i>
+                          {% endif %}
+                        </div>
                         <div class="tp-cred-name">{{ training.name }}</div>
-                        {% if training.provider and training.provider != '' %}
-                          <div class="tp-cred-site">{{ training.provider }}</div>
+                        {% if training.date and training.date != '' %}
+                          <span class="tp-cred-date">{{ training.date }}</span>
                         {% endif %}
                       </div>
+                      {% if training.provider and training.provider != '' %}
+                        <div class="tp-cred-site">{{ training.provider }}</div>
+                      {% endif %}
                     </article>
                   {% endfor %}
                 </div>

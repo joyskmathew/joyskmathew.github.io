@@ -1212,9 +1212,11 @@ html[data-bs-theme="light"] .tp-tone-1 {
   position: relative;
   overflow: hidden;
   display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  padding: 0.75rem 0.9rem;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.78rem 0.9rem;
   border-radius: 8px;
   background-color: var(--t-bg);
   border: 1.5px dotted var(--t-accent-border);
@@ -1230,20 +1232,6 @@ html[data-bs-theme="light"] .tp-tone-1 {
   opacity: 0;
   background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), var(--t-card-spotlight), transparent 65%);
   transition: opacity 0.28s ease;
-}
-
-.tp-cred-mini::after {
-  content: "";
-  position: absolute;
-  top: -20%;
-  left: -135%;
-  width: 60%;
-  height: 140%;
-  z-index: 4;
-  pointer-events: none;
-  background: linear-gradient(105deg, transparent 20%, var(--t-card-shimmer) 50%, transparent 80%);
-  transform: skewX(-18deg);
-  transition: left 1.2s cubic-bezier(0.32, 0.08, 0.24, 1);
 }
 
 .tp-cred-mini > * {
@@ -1264,9 +1252,10 @@ html[data-bs-theme="light"] .tp-tone-1 {
   opacity: 1;
 }
 
-.tp-cred-mini:hover::after,
-.tp-cred-mini.is-touch-active::after {
-  left: 145%;
+.tp-cred-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
 }
 
 .tp-cred-logo {
@@ -1302,24 +1291,37 @@ html[data-bs-theme="light"] .tp-tone-1 {
   height: 100%;
 }
 
-.tp-cred-meta {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.22rem;
-}
-
 .tp-cred-name {
+  flex: 1 1 auto;
   min-width: 0;
-  font-size: 0.79rem;
+  font-size: 0.78rem;
   font-weight: 600;
   line-height: 1.35;
   color: var(--t-text-strong);
 }
 
-.tp-cred-site {
-  font-size: 0.7rem;
+.tp-cred-date {
+  flex: 0 0 auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background-color: var(--t-tag-bg);
+  border: 1px solid var(--t-tag-border);
+  font-size: 0.63rem;
   font-weight: 600;
+  color: var(--t-accent);
+  white-space: nowrap;
+}
+
+.tp-cred-site {
+  margin-top: auto;
+  padding-top: 0.42rem;
+  border-top: 1px dotted var(--t-border);
+  text-align: center;
+  font-size: 0.72rem;
+  font-weight: 700;
   line-height: 1.2;
   color: var(--t-accent);
 }

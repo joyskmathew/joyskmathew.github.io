@@ -1114,6 +1114,7 @@
     '.tp-platform-chip',
     '.tp-card',
     '.tp-proj-card',
+    '.tp-cred-mini',
     '[data-tp-shimmer-card]'
   ].join(', ');
 
