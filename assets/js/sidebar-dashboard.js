@@ -1121,7 +1121,7 @@
     '.term-callout-inline',
     'article:not(.card-wrapper) .content .table-wrapper',
     '.tp-box',
-    '.tp-focus-card',
+    '.tp-hero',
     '.tp-platform-chip',
     '.tp-card',
     '.tp-proj-card',

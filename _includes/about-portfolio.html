@@ -71,75 +71,35 @@
               <img src="{{ profile_photo | relative_url }}" alt="{{ page.full_name | default: site.title }}" loading="eager">
             </div>
 
-            <div class="tp-hero-info">
-              <h1 class="tp-hero-name">{{ page.full_name | default: site.title }}</h1>
-              {% if page.role_title and page.role_title != '' %}
-                <p class="tp-hero-role">{{ page.role_title }}</p>
+            <h1 class="tp-hero-name">{{ page.full_name | default: site.title }}</h1>
+            {% if page.role_title and page.role_title != '' %}
+              <div class="tp-hero-role">{{ page.role_title }}</div>
+            {% endif %}
+
+            {% if page.summary and page.summary != '' %}
+              <p class="tp-hero-bio">{{ page.summary }}</p>
+            {% endif %}
+
+            <div class="tp-social-row">
+              {% if page.email and page.email != '' %}
+                <a class="tp-social-btn is-primary" href="mailto:{{ page.email }}" aria-label="Email">
+                  <i class="fas fa-envelope" aria-hidden="true"></i>
+                  <span>Email</span>
+                </a>
               {% endif %}
 
-              {% if page.summary and page.summary != '' %}
-                <p class="tp-hero-bio">{{ page.summary }}</p>
+              {% if page.linkedin and page.linkedin != '' %}
+                {% if page.linkedin contains '://' %}
+                  {% assign linkedin_href = page.linkedin %}
+                {% else %}
+                  {% assign linkedin_href = page.linkedin | prepend: 'https://' %}
+                {% endif %}
+                <a class="tp-social-btn" href="{{ linkedin_href }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <i class="fab fa-linkedin" aria-hidden="true"></i>
+                  <span>LinkedIn</span>
+                </a>
               {% endif %}
-
-              <div class="tp-social-row">
-                {% if page.email and page.email != '' %}
-                  <a class="tp-social-btn is-primary" href="mailto:{{ page.email }}" aria-label="Email">
-                    <i class="fas fa-envelope" aria-hidden="true"></i>
-                    <span>Email</span>
-                  </a>
-                {% endif %}
-
-                {% if page.linkedin and page.linkedin != '' %}
-                  {% if page.linkedin contains '://' %}
-                    {% assign linkedin_href = page.linkedin %}
-                  {% else %}
-                    {% assign linkedin_href = page.linkedin | prepend: 'https://' %}
-                  {% endif %}
-                  <a class="tp-social-btn" href="{{ linkedin_href }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                    <i class="fab fa-linkedin" aria-hidden="true"></i>
-                    <span>LinkedIn</span>
-                  </a>
-                {% endif %}
-
-                {% if page.github and page.github != '' %}
-                  {% if page.github contains '://' %}
-                    {% assign github_href = page.github %}
-                  {% else %}
-                    {% assign github_href = page.github | prepend: 'https://' %}
-                  {% endif %}
-                  <a class="tp-social-btn" href="{{ github_href }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                    <i class="fab fa-github" aria-hidden="true"></i>
-                    <span>GitHub</span>
-                  </a>
-                {% endif %}
-              </div>
             </div>
-          </div>
-
-          <div class="tp-focus-grid">
-            <button type="button" class="tp-focus-card" data-tp-jump="experience">
-              <span class="tp-focus-icon" aria-hidden="true"><i class="fas fa-shield-halved"></i></span>
-              <span class="tp-focus-text">
-                <span class="tp-focus-title">SOC Triage &amp; IR</span>
-                <span class="tp-focus-sub">MITRE ATT&amp;CK · NIST SP 800-61</span>
-              </span>
-            </button>
-
-            <button type="button" class="tp-focus-card" data-tp-jump="skills">
-              <span class="tp-focus-icon" aria-hidden="true"><i class="fas fa-terminal"></i></span>
-              <span class="tp-focus-text">
-                <span class="tp-focus-title">SIEM, EDR &amp; SOAR</span>
-                <span class="tp-focus-sub">Splunk · Wazuh · Sentinel · n8n</span>
-              </span>
-            </button>
-
-            <button type="button" class="tp-focus-card" data-tp-jump="projects">
-              <span class="tp-focus-icon" aria-hidden="true"><i class="fas fa-crosshairs"></i></span>
-              <span class="tp-focus-text">
-                <span class="tp-focus-title">Threat Hunting &amp; Phishing</span>
-                <span class="tp-focus-sub">IOC Analysis · PCAP · Sandboxing</span>
-              </span>
-            </button>
           </div>
 
           {% if page.platforms and page.platforms.size > 0 %}
