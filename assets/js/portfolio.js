@@ -140,7 +140,50 @@
       }, { passive: true });
     });
 
-    // Horizontal Scrollable Card Decks (Skills, Projects, Credentials)
+    // Single-Card Stack Carousel (Projects)
+    root.querySelectorAll('[data-tp-proj-carousel]').forEach(function (carousel) {
+      var cards = Array.prototype.slice.call(carousel.querySelectorAll('[data-tp-proj-card]'));
+      var prevBtn = carousel.querySelector('[data-tp-proj-prev]');
+      var nextBtn = carousel.querySelector('[data-tp-proj-next]');
+      if (!cards.length) return;
+
+      var activeIdx = 0;
+
+      function showProject(nextIdx, dirClass) {
+        activeIdx = (nextIdx + cards.length) % cards.length;
+        cards.forEach(function (card, idx) {
+          var isMatch = idx === activeIdx;
+          card.hidden = !isMatch;
+          card.classList.remove('is-active', 'is-enter-top', 'is-enter-bottom');
+          if (isMatch) {
+            card.classList.add('is-active');
+            if (dirClass) {
+              void card.offsetWidth;
+              card.classList.add(dirClass);
+            }
+          }
+        });
+      }
+
+      if (prevBtn) {
+        prevBtn.addEventListener('click', function () {
+          showProject(activeIdx - 1, 'is-enter-top');
+        });
+      }
+
+      if (nextBtn) {
+        nextBtn.addEventListener('click', function () {
+          showProject(activeIdx + 1, 'is-enter-bottom');
+        });
+      }
+
+      if (cards.length <= 1) {
+        if (prevBtn) prevBtn.hidden = true;
+        if (nextBtn) nextBtn.hidden = true;
+      }
+    });
+
+    // Horizontal Scrollable Card Decks
     root.querySelectorAll('[data-tp-deck]').forEach(function (deck) {
       var track = deck.querySelector('[data-tp-track]');
       var prevBtn = deck.querySelector('[data-tp-prev]');

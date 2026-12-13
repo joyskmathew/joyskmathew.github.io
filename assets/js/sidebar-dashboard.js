@@ -1113,6 +1113,7 @@
     '.tp-stat-btn',
     '.tp-platform-chip',
     '.tp-card',
+    '.tp-proj-card',
     '[data-tp-shimmer-card]'
   ].join(', ');
 

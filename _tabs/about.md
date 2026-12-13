@@ -89,7 +89,7 @@ skills:
 projects:
   - title: "Security Automation & AI-Augmented SOC Homelab"
     badge_label: "Write-Up"
-    badge_url: ""
+    badge_url: "https://github.com/joyskmathew"
     highlights:
       - "Deployed Wazuh across a multi-VM homelab to collect, correlate, and monitor security events and alerts."
       - "Built automated SOAR workflows in n8n for IP/domain reputation checks, WHOIS/geolocation enrichment, and file hash analysis via VirusTotal APIs, cutting manual enrichment time per alert from around 10 minutes to under 1 minute."
@@ -97,14 +97,14 @@ projects:
 
   - title: "Network Forensics & Threat Hunting Homelab"
     badge_label: "Write-Up"
-    badge_url: ""
+    badge_url: "https://github.com/joyskmathew"
     highlights:
       - "Built a network monitoring lab using Wireshark and tcpdump for packet capture and protocol-level traffic analysis, with Suricata for IDS alerting."
       - "Detected and investigated simulated attacks (C2 beaconing, SMB lateral movement, and web application attacks), extracting IOCs and reconstructing full attack timelines from PCAP data."
 
   - title: "Phishing Detection & Email Security Homelab"
     badge_label: "Write-Up"
-    badge_url: ""
+    badge_url: "https://github.com/joyskmathew"
     highlights:
       - "Analyzed phishing emails end-to-end: validated SPF/DKIM/DMARC via MXToolbox, confirmed domain spoofing via WHOIS and passive DNS, and detonated malicious attachments in the ANY.RUN sandbox to classify malware families."
       - "Wrote Splunk SPL queries correlating email, proxy, and DNS logs to confirm credential theft and C2 callback activity, scoping the full blast radius of each incident."
@@ -112,7 +112,7 @@ projects:
 
   - title: "Endpoint Hardening, Detection Engineering & Automated Ticketing Homelab"
     badge_label: "Write-Up"
-    badge_url: ""
+    badge_url: "https://github.com/joyskmathew"
     highlights:
       - "Hardened a 4-VM lab against CIS Benchmark controls (SSH key-only authentication, SMBv1 disablement, audit policy tuning), raising the Lynis score from 54 to 81, and deployed Wazuh with Sysmon and auditd telemetry."
       - "Authored detection rules for Atomic Red Team simulations (brute force, credential dumping; MITRE T1110, T1003) and automated alert-to-Jira ticketing via Python REST APIs."

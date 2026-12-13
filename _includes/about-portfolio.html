@@ -203,50 +203,30 @@
         </section>
       {% endif %}
 
-      <!-- TAB 03: PROJECTS (Scrollable Card Deck) -->
+      <!-- TAB 03: PROJECTS (Single Card Stack with Outside Left/Right Arrows) -->
       {% if page.projects and page.projects.size > 0 %}
         <section id="tp-panel-projects" class="tp-panel" role="tabpanel" aria-labelledby="tp-tab-projects" data-tp-panel="projects" hidden>
-          <div class="tp-deck" data-tp-deck>
-            <div class="tp-deck-bar">
-              <div class="tp-cmd-line">
-                <span class="tp-ps1">$</span>
-                <span>ls -la ~/whoami/projects/</span>
-                <span class="tp-deck-counter" data-tp-counter>1 / {{ page.projects.size }}</span>
-              </div>
-              <div class="tp-deck-nav">
-                <button type="button" class="tp-nav-btn" data-tp-prev aria-label="Previous Project Card">&lt; prev</button>
-                <button type="button" class="tp-nav-btn" data-tp-next aria-label="Next Project Card">next &gt;</button>
-              </div>
-            </div>
+          <div class="tp-proj-carousel" data-tp-proj-carousel>
+            <button type="button" class="tp-proj-arrow tp-proj-prev" data-tp-proj-prev aria-label="Previous Project">
+              <i class="fas fa-chevron-left" aria-hidden="true"></i>
+            </button>
 
-            <div class="tp-deck-jump-pills">
+            <div class="tp-proj-stage">
               {% for project in page.projects %}
-                <button type="button" class="tp-jump-chip{% if forloop.first %} is-active{% endif %}" data-tp-card-index="{{ forloop.index0 }}">LAB 0{{ forloop.index }}</button>
-              {% endfor %}
-            </div>
-
-            <div class="tp-deck-track" data-tp-track>
-              {% for project in page.projects %}
-                <article class="tp-card tp-project-card" data-tp-card>
-                  <div class="tp-card-head">
-                    <span class="tp-card-idx">LAB // 0{{ forloop.index }}</span>
-                    {% if project.badge_label and project.badge_label != '' %}
-                      {% if project.badge_url and project.badge_url != '' %}
-                        {% if project.badge_url contains '://' or project.badge_url contains '/' %}
-                          {% assign badge_href = project.badge_url %}
-                        {% else %}
-                          {% assign badge_href = project.badge_url | relative_url %}
-                        {% endif %}
-                        <a class="tp-badge is-link" href="{{ badge_href }}" target="_blank" rel="noopener noreferrer">
-                          <span>{{ project.badge_label }}</span>
-                          <i class="fas fa-arrow-up-right-from-square tp-ext-icon" aria-hidden="true"></i>
-                        </a>
-                      {% else %}
-                        <span class="tp-badge">{{ project.badge_label }}</span>
-                      {% endif %}
-                    {% endif %}
-                  </div>
-                  <h2 class="tp-card-title">{{ project.title }}</h2>
+                {% if project.badge_url and project.badge_url != '' %}
+                  {% if project.badge_url contains '://' or project.badge_url contains '/' %}
+                    {% assign proj_href = project.badge_url %}
+                  {% else %}
+                    {% assign proj_href = project.badge_url | relative_url %}
+                  {% endif %}
+                {% else %}
+                  {% assign proj_href = 'https://github.com/joyskmathew' %}
+                {% endif %}
+                <article class="tp-proj-card{% if forloop.first %} is-active{% endif %}" data-tp-proj-card="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+                  <h2 class="tp-proj-title">
+                    <a class="tp-proj-link" href="{{ proj_href }}" target="_blank" rel="noopener noreferrer"><span>{{ project.title }}</span><i class="fas fa-arrow-up-right-from-square tp-ext-icon" aria-hidden="true"></i></a>
+                  </h2>
+                  <div class="tp-detail-divider" aria-hidden="true"></div>
                   {% if project.highlights and project.highlights.size > 0 %}
                     <ul class="tp-bullets">
                       {% for point in project.highlights %}
@@ -257,6 +237,10 @@
                 </article>
               {% endfor %}
             </div>
+
+            <button type="button" class="tp-proj-arrow tp-proj-next" data-tp-proj-next aria-label="Next Project">
+              <i class="fas fa-chevron-right" aria-hidden="true"></i>
+            </button>
           </div>
         </section>
       {% endif %}
