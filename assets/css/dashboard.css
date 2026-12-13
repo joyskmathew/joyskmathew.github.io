@@ -663,3 +663,32 @@ nav[aria-label="Page Navigation"] .pagination {
   color: var(--t-accent) !important;
   opacity: 1;
 }
+
+#post-list .card-wrapper.is-read-completed .card-body .card-title .card-title-pin,
+#post-list .card-wrapper.is-read-completed .post-meta i {
+  color: var(--t-text-muted) !important;
+  transition: color 0.22s ease;
+}
+
+#post-list .card-wrapper.is-read-completed .card-cat-pill,
+#post-list .card-wrapper.is-read-completed .card-tag-pill,
+#post-list .card-wrapper.is-read-completed .card-kind-badge {
+  color: var(--t-text-muted) !important;
+  background-color: rgba(148, 163, 184, 0.08) !important;
+  border-color: var(--t-border) !important;
+  box-shadow: none !important;
+  transition: color 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+#post-list .card-wrapper.is-read-completed:hover .card-body .card-title .card-title-pin,
+#post-list .card-wrapper.is-read-completed:hover .post-meta i,
+#post-list .card-wrapper.is-read-completed:hover .card-cat-pill,
+#post-list .card-wrapper.is-read-completed:hover .card-tag-pill {
+  color: var(--t-accent) !important;
+}
+
+#post-list .card-wrapper.is-read-completed:hover .card-cat-pill,
+#post-list .card-wrapper.is-read-completed:hover .card-tag-pill {
+  background-color: var(--t-accent-soft) !important;
+  border-color: var(--t-accent-border) !important;
+}

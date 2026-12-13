@@ -734,6 +734,35 @@ html[data-bs-theme="light"] .kp-panic-screen {
   opacity: 1;
 }
 
+.term-search-note-card.is-read-completed .card-title-pin,
+.term-search-note-card.is-read-completed .term-search-note-meta i {
+  color: var(--t-text-muted) !important;
+  transition: color 0.22s ease;
+}
+
+.term-search-note-card.is-read-completed .card-cat-pill,
+.term-search-note-card.is-read-completed .card-tag-pill,
+.term-search-note-card.is-read-completed .card-kind-badge {
+  color: var(--t-text-muted) !important;
+  background-color: rgba(148, 163, 184, 0.08) !important;
+  border-color: var(--t-border) !important;
+  box-shadow: none !important;
+  transition: color 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.term-search-note-card.is-read-completed:hover .card-title-pin,
+.term-search-note-card.is-read-completed:hover .term-search-note-meta i,
+.term-search-note-card.is-read-completed:hover .card-cat-pill,
+.term-search-note-card.is-read-completed:hover .card-tag-pill {
+  color: var(--t-accent) !important;
+}
+
+.term-search-note-card.is-read-completed:hover .card-cat-pill,
+.term-search-note-card.is-read-completed:hover .card-tag-pill {
+  background-color: var(--t-accent-soft) !important;
+  border-color: var(--t-accent-border) !important;
+}
+
 .term-search-hit {
   background-color: var(--t-accent-soft);
   color: var(--t-accent-hover);
