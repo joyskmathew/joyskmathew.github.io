@@ -302,6 +302,26 @@ content:
             label: Back (Answer)
             type: text
             required: true
+          - name: callout_type
+            label: Answer Callout Type (Optional)
+            type: select
+            options:
+              values:
+                - value: ""
+                  label: None
+                - value: tip
+                  label: Tip
+                - value: hint
+                  label: Hint
+                - value: warning
+                  label: Warning
+                - value: info
+                  label: Info
+                - value: note
+                  label: Note (Info)
+          - name: callout_text
+            label: Answer Callout Text (Optional)
+            type: text
 
       - name: body
         label: Additional Notes (Optional)
@@ -446,16 +466,28 @@ content:
             collapsed: false
             summary: "{index}. {question}"
         fields:
+          - name: question_type
+            label: Question Type
+            type: select
+            default: single
+            options:
+              values:
+                - value: single
+                  label: Single Choice
+                - value: multiple
+                  label: Multiple Answers
+                - value: drag_drop
+                  label: Drag & Drop Match
           - name: question
-            label: Question
+            label: Question / Instruction
             type: text
             required: true
           - name: multiple
-            label: Allow Multiple Answers? (Off = Single Answer, On = Multiple Answers)
+            label: Allow Multiple Answers? (Legacy / Optional if Question Type is Multiple Answers)
             type: boolean
             default: false
           - name: options
-            label: Answer Options
+            label: Answer Options (For Single / Multiple Choice)
             type: object
             list:
               collapsible:
@@ -473,6 +505,22 @@ content:
               - name: explanation
                 label: Explanation (Optional, shown inside this option)
                 type: text
+          - name: pairs
+            label: Matching Pairs (For Drag & Drop Match)
+            type: object
+            list:
+              collapsible:
+                collapsed: false
+                summary: "{index}. {prompt} -> {answer}"
+            fields:
+              - name: prompt
+                label: Left Side (Question / Prompt)
+                type: text
+                required: true
+              - name: answer
+                label: Right Side (Matching Answer)
+                type: text
+                required: true
 
       - name: body
         label: Additional Notes (Optional)

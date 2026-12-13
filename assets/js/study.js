@@ -1,6 +1,30 @@
 (function () {
   var LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
+  var CALLOUT_META = {
+    tip: { cls: 'tip', label: 'Tip', icon: 'fas fa-lightbulb' },
+    hint: { cls: 'hint', label: 'Hint', icon: 'fas fa-wand-magic-sparkles' },
+    warning: { cls: 'warning', label: 'Warning', icon: 'fas fa-triangle-exclamation' },
+    note: { cls: 'note', label: 'Info', icon: 'fas fa-circle-info' },
+    info: { cls: 'note', label: 'Info', icon: 'fas fa-circle-info' }
+  };
+
+  function buildFlashcardCalloutHtml(card) {
+    var text = card && card.callout_text != null ? String(card.callout_text).trim() : '';
+    if (!text) return '';
+    var rawType = card && card.callout_type != null ? String(card.callout_type).trim().toLowerCase() : '';
+    var meta = CALLOUT_META[rawType] || CALLOUT_META.info;
+    return (
+      '<div class="term-callout-block term-callout-' + meta.cls + ' study-card-callout">' +
+        '<div class="term-callout-header">' +
+          '<span class="term-callout-icon" role="img" aria-label="' + meta.label + '"><i class="' + meta.icon + '" aria-hidden="true"></i></span>' +
+          '<span class="term-callout-label">' + meta.label + '</span>' +
+        '</div>' +
+        '<div class="term-callout-body"><p>' + escHtml(text) + '</p></div>' +
+      '</div>'
+    );
+  }
+
   function escHtml(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
@@ -82,6 +106,7 @@
           '<div class="study-flashcard-face study-face-back">' +
             '<div class="study-face-tag">Answer</div>' +
             '<div class="study-face-content">' + escHtml(card.back || '') + '</div>' +
+            buildFlashcardCalloutHtml(card) +
             '<div class="study-face-foot">Click card or press Flip</div>' +
           '</div>' +
         '</div>';
@@ -147,6 +172,15 @@
 
   function normalizeQuestion(rawQ) {
     var q = rawQ || {};
+    var pairs = Array.isArray(q.pairs) ? q.pairs.map(function (p) {
+      return {
+        prompt: p && p.prompt != null ? String(p.prompt) : '',
+        answer: p && p.answer != null ? String(p.answer) : ''
+      };
+    }).filter(function (p) {
+      return p.prompt !== '' || p.answer !== '';
+    }) : [];
+
     var opts = Array.isArray(q.options) ? q.options.map(function (o, idx) {
       if (typeof o === 'string') {
         var legacyAnswer = typeof q.answer === 'number' ? q.answer : parseInt(q.answer, 10);
@@ -163,14 +197,36 @@
       };
     }) : [];
 
+    var explicitType = q.question_type ? String(q.question_type).trim().toLowerCase() : '';
+    var isDragDrop = explicitType === 'drag_drop' || (pairs.length > 0 && opts.length === 0);
     var correctCount = opts.filter(function (o) { return o.is_correct; }).length;
-    var isMultiple = Boolean(q.multiple) || correctCount > 1;
+    var isMultiple = !isDragDrop && (explicitType === 'multiple' || Boolean(q.multiple) || correctCount > 1);
+    var kind = isDragDrop ? 'drag_drop' : (isMultiple ? 'multiple' : 'single');
 
     return {
       question: q.question ? String(q.question) : '',
+      kind: kind,
       multiple: isMultiple,
-      options: opts
+      options: opts,
+      pairs: pairs
     };
+  }
+
+  function shuffleChips(pairs) {
+    var items = pairs.map(function (p, idx) {
+      return { id: idx, answer: p.answer };
+    });
+    for (var i = items.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = items[i];
+      items[i] = items[j];
+      items[j] = tmp;
+    }
+    if (items.length > 1 && items.every(function (it, idx) { return it.id === idx; })) {
+      var first = items.shift();
+      items.push(first);
+    }
+    return items;
   }
 
   function initQuizPlayer(payload) {
@@ -185,13 +241,28 @@
 
     var state = {
       idx: 0,
-      picks: {},    /* { qIdx: Set<optIdx> } */
-      revealed: {}  /* { qIdx: boolean } */
+      picks: {},       /* { qIdx: Set<optIdx> } */
+      revealed: {},    /* { qIdx: boolean } */
+      ddShuffles: {},  /* { qIdx: Array<{ id, answer }> } */
+      ddMatched: {},   /* { qIdx: { rowIdx: chipId } } */
+      ddSelected: null /* active chipId for tap-to-place */
     };
 
     function getPickSet(qIdx) {
       if (!state.picks[qIdx]) state.picks[qIdx] = {};
       return state.picks[qIdx];
+    }
+
+    function getDdShuffle(qIdx, pairs) {
+      if (!state.ddShuffles[qIdx]) {
+        state.ddShuffles[qIdx] = shuffleChips(pairs);
+      }
+      return state.ddShuffles[qIdx];
+    }
+
+    function getDdMatched(qIdx) {
+      if (!state.ddMatched[qIdx]) state.ddMatched[qIdx] = {};
+      return state.ddMatched[qIdx];
     }
 
     function render() {
@@ -210,7 +281,13 @@
         });
       }
 
-      if (q.multiple && !isRevealed && isAllCorrectPicked()) {
+      if (q.kind === 'drag_drop') {
+        var ddMapCheck = getDdMatched(state.idx);
+        if (q.pairs.length > 0 && q.pairs.every(function (_, rIdx) { return ddMapCheck[rIdx] != null; })) {
+          state.revealed[state.idx] = true;
+          isRevealed = true;
+        }
+      } else if (q.multiple && !isRevealed && isAllCorrectPicked()) {
         state.revealed[state.idx] = true;
         isRevealed = true;
       }
@@ -218,9 +295,12 @@
       if (questions.every(function (_, qIdx) { return Boolean(state.revealed[qIdx]); })) {
         markStudyCompleted();
       }
-      var completed = isStudyCompleted();
 
       root.innerHTML = '';
+
+      var modeLabel = q.kind === 'drag_drop'
+        ? 'Drag & drop match'
+        : (q.multiple ? 'Select all that apply' : 'Single choice');
 
       /* Progress bar */
       var progWrap = document.createElement('div');
@@ -228,12 +308,12 @@
       progWrap.innerHTML =
         '<div class="study-progress-meta">' +
           '<span>Question <strong>' + (state.idx + 1) + '</strong> of <strong>' + questions.length + '</strong></span>' +
-          '<span class="study-progress-mode">' + (q.multiple ? 'Select all that apply' : 'Single choice') + '</span>' +
+          '<span class="study-progress-mode">' + modeLabel + '</span>' +
         '</div>' +
         '<div class="study-progress-track"><div class="study-progress-fill" style="width:' + pct + '%"></div></div>';
       root.appendChild(progWrap);
 
-      /* Question + Options */
+      /* Question + Options or Drag & Drop */
       var box = document.createElement('div');
       box.className = 'study-quiz-box';
 
@@ -242,63 +322,185 @@
       qEl.textContent = q.question;
       box.appendChild(qEl);
 
-      var optsEl = document.createElement('div');
-      optsEl.className = 'study-quiz-options';
-
-      q.options.forEach(function (opt, i) {
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        var isPicked = Boolean(pickMap[i]);
-        var isOptRevealed = isRevealed || (q.multiple && isPicked);
-        var classes = ['study-quiz-option'];
-        if (q.multiple) classes.push('is-multi');
-        if (isPicked) classes.push('is-picked');
-        if (isOptRevealed) {
-          classes.push(opt.is_correct ? 'is-correct' : 'is-wrong');
-        }
-        btn.className = classes.join(' ');
-        btn.disabled = isOptRevealed;
-
-        var markerHtml = q.multiple
-          ? (isPicked ? '<i class="fas fa-check"></i>' : '')
-          : escHtml(LETTERS[i] || String(i + 1));
-
-        var pickedBadge = (isOptRevealed && isPicked)
-          ? '<span class="study-opt-picked-tag">Selected</span>'
-          : '';
-
-        var explanationHtml = (isOptRevealed && opt.explanation)
-          ? '<div class="study-opt-explanation">' + escHtml(opt.explanation) + '</div>'
-          : '';
-
-        btn.innerHTML =
-          '<span class="study-opt-marker">' + markerHtml + '</span>' +
-          '<div class="study-opt-body">' +
-            '<div class="study-opt-text"><span>' + escHtml(opt.text) + '</span>' + pickedBadge + '</div>' +
-            explanationHtml +
-          '</div>';
-
-        btn.addEventListener('click', function () {
-          if (state.revealed[state.idx]) return;
-          if (q.multiple) {
-            if (pickMap[i]) return;
-            pickMap[i] = true;
-            if (isAllCorrectPicked()) {
-              state.revealed[state.idx] = true;
-            }
-            render();
-          } else {
-            state.picks[state.idx] = {};
-            state.picks[state.idx][i] = true;
-            state.revealed[state.idx] = true;
-            render();
-          }
+      if (q.kind === 'drag_drop') {
+        var pairs = q.pairs;
+        var chips = getDdShuffle(state.idx, pairs);
+        var matchedMap = getDdMatched(state.idx);
+        var usedChipIds = {};
+        Object.keys(matchedMap).forEach(function (rKey) {
+          usedChipIds[matchedMap[rKey]] = true;
         });
 
-        optsEl.appendChild(btn);
-      });
+        function tryPlaceChip(chipId, rowIdx) {
+          if (matchedMap[rowIdx] != null) return;
+          var chipObj = null;
+          for (var c = 0; c < chips.length; c++) {
+            if (chips[c].id === chipId) {
+              chipObj = chips[c];
+              break;
+            }
+          }
+          if (!chipObj || usedChipIds[chipObj.id]) return;
+          if (chipObj.answer === pairs[rowIdx].answer) {
+            matchedMap[rowIdx] = chipObj.id;
+            state.ddSelected = null;
+            render();
+          }
+          /* Incorrect drop: intentionally no reaction */
+        }
 
-      box.appendChild(optsEl);
+        var board = document.createElement('div');
+        board.className = 'study-dd-board';
+
+        var rowsCol = document.createElement('div');
+        rowsCol.className = 'study-dd-rows';
+
+        pairs.forEach(function (pair, rIdx) {
+          var rowEl = document.createElement('div');
+          var matchedChipId = matchedMap[rIdx];
+          var isMatched = matchedChipId != null;
+          rowEl.className = 'study-dd-row' + (isMatched ? ' is-match-correct' : '');
+
+          var promptEl = document.createElement('div');
+          promptEl.className = 'study-dd-prompt';
+          promptEl.textContent = pair.prompt;
+
+          var slotEl = document.createElement('div');
+          slotEl.className = 'study-dd-slot' + (isMatched ? ' is-match-correct' : '');
+          slotEl.setAttribute('data-row-idx', String(rIdx));
+
+          if (isMatched) {
+            slotEl.innerHTML = '<span class="study-dd-slot-answer">' + escHtml(pair.answer) + '</span>';
+          } else {
+            slotEl.innerHTML = '<span class="study-dd-slot-placeholder">Drop answer here</span>';
+
+            slotEl.addEventListener('dragover', function (e) {
+              e.preventDefault();
+              if (e.dataTransfer) e.dataTransfer.dropEffect = 'move';
+              slotEl.classList.add('is-drag-over');
+            });
+
+            slotEl.addEventListener('dragleave', function () {
+              slotEl.classList.remove('is-drag-over');
+            });
+
+            slotEl.addEventListener('drop', function (e) {
+              e.preventDefault();
+              slotEl.classList.remove('is-drag-over');
+              var rawId = e.dataTransfer ? e.dataTransfer.getData('text/plain') : '';
+              var chipId = parseInt(rawId, 10);
+              if (!isNaN(chipId)) {
+                tryPlaceChip(chipId, rIdx);
+              }
+            });
+
+            slotEl.addEventListener('click', function () {
+              if (state.ddSelected != null) {
+                tryPlaceChip(state.ddSelected, rIdx);
+              }
+            });
+          }
+
+          rowEl.appendChild(promptEl);
+          rowEl.appendChild(slotEl);
+          rowsCol.appendChild(rowEl);
+        });
+
+        var poolCol = document.createElement('div');
+        poolCol.className = 'study-dd-pool';
+
+        chips.forEach(function (chip) {
+          if (usedChipIds[chip.id]) return;
+          var chipEl = document.createElement('button');
+          chipEl.type = 'button';
+          chipEl.className = 'study-dd-chip' + (state.ddSelected === chip.id ? ' is-selected' : '');
+          chipEl.draggable = true;
+          chipEl.textContent = chip.answer;
+
+          chipEl.addEventListener('dragstart', function (e) {
+            state.ddSelected = chip.id;
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('text/plain', String(chip.id));
+            }
+            chipEl.classList.add('is-dragging');
+          });
+
+          chipEl.addEventListener('dragend', function () {
+            chipEl.classList.remove('is-dragging');
+          });
+
+          chipEl.addEventListener('click', function () {
+            state.ddSelected = (state.ddSelected === chip.id) ? null : chip.id;
+            render();
+          });
+
+          poolCol.appendChild(chipEl);
+        });
+
+        board.appendChild(rowsCol);
+        board.appendChild(poolCol);
+        box.appendChild(board);
+      } else {
+        var optsEl = document.createElement('div');
+        optsEl.className = 'study-quiz-options';
+
+        q.options.forEach(function (opt, i) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          var isPicked = Boolean(pickMap[i]);
+          var isOptRevealed = isRevealed || (q.multiple && isPicked);
+          var classes = ['study-quiz-option'];
+          if (q.multiple) classes.push('is-multi');
+          if (isPicked) classes.push('is-picked');
+          if (isOptRevealed) {
+            classes.push(opt.is_correct ? 'is-correct' : 'is-wrong');
+          }
+          btn.className = classes.join(' ');
+          btn.disabled = isOptRevealed;
+
+          var markerHtml = q.multiple
+            ? (isPicked ? '<i class="fas fa-check"></i>' : '')
+            : escHtml(LETTERS[i] || String(i + 1));
+
+          var pickedBadge = (isOptRevealed && isPicked)
+            ? '<span class="study-opt-picked-tag">Selected</span>'
+            : '';
+
+          var explanationHtml = (isOptRevealed && opt.explanation)
+            ? '<div class="study-opt-explanation">' + escHtml(opt.explanation) + '</div>'
+            : '';
+
+          btn.innerHTML =
+            '<span class="study-opt-marker">' + markerHtml + '</span>' +
+            '<div class="study-opt-body">' +
+              '<div class="study-opt-text"><span>' + escHtml(opt.text) + '</span>' + pickedBadge + '</div>' +
+              explanationHtml +
+            '</div>';
+
+          btn.addEventListener('click', function () {
+            if (state.revealed[state.idx]) return;
+            if (q.multiple) {
+              if (pickMap[i]) return;
+              pickMap[i] = true;
+              if (isAllCorrectPicked()) {
+                state.revealed[state.idx] = true;
+              }
+              render();
+            } else {
+              state.picks[state.idx] = {};
+              state.picks[state.idx][i] = true;
+              state.revealed[state.idx] = true;
+              render();
+            }
+          });
+
+          optsEl.appendChild(btn);
+        });
+
+        box.appendChild(optsEl);
+      }
+
       root.appendChild(box);
 
       /* Controls: Previous and Next (Next activates only after the complete answer is shown) */
@@ -313,6 +515,7 @@
       prevBtn.addEventListener('click', function () {
         if (state.idx > 0) {
           state.idx -= 1;
+          state.ddSelected = null;
           render();
         }
       });
@@ -326,6 +529,7 @@
       nextBtn.addEventListener('click', function () {
         if (state.idx < questions.length - 1) {
           state.idx += 1;
+          state.ddSelected = null;
           render();
         }
       });
