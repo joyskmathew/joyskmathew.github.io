@@ -629,11 +629,11 @@ nav[aria-label="Page Navigation"] .pagination {
   cursor: default;
 }
 
-/* Completed Reading Cards: subtle calm contrast + crisp READ pill (preserves theme colors & hover) */
+/* Completed Reading Cards: dimmed border & softer title while keeping full-color cover art */
 #post-list .card-wrapper.is-read-completed {
   background-color: var(--t-surface) !important;
   border-color: var(--t-border) !important;
-  opacity: 0.92;
+  opacity: 0.86;
   transition: border-color 0.22s ease, background-color 0.22s ease, opacity 0.22s ease, box-shadow 0.22s ease;
 }
 
@@ -645,34 +645,21 @@ nav[aria-label="Page Navigation"] .pagination {
 }
 
 #post-list .card-wrapper.is-read-completed .preview-img img {
-  filter: saturate(0.75);
-  opacity: 0.86;
-  transition: filter 0.22s ease, opacity 0.22s ease;
+  opacity: 0.9;
+  transition: opacity 0.22s ease;
 }
 
 #post-list .card-wrapper.is-read-completed:hover .preview-img img {
-  filter: saturate(0.95);
   opacity: 1;
 }
 
 #post-list .card-wrapper.is-read-completed .card-body .card-title {
-  opacity: 0.9;
+  color: var(--t-text) !important;
+  opacity: 0.78;
+  transition: color 0.22s ease, opacity 0.22s ease;
 }
 
-#post-list .card-wrapper.is-read-completed .card-body .card-title::after {
-  content: "✓";
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.25em;
-  height: 1.25em;
-  margin-left: 0.48rem;
-  border-radius: 50%;
-  font-size: 0.62em;
-  font-weight: 700;
-  line-height: 1;
-  vertical-align: 0.14em;
-  color: var(--t-accent);
-  background-color: var(--t-accent-soft);
-  border: 1px solid var(--t-accent-border);
+#post-list .card-wrapper.is-read-completed:hover .card-body .card-title {
+  color: var(--t-accent) !important;
+  opacity: 1;
 }
