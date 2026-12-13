@@ -92,4 +92,8 @@ questions:
     pairs:
       - prompt: fdf
         answer: zfdf
+      - prompt: fzdzd
+        answer: fdzfzdfdzfzdf
+      - prompt: zfdzfz
+        answer: zfzdfdzfdzfdzfdz
 ---
