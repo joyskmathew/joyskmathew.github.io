@@ -7,26 +7,17 @@
     var tabPanels = Array.prototype.slice.call(root.querySelectorAll('[data-tp-panel]'));
     var validTabs = tabButtons.map(function (btn) { return btn.getAttribute('data-tp-tab'); });
 
-    var winTitle = root.querySelector('.tp-win-title');
+    var activeCmdEl = root.querySelector('[data-tp-active-cmd]');
 
     function updateWindowCommand(tabBtn) {
       if (!tabBtn) return;
       var cmdText = tabBtn.getAttribute('data-tp-cmd') || 'whoami';
-      if (winTitle) {
+      if (activeCmdEl) {
         if (window.CyNj4xTypeCommand) {
-          window.CyNj4xTypeCommand(winTitle, cmdText, { prefix: '0xCyNj4X@CyberSec:~$ ', key: 'win:' + cmdText });
+          window.CyNj4xTypeCommand(activeCmdEl, cmdText, { key: 'tp:' + cmdText });
         } else {
-          winTitle.textContent = '0xCyNj4X@CyberSec:~$ ' + cmdText;
+          activeCmdEl.textContent = cmdText;
         }
-      }
-      var tabName = tabBtn.getAttribute('data-tp-tab');
-      if (tabName === 'overview' && window.CyNj4xTypeCommand) {
-        root.querySelectorAll('#tp-panel-overview .tp-cmd-line span:nth-child(2)').forEach(function (cmdSpan) {
-          var txt = (cmdSpan.getAttribute('data-tp-raw') || cmdSpan.textContent || '').trim();
-          if (!txt) return;
-          cmdSpan.setAttribute('data-tp-raw', txt);
-          window.CyNj4xTypeCommand(cmdSpan, txt, { key: 'ov:' + txt });
-        });
       }
     }
 

@@ -7,7 +7,11 @@
         <span class="tp-dot tp-dot-amber"></span>
         <span class="tp-dot tp-dot-green"></span>
       </div>
-      <div class="tp-win-title">0xCyNj4X@CyberSec:~$ whoami</div>
+      <div class="tp-win-title">
+        <i class="fas fa-terminal" aria-hidden="true"></i>
+        <span>TERMINAL</span>
+      </div>
+      <div class="tp-win-spacer" aria-hidden="true"></div>
     </header>
 
     <!-- Terminal Window Tab Bar (Strictly scoped per section) -->
@@ -55,6 +59,9 @@
 
     <!-- Terminal Body (Fixed viewport fit, per-tab isolation) -->
     <div class="tp-body">
+      <div class="tp-body-cmd" aria-live="polite">
+        <span class="tp-prompt-user">0xCyNj4X@CyberSec</span><span class="tp-prompt-sep">:</span><span class="tp-prompt-path">~</span><span class="tp-prompt-dollar">$</span><span class="tp-body-cmd-text" data-tp-active-cmd>whoami</span><span class="tp-body-cursor" aria-hidden="true"></span>
+      </div>
       <!-- TAB 01: OVERVIEW -->
       <section id="tp-panel-overview" class="tp-panel is-active" role="tabpanel" aria-labelledby="tp-tab-overview" data-tp-panel="overview">
         <div class="tp-overview-layout">
