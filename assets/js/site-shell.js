@@ -161,14 +161,30 @@
       mainWrap.classList.add('is-grid-active');
     }
 
-    mainWrap.addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'touch') return;
-      lastClientX = e.clientX;
-      lastClientY = e.clientY;
+    function onMove(clientX, clientY) {
+      if (typeof clientX !== 'number' || typeof clientY !== 'number') return;
+      var rect = mainWrap.getBoundingClientRect();
+      if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
+        lastClientX = null;
+        lastClientY = null;
+        mainWrap.classList.remove('is-grid-active');
+        return;
+      }
+      lastClientX = clientX;
+      lastClientY = clientY;
       if (!rafId) rafId = window.requestAnimationFrame(applyPoint);
+    }
+
+    document.addEventListener('mousemove', function (e) {
+      onMove(e.clientX, e.clientY);
     }, { passive: true });
 
-    mainWrap.addEventListener('pointerleave', function () {
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      onMove(e.clientX, e.clientY);
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', function () {
       lastClientX = null;
       lastClientY = null;
       mainWrap.classList.remove('is-grid-active');

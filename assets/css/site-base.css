@@ -237,16 +237,16 @@ html[data-mode="light"] #avatar {
   opacity: 0;
   transition: opacity 0.28s ease;
   -webkit-mask-image: radial-gradient(
-    220px circle at var(--gx, -999px) var(--gy, -999px),
+    260px circle at var(--gx, -999px) var(--gy, -999px),
     rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.45) 45%,
-    transparent 78%
+    rgba(0, 0, 0, 0.55) 48%,
+    transparent 80%
   );
   mask-image: radial-gradient(
-    220px circle at var(--gx, -999px) var(--gy, -999px),
+    260px circle at var(--gx, -999px) var(--gy, -999px),
     rgba(0, 0, 0, 1) 0%,
-    rgba(0, 0, 0, 0.45) 45%,
-    transparent 78%
+    rgba(0, 0, 0, 0.55) 48%,
+    transparent 80%
   );
 }
 
