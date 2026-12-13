@@ -44,11 +44,6 @@ content:
           max: 2
           values:
             - Testing 10
-            - Testing 11
-            - Testing 12
-            - Testing 2
-            - Testing 20
-            - Testing 7
             - Testing 8
             - Testing 9
 
@@ -168,11 +163,6 @@ content:
           max: 2
           values:
             - Testing 10
-            - Testing 11
-            - Testing 12
-            - Testing 2
-            - Testing 20
-            - Testing 7
             - Testing 8
             - Testing 9
 
@@ -326,11 +316,6 @@ content:
           max: 2
           values:
             - Testing 10
-            - Testing 11
-            - Testing 12
-            - Testing 2
-            - Testing 20
-            - Testing 7
             - Testing 8
             - Testing 9
 
