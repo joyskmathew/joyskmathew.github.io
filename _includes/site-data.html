@@ -1,9 +1,11 @@
 {% assign all_study_items = site.posts | concat: site.flashcards | concat: site.quizzes %}
+{% assign about_tab = site.tabs | where: 'url', '/about/' | first %}
 <script type="application/json" id="sidebar-categories-data">
 {
   "total": {{ all_study_items.size }},
   "homeUrl": {{ '/' | relative_url | jsonify }},
   "aboutUrl": {{ '/about/' | relative_url | jsonify }},
+  "aboutHidden": {% if about_tab.under_construction %}true{% else %}false{% endif %},
   "categories": [
     {% for cat in site.categories %}
       {% assign cat_name = cat[0] %}

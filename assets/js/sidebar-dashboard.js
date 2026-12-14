@@ -1082,7 +1082,7 @@
       }
 
       var bottom = document.querySelector('#sidebar .sidebar-bottom');
-      if (bottom && !document.getElementById('sidebar-whoami')) {
+      if (bottom && !data.aboutHidden && !document.getElementById('sidebar-whoami')) {
         var whoami = document.createElement('a');
         whoami.id = 'sidebar-whoami';
         whoami.href = data.aboutUrl || '/about/';
