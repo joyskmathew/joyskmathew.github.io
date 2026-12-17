@@ -424,8 +424,9 @@
   padding-top: 0.52rem !important;
   padding-bottom: 0.52rem !important;
   background-color: var(--t-topbar-bg) !important;
-  border-bottom: 1px solid var(--t-topbar-border) !important;
-  box-shadow: var(--t-topbar-shadow) !important;
+  background-image: var(--t-topbar-gradient, none) !important;
+  border-bottom: 2px dotted var(--t-accent-border) !important;
+  box-shadow: var(--t-btt-shadow) !important;
   z-index: 1030 !important;
   transform: none !important;
   filter: none !important;
