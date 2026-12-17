@@ -157,7 +157,11 @@
         'article:not(.card-wrapper):not(.study-article) .content h6:not([data-toc-skip])'
       ].join(', ');
 
-      headings = Array.prototype.slice.call(document.querySelectorAll(selector));
+      if (document.querySelector('.kp-panic-screen')) {
+        headings = [];
+      } else {
+        headings = Array.prototype.slice.call(document.querySelectorAll(selector));
+      }
       renameTocTitle();
 
       var staleInline = document.getElementById('post-inline-toc');
