@@ -268,8 +268,9 @@ article header .preview-img img {
 
 article header .preview-img:hover,
 article header .preview-img:active {
-  border-color: var(--t-accent-border) !important;
+  border: 1.5px solid var(--t-accent-border) !important;
   box-shadow: var(--t-img-shadow) !important;
+  transform: none !important;
 }
 
 article header .preview-img:hover img,
@@ -853,8 +854,8 @@ a:hover,
   color: var(--t-accent) !important;
 }
 
-.post-meta a:hover,
-.post-meta a:active,
+.post-meta a:not(.preview-img):not(.img-link):hover,
+.post-meta a:not(.preview-img):not(.img-link):active,
 .post-meta a:not([class]):hover,
 .post-meta a:not([class]):active,
 #breadcrumb a:hover {
