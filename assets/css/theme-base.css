@@ -2,12 +2,12 @@
 :root,
 html[data-mode="dark"],
 html[data-bs-theme="dark"] {
-  --t-bg: #0d1512;
-  --t-bg-transparent: rgba(13, 21, 18, 0);
-  --t-bg-fade: rgba(13, 21, 18, 0.84);
-  --t-sidebar-bg: #121c19;
+  --t-bg: #0a0d0c;
+  --t-bg-transparent: rgba(10, 13, 12, 0);
+  --t-bg-fade: rgba(10, 13, 12, 0.84);
+  --t-sidebar-bg: #0d1210;
   --t-sidebar-border: #18231e;
-  --t-topbar-bg: #17221f;
+  --t-topbar-bg: #0d1210;
   --t-topbar-border: #18231e;
   --t-topbar-control-bg: #090d0b;
   --t-topbar-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
@@ -92,12 +92,12 @@ html[data-bs-theme="dark"] {
 /* Light Terminal Theme Variables (OS System Light Mode before manual toggle) */
 @media (prefers-color-scheme: light) {
   html:not([data-mode="dark"]):not([data-bs-theme="dark"]) {
-    --t-bg: #f7faf8;
-    --t-bg-transparent: rgba(247, 250, 248, 0);
-    --t-bg-fade: rgba(247, 250, 248, 0.86);
-    --t-sidebar-bg: #e9f1ec;
+    --t-bg: #f6f8f7;
+    --t-bg-transparent: rgba(246, 248, 247, 0);
+    --t-bg-fade: rgba(246, 248, 247, 0.86);
+    --t-sidebar-bg: #edf2ef;
     --t-sidebar-border: #d1ddd6;
-    --t-topbar-bg: #e2ece6;
+    --t-topbar-bg: #e6eee9;
     --t-topbar-border: #c5d6cc;
     --t-topbar-control-bg: #ffffff;
     --t-topbar-shadow: 0 4px 14px rgba(15, 23, 20, 0.08);
@@ -165,12 +165,12 @@ html[data-bs-theme="dark"] {
 /* Light Terminal Theme Variables (Explicit Light Toggle) */
 html[data-mode="light"],
 html[data-bs-theme="light"] {
-  --t-bg: #f7faf8;
-  --t-bg-transparent: rgba(247, 250, 248, 0);
-  --t-bg-fade: rgba(247, 250, 248, 0.86);
-  --t-sidebar-bg: #e9f1ec;
+  --t-bg: #f6f8f7;
+  --t-bg-transparent: rgba(246, 248, 247, 0);
+  --t-bg-fade: rgba(246, 248, 247, 0.86);
+  --t-sidebar-bg: #edf2ef;
   --t-sidebar-border: #d1ddd6;
-  --t-topbar-bg: #e2ece6;
+  --t-topbar-bg: #e6eee9;
   --t-topbar-border: #c5d6cc;
   --t-topbar-control-bg: #ffffff;
   --t-topbar-shadow: 0 4px 14px rgba(15, 23, 20, 0.08);
