@@ -6,6 +6,8 @@ new_categories:
 new_tags:
   - Internships
   - CTFs
+image:
+  path: /assets/img/posts/Screenshot_20261217_112347.jpg
 pin: false
 math: false
 mermaid: false
