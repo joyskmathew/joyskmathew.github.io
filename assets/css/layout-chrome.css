@@ -5,8 +5,8 @@
     radial-gradient(280px circle at 50% 80px, var(--t-sidebar-radial, var(--t-accent-soft)), transparent 74%),
     var(--t-sidebar-vignette, none) !important;
   background-size: 100% 100% !important;
-  border-right: 1px dotted var(--t-control-border) !important;
-  box-shadow: var(--t-btt-shadow) !important;
+  border-right: 1px dotted var(--t-sidebar-border) !important;
+  box-shadow: var(--t-topbar-shadow) !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
@@ -31,13 +31,13 @@
   margin-right: auto !important;
   margin-bottom: 0.15rem !important;
   text-decoration: none !important;
-  box-shadow: 0 0 0 2px var(--t-accent-border), 0 0 18px var(--t-accent-glow), var(--t-btt-shadow) !important;
+  box-shadow: 0 0 0 1px var(--t-sidebar-border), 0 4px 12px rgba(0, 0, 0, 0.28) !important;
   transition: transform 0.2s ease, box-shadow 0.2s ease !important;
 }
 
 #sidebar #avatar:hover {
   transform: translateY(-1px);
-  box-shadow: 0 0 0 2px var(--t-accent), 0 0 24px var(--t-accent-glow), var(--t-btt-shadow) !important;
+  box-shadow: 0 0 0 1.5px var(--t-accent-border), 0 0 14px var(--t-accent-glow) !important;
 }
 
 #sidebar .site-title,
@@ -425,8 +425,8 @@
   padding-bottom: 0.52rem !important;
   background-color: var(--t-topbar-bg) !important;
   background-image: var(--t-topbar-gradient, none) !important;
-  border-bottom: 1px dotted var(--t-control-border) !important;
-  box-shadow: var(--t-btt-shadow) !important;
+  border-bottom: 1px dotted var(--t-topbar-border) !important;
+  box-shadow: var(--t-topbar-shadow) !important;
   z-index: 1030 !important;
   transform: none !important;
   filter: none !important;
