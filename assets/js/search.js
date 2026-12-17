@@ -436,12 +436,12 @@
           asciiEl.className = 'kp-ascii';
           asciiEl.setAttribute('aria-hidden', 'true');
           asciiEl.textContent = [
-            ' _   _       ___       _   _  ',
-            '| | | |     / _ \\     | | | | ',
-            '| |_| |    | | | |    | |_| | ',
-            '|___  |    | | | |    |___  | ',
-            '    | |    | |_| |        | | ',
-            '    |_|     \\___/         |_| '
+            '    _         ___        _    ',
+            '   /|        / _ \\      /|    ',
+            '  / |       | | | |    / |    ',
+            ' /__|__     | | | |   /__|__  ',
+            '    | |     | |_| |      | |  ',
+            '    |_|      \\___/       |_|  '
           ].join('\n');
 
           var titleEl = document.createElement('div');
