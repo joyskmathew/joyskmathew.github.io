@@ -509,10 +509,12 @@ article header p.post-desc {
     padding: 0 !important;
     margin: 0 !important;
     flex-shrink: 0 !important;
+    background-color: var(--t-topbar-control-bg) !important;
+    border: 1px solid var(--t-border) !important;
     border-radius: 6px !important;
     color: var(--t-text-strong) !important;
     text-decoration: none !important;
-    transition: color 0.15s ease, background-color 0.15s ease;
+    transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.14s ease;
   }
 
   #sidebar-trigger:hover,
@@ -520,7 +522,8 @@ article header p.post-desc {
   #search-trigger:hover,
   #search-trigger:active {
     color: var(--t-accent) !important;
-    background-color: var(--t-accent-soft) !important;
+    border-color: var(--t-accent) !important;
+    background-color: var(--t-surface-hover) !important;
   }
 
   #topbar #search-trigger:not(.d-none) {
