@@ -188,11 +188,6 @@ content:
         label: Summary
         type: text
 
-      - name: duration
-        label: Duration
-        type: string
-        default: "5 mins"
-
       - name: lab_url
         label: Lab Link (Optional)
         type: string
@@ -339,11 +334,6 @@ content:
       - name: description
         label: Summary
         type: text
-
-      - name: duration
-        label: Duration
-        type: string
-        default: "5 mins"
 
       - name: lab_url
         label: Lab Link (Optional)
