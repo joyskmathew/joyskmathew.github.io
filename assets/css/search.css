@@ -327,6 +327,7 @@ body.has-search-pagination #search-result-wrapper {
 }
 
 .term-search-note-card {
+  position: relative !important;
   width: 100% !important;
   max-width: 100% !important;
   margin: 0 !important;
@@ -339,8 +340,26 @@ body.has-search-pagination #search-result-wrapper {
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease !important;
 }
 
+.term-search-note-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), var(--t-card-spotlight), transparent 65%);
+  transition: opacity 0.28s ease;
+}
+
+.term-search-note-card:hover::before,
+.term-search-note-card:active::before,
+.term-search-note-card.is-touch-active::before {
+  opacity: 1;
+}
+
 .term-search-note-card:hover,
-.term-search-note-card:active {
+.term-search-note-card:active,
+.term-search-note-card.is-touch-active {
   border-color: var(--t-accent) !important;
   background-color: var(--t-surface-hover) !important;
   transform: translateY(-2px);

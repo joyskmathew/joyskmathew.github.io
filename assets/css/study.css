@@ -147,6 +147,7 @@
 }
 
 .study-flashcard:hover .study-flashcard-face,
+.study-flashcard:active .study-flashcard-face,
 .study-flashcard:focus-visible .study-flashcard-face {
   border-color: var(--t-accent-border);
   box-shadow: var(--t-btn-3d-hover), 0 0 16px var(--t-accent-glow);

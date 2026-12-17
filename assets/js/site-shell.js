@@ -195,6 +195,30 @@
       onMove(e.clientX, e.clientY);
     }, { passive: true });
 
+    var touchGridTimer = 0;
+    function onTouchGrid(clientX, clientY) {
+      if (typeof clientX !== 'number' || typeof clientY !== 'number') return;
+      if (touchGridTimer) clearTimeout(touchGridTimer);
+      lastClientX = clientX;
+      lastClientY = clientY;
+      if (!rafId) rafId = window.requestAnimationFrame(applyPoint);
+      touchGridTimer = setTimeout(function () {
+        lastClientX = null;
+        lastClientY = null;
+        mainWrap.classList.remove('is-grid-active');
+      }, 900);
+    }
+
+    document.addEventListener('touchstart', function (e) {
+      var pt = e.touches && e.touches[0];
+      if (pt) onTouchGrid(pt.clientX, pt.clientY);
+    }, { passive: true });
+
+    document.addEventListener('touchmove', function (e) {
+      var pt = e.touches && e.touches[0];
+      if (pt) onTouchGrid(pt.clientX, pt.clientY);
+    }, { passive: true });
+
     document.addEventListener('mouseleave', function () {
       lastClientX = null;
       lastClientY = null;

@@ -1165,6 +1165,64 @@
       var pt = e.touches && e.touches[0];
       if (pt) updateTargetTorch(e.target, pt.clientX, pt.clientY, true);
     }, { passive: true });
+
+    var torchMoveRaf = 0;
+    var lastTorchPt = null;
+    document.addEventListener('touchmove', function (e) {
+      var pt = e.touches && e.touches[0];
+      if (!pt) return;
+      lastTorchPt = { target: e.target, x: pt.clientX, y: pt.clientY };
+      if (!torchMoveRaf) {
+        torchMoveRaf = window.requestAnimationFrame(function () {
+          torchMoveRaf = 0;
+          if (!lastTorchPt) return;
+          updateTargetTorch(lastTorchPt.target, lastTorchPt.x, lastTorchPt.y, true);
+        });
+      }
+    }, { passive: true });
+
+    /* Trigger brief spotlight pulse on mobile when post/search elements scroll into view */
+    var isTouchMobile = (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse), (max-width: 849.98px)').matches) ||
+      'ontouchstart' in window || (navigator.maxTouchPoints || 0) > 0;
+    if (isTouchMobile && 'IntersectionObserver' in window) {
+      var sweepSel = [
+        '.term-search-note-card',
+        '.term-callout-block',
+        '.term-spoiler-block',
+        'article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge',
+        'article:not(.card-wrapper) .content figure.highlight',
+        'article:not(.card-wrapper) .content .table-wrapper'
+      ].join(', ');
+      var elemObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          var el = entry.target;
+          if (!entry.isIntersecting || el.getAttribute('data-mobile-swept')) return;
+          el.setAttribute('data-mobile-swept', '1');
+          var rect = el.getBoundingClientRect();
+          el.style.setProperty('--mx', Math.round(rect.width * 0.5) + 'px');
+          el.style.setProperty('--my', Math.round(rect.height * 0.5) + 'px');
+          el.classList.add('is-touch-active');
+          setTimeout(function () {
+            el.classList.remove('is-touch-active');
+          }, 950);
+        });
+      }, { threshold: 0.22 });
+
+      function observeSweepables() {
+        document.querySelectorAll(sweepSel).forEach(function (el) {
+          if (!el.getAttribute('data-mobile-sweep-obs')) {
+            el.setAttribute('data-mobile-sweep-obs', '1');
+            elemObserver.observe(el);
+          }
+        });
+      }
+      if (document.readyState !== 'loading') observeSweepables();
+      else document.addEventListener('DOMContentLoaded', observeSweepables);
+      if ('MutationObserver' in window) {
+        var mo = new MutationObserver(observeSweepables);
+        mo.observe(document.documentElement, { childList: true, subtree: true });
+      }
+    }
   }
 
   bindGlobalTorchSpotlight();
