@@ -7,6 +7,8 @@ html[data-bs-theme="dark"] {
   --t-bg-fade: rgba(10, 13, 12, 0.84);
   --t-sidebar-bg: #0d1210;
   --t-sidebar-border: #18231e;
+  --t-sidebar-radial: rgba(74, 222, 128, 0.08);
+  --t-sidebar-vignette: linear-gradient(180deg, rgba(74, 222, 128, 0.03) 0%, transparent 40%, rgba(0, 0, 0, 0.14) 100%);
   --t-topbar-bg: #0d1210;
   --t-topbar-border: #18231e;
   --t-topbar-control-bg: #090d0b;
@@ -98,6 +100,8 @@ html[data-bs-theme="dark"] {
     --t-bg-fade: rgba(246, 248, 247, 0.86);
     --t-sidebar-bg: #edf2ef;
     --t-sidebar-border: #d1ddd6;
+    --t-sidebar-radial: rgba(21, 128, 61, 0.07);
+    --t-sidebar-vignette: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, transparent 45%, rgba(21, 128, 61, 0.05) 100%);
     --t-topbar-bg: #e6eee9;
     --t-topbar-border: #c5d6cc;
     --t-topbar-control-bg: #ffffff;
@@ -172,6 +176,8 @@ html[data-bs-theme="light"] {
   --t-bg-fade: rgba(246, 248, 247, 0.86);
   --t-sidebar-bg: #edf2ef;
   --t-sidebar-border: #d1ddd6;
+  --t-sidebar-radial: rgba(21, 128, 61, 0.07);
+  --t-sidebar-vignette: linear-gradient(180deg, rgba(255, 255, 255, 0.55) 0%, transparent 45%, rgba(21, 128, 61, 0.05) 100%);
   --t-topbar-bg: #e6eee9;
   --t-topbar-border: #c5d6cc;
   --t-topbar-control-bg: #ffffff;

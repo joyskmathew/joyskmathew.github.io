@@ -2,8 +2,8 @@
 #sidebar {
   background-color: var(--t-sidebar-bg) !important;
   background-image:
-    radial-gradient(280px circle at 50% 80px, var(--t-accent-soft), transparent 74%),
-    linear-gradient(180deg, rgba(74, 222, 128, 0.03) 0%, transparent 40%, rgba(0, 0, 0, 0.14) 100%) !important;
+    radial-gradient(280px circle at 50% 80px, var(--t-sidebar-radial, var(--t-accent-soft)), transparent 74%),
+    var(--t-sidebar-vignette, none) !important;
   background-size: 100% 100% !important;
   border-right: 1px solid var(--t-control-border, var(--t-sidebar-border)) !important;
   box-shadow: 4px 0 22px rgba(0, 0, 0, 0.22) !important;
