@@ -57,6 +57,7 @@ content:
         options:
           multiple: true
           values:
+            - CTFs
             - Internships
 
       - name: new_tags
@@ -174,6 +175,7 @@ content:
         options:
           multiple: true
           values:
+            - CTFs
             - Internships
 
       - name: new_tags
@@ -325,6 +327,7 @@ content:
         options:
           multiple: true
           values:
+            - CTFs
             - Internships
 
       - name: new_tags
