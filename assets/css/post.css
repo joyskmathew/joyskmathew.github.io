@@ -1207,7 +1207,7 @@ article:not(.card-wrapper) .content > :last-child {
     background-color: var(--t-accent-soft) !important;
     color: var(--t-accent) !important;
     border-color: var(--t-accent-border) !important;
-    box-shadow: none !important;
+    box-shadow: var(--t-pill-3d-hover) !important;
   }
 
   #toc-popup-content .custom-toc-link.custom-toc-active {
@@ -1215,7 +1215,7 @@ article:not(.card-wrapper) .content > :last-child {
     color: var(--t-accent) !important;
     font-weight: 600 !important;
     border: 1px solid var(--t-accent-border) !important;
-    box-shadow: none !important;
+    box-shadow: var(--t-pill-3d) !important;
   }
 }
 
@@ -1415,10 +1415,18 @@ body.toc-popup-open #sidebar {
   flex-direction: column;
   align-items: flex-end;
   gap: 10px;
-  padding: 20px 14px 20px 24px;
-  background: transparent;
-  border: none;
+  padding: 14px 12px;
+  background: var(--t-surface);
+  border: 1px solid var(--t-control-border);
+  border-radius: 8px;
+  box-shadow: var(--t-btt-shadow);
   cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.14s ease;
+}
+
+.toc-minimap:hover {
+  border-color: var(--t-accent);
+  box-shadow: var(--t-btt-hover-shadow);
 }
 
 .toc-minimap-bar {
@@ -1445,7 +1453,7 @@ body.toc-popup-open #sidebar {
     border: 1.5px solid var(--t-accent-border);
     border-right: none;
     border-radius: 8px 0 0 8px;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 12px var(--t-accent-glow);
+    box-shadow: var(--t-btt-shadow);
   }
 }
 
