@@ -36,7 +36,7 @@
   border: 1px solid var(--t-border) !important;
   border-radius: 6px !important;
   background-color: var(--t-topbar-control-bg) !important;
-  box-shadow: none !important;
+  box-shadow: var(--t-btn-3d) !important;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, width 0.22s ease, background-color 0.2s ease;
 }
 
@@ -73,12 +73,13 @@
 
 #topbar search:hover {
   border-color: var(--t-accent-border) !important;
+  box-shadow: var(--t-btn-3d-hover) !important;
 }
 
 #topbar search:focus-within,
 #topbar search.has-query {
   border-color: var(--t-accent) !important;
-  box-shadow: 0 0 0 3px var(--t-accent-soft), 0 0 14px var(--t-accent-glow) !important;
+  box-shadow: var(--t-btn-3d-hover), 0 0 0 3px var(--t-accent-soft) !important;
   background-color: var(--t-topbar-control-bg) !important;
 }
 
@@ -333,6 +334,7 @@ body.has-search-pagination #search-result-wrapper {
   background-color: var(--t-surface) !important;
   border: 1.5px solid var(--t-card-border) !important;
   border-radius: 8px !important;
+  box-shadow: var(--t-btn-3d) !important;
   overflow: hidden !important;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease !important;
 }

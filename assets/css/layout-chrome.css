@@ -137,6 +137,7 @@
   background-color: var(--t-surface);
   border: 2px dotted var(--t-accent-border);
   border-radius: 8px;
+  box-shadow: var(--t-btn-3d);
   overflow: hidden;
 }
 
