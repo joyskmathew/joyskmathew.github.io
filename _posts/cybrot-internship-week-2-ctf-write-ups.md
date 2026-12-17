@@ -7,7 +7,7 @@ new_tags:
   - Internships
   - CTFs
 image:
-  path: /assets/img/posts/Screenshot_20261217_113425.jpg
+  path: /assets/img/posts/[Cybrot_Internship]_Week_2_CTF_Write-Ups/Screenshot_20261217_113425.jpg
 pin: false
 math: false
 mermaid: false
