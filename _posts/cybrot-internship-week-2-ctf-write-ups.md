@@ -1,0 +1,17 @@
+---
+title: "[Cybrot Internship] Week 2 CTF Write-Ups"
+date: 2026-12-17 11:16:00
+new_categories:
+  - Cybrot
+new_tags:
+  - Internships
+  - CTFs
+image:
+  path: /assets/img/posts/Screenshot_20261217_113425.jpg
+pin: false
+math: false
+mermaid: false
+categories: []
+tags: []
+---
+/
