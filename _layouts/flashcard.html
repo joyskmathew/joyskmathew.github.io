@@ -47,16 +47,18 @@ layout: default
         Posted
         <time data-ts="{{ page.date | date: '%s' }}" data-df="ll" data-bs-toggle="tooltip" data-bs-placement="bottom">{{ page.date | date: "%b %-d, %Y" }}</time>
       </span>
+      {% assign updated_date = page.date %}
       {% if page.last_modified_at %}
         {% assign mod_ts = page.last_modified_at | date: '%s' | plus: 0 %}
         {% assign pub_ts = page.date | date: '%s' | plus: 0 %}
         {% if mod_ts > pub_ts %}
-          <span>
-            Updated
-            <time data-ts="{{ page.last_modified_at | date: '%s' }}" data-df="ll" data-bs-toggle="tooltip" data-bs-placement="bottom">{{ page.last_modified_at | date: "%b %-d, %Y" }}</time>
-          </span>
+          {% assign updated_date = page.last_modified_at %}
         {% endif %}
       {% endif %}
+      <span>
+        Updated
+        <time data-ts="{{ updated_date | date: '%s' }}" data-df="ll" data-bs-toggle="tooltip" data-bs-placement="bottom">{{ updated_date | date: "%b %-d, %Y" }}</time>
+      </span>
 
       {% assign img_src = page.image.path | default: page.image %}
       {% if img_src %}
