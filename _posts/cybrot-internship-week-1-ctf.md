@@ -5,9 +5,11 @@ new_categories:
   - Internships
 new_tags:
   - Internships
+  - CTFs
 pin: false
 math: false
 mermaid: false
 categories: []
 tags: []
 ---
+/
