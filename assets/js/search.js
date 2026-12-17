@@ -455,7 +455,7 @@
 
           var subEl = document.createElement('p');
           subEl.className = 'kp-subtitle';
-          subEl.textContent = '0 matching entries in ~/write-ups/ index.';
+          subEl.textContent = '0 matches across write-ups, flashcards, quizzes, categories, and tags.';
 
           var actionsEl = document.createElement('div');
           actionsEl.className = 'kp-actions';
