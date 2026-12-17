@@ -149,7 +149,6 @@
       return window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse), (max-width: 849.98px)').matches;
     }
 
-    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var lastClientX = null;
     var lastClientY = null;
     var rafId = 0;
@@ -168,7 +167,7 @@
 
     function runMobileSweep(ts) {
       mobileSweepRaf = 0;
-      if (reducedMotion || !isMobileOrTouch()) return;
+      if (!isMobileOrTouch()) return;
       var vw = window.innerWidth || document.documentElement.clientWidth || 360;
       var vh = window.innerHeight || document.documentElement.clientHeight || 640;
       var t = (ts || performance.now()) * 0.0008;
@@ -181,7 +180,7 @@
       mobileSweepRaf = window.requestAnimationFrame(runMobileSweep);
     }
 
-    if (isMobileOrTouch() && !reducedMotion) {
+    if (isMobileOrTouch()) {
       mobileSweepRaf = window.requestAnimationFrame(runMobileSweep);
     }
 
@@ -217,7 +216,7 @@
     });
 
     window.addEventListener('resize', function () {
-      if (isMobileOrTouch() && !reducedMotion && !mobileSweepRaf) {
+      if (isMobileOrTouch() && !mobileSweepRaf) {
         mobileSweepRaf = window.requestAnimationFrame(runMobileSweep);
       }
     }, { passive: true });

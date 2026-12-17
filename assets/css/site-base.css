@@ -262,12 +262,6 @@ html[data-mode="light"] #avatar {
   opacity: 1;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  #main-wrapper::after {
-    opacity: 0 !important;
-  }
-}
-
 #main-wrapper > * {
   position: relative;
   z-index: 2;

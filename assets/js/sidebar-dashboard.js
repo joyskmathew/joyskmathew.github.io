@@ -1188,8 +1188,7 @@
     /* Automatic torch spotlight sweep on mobile (like card shimmer) when elements scroll into view */
     var isTouchMobile = (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse), (max-width: 849.98px)').matches) ||
       'ontouchstart' in window || (navigator.maxTouchPoints || 0) > 0;
-    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (isTouchMobile && !reducedMotion && 'IntersectionObserver' in window) {
+    if (isTouchMobile && 'IntersectionObserver' in window) {
       var sweepSel = [
         '#post-list .card-wrapper',
         '.term-search-note-card',
@@ -1247,7 +1246,7 @@
             return;
           }
           runAutoTorchSweep(el);
-          sweepLoops.set(el, setTimeout(tick, 4200));
+          sweepLoops.set(el, setTimeout(tick, 3200));
         }, initialDelay);
         sweepLoops.set(el, timer);
       }
@@ -1268,7 +1267,7 @@
           var el = entry.target;
           if (entry.isIntersecting) {
             visibleSet.add(el);
-            var delay = 250 + (initialIdx % 4) * 450;
+            var delay = 150 + (initialIdx % 4) * 350;
             initialIdx++;
             scheduleTorchLoop(el, delay);
           } else {
