@@ -211,6 +211,9 @@ html[data-mode="light"] #avatar {
 #main-wrapper {
   position: relative;
   flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
   min-height: 100vh;
   min-height: 100dvh;
   margin-left: 0;
@@ -270,12 +273,16 @@ html[data-mode="light"] #avatar {
 @media (min-width: 850px) {
   #main-wrapper {
     margin-left: 260px;
+    width: calc(100% - 260px);
+    max-width: calc(100% - 260px);
   }
 }
 
 @media (min-width: 1650px) {
   #main-wrapper {
     margin-left: 300px;
+    width: calc(100% - 300px);
+    max-width: calc(100% - 300px);
   }
 }
 

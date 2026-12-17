@@ -169,6 +169,8 @@ article:not(.card-wrapper) .content h4,
 article:not(.card-wrapper) .content h5,
 article:not(.card-wrapper) .content h6 {
   color: var(--t-accent) !important;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 article:not(.card-wrapper) .content h1,
