@@ -204,31 +204,36 @@
         var radius = 250;
 
         var rect = mainWrap.getBoundingClientRect();
-        var step = 22;
+        var step = 26;
         var ox = ((rect.left % step) + step) % step;
         var oy = ((rect.top % step) + step) % step;
 
         var isLight = document.documentElement.getAttribute('data-mode') === 'light' ||
           document.documentElement.getAttribute('data-bs-theme') === 'light';
         var glowColor = (window.getComputedStyle(document.documentElement).getPropertyValue('--t-grid-glow') || '').trim() ||
-          (isLight ? 'rgba(21, 128, 61, 0.72)' : 'rgba(74, 222, 128, 0.68)');
+          (isLight ? 'rgba(21, 128, 61, 0.34)' : 'rgba(74, 222, 128, 0.42)');
 
         mobileCtx.save();
-        mobileCtx.fillStyle = glowColor;
-
-        var startX = Math.floor((cx - radius - ox) / step) * step + ox + step * 0.5;
-        var startY = Math.floor((cy - radius - oy) / step) * step + oy + step * 0.5;
-        var endX = cx + radius;
-        var endY = cy + radius;
-
         mobileCtx.beginPath();
+        mobileCtx.strokeStyle = glowColor;
+        mobileCtx.lineWidth = 1;
+
+        var startX = Math.floor((cx - radius - ox) / step) * step + ox;
+        var endX = cx + radius;
         for (var gx = startX; gx <= endX; gx += step) {
-          for (var gy = startY; gy <= endY; gy += step) {
-            mobileCtx.moveTo(gx + 1.5, gy);
-            mobileCtx.arc(gx, gy, 1.5, 0, Math.PI * 2);
-          }
+          var px = Math.floor(gx) + 0.5;
+          mobileCtx.moveTo(px, Math.max(0, cy - radius));
+          mobileCtx.lineTo(px, Math.min(vh, cy + radius));
         }
-        mobileCtx.fill();
+
+        var startY = Math.floor((cy - radius - oy) / step) * step + oy;
+        var endY = cy + radius;
+        for (var gy = startY; gy <= endY; gy += step) {
+          var py = Math.floor(gy) + 0.5;
+          mobileCtx.moveTo(Math.max(0, cx - radius), py);
+          mobileCtx.lineTo(Math.min(vw, cx + radius), py);
+        }
+        mobileCtx.stroke();
 
         mobileCtx.globalCompositeOperation = 'destination-in';
         var grad = mobileCtx.createRadialGradient(cx, cy, 0, cx, cy, radius);
