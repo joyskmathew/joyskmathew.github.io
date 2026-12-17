@@ -455,7 +455,7 @@
 
           var subEl = document.createElement('p');
           subEl.className = 'kp-subtitle';
-          subEl.textContent = '0 matches across write-ups, flashcards, quizzes, categories, and tags.';
+          subEl.textContent = '0 matches in ~/write-ups/, ~/flashcards/, ~/quizzes/, ~/categories/, ~/tags/';
 
           var actionsEl = document.createElement('div');
           actionsEl.className = 'kp-actions';
