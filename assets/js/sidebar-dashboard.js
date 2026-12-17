@@ -1173,20 +1173,27 @@
       ].join(', ');
 
       var sweepRafs = new WeakMap();
+      var sweepLoops = new WeakMap();
+      var visibleSet = new Set();
+
       function runAutoTorchSweep(el) {
         var prevRaf = sweepRafs.get(el);
         if (prevRaf) cancelAnimationFrame(prevRaf);
-        var duration = 1150;
+        var duration = 1450;
         var start = performance.now();
         el.classList.add('is-touch-active');
 
         function frame(now) {
-          if (!el.isConnected) return;
+          if (!el.isConnected || !visibleSet.has(el)) {
+            sweepRafs.delete(el);
+            el.classList.remove('is-touch-active');
+            return;
+          }
           var p = Math.min(1, (now - start) / duration);
           var w = el.offsetWidth || 300;
           var h = el.offsetHeight || 120;
-          var x = Math.round(w * (0.12 + 0.76 * p));
-          var y = Math.round(h * (0.4 + 0.2 * Math.sin(p * Math.PI)));
+          var x = Math.round(w * (0.1 + 0.8 * p));
+          var y = Math.round(h * (0.38 + 0.24 * Math.sin(p * Math.PI)));
           el.style.setProperty('--mx', x + 'px');
           el.style.setProperty('--my', y + 'px');
           if (p < 1) {
@@ -1199,16 +1206,41 @@
         sweepRafs.set(el, requestAnimationFrame(frame));
       }
 
+      function scheduleTorchLoop(el, initialDelay) {
+        if (sweepLoops.has(el)) return;
+        var timer = setTimeout(function tick() {
+          if (!el.isConnected || !visibleSet.has(el)) {
+            sweepLoops.delete(el);
+            return;
+          }
+          runAutoTorchSweep(el);
+          sweepLoops.set(el, setTimeout(tick, 4200));
+        }, initialDelay);
+        sweepLoops.set(el, timer);
+      }
+
+      function clearTorchLoop(el) {
+        var t = sweepLoops.get(el);
+        if (t) clearTimeout(t);
+        sweepLoops.delete(el);
+        var prevRaf = sweepRafs.get(el);
+        if (prevRaf) cancelAnimationFrame(prevRaf);
+        sweepRafs.delete(el);
+        el.classList.remove('is-touch-active');
+      }
+
+      var initialIdx = 0;
       var elemObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           var el = entry.target;
           if (entry.isIntersecting) {
-            runAutoTorchSweep(el);
+            visibleSet.add(el);
+            var delay = 250 + (initialIdx % 4) * 450;
+            initialIdx++;
+            scheduleTorchLoop(el, delay);
           } else {
-            var prevRaf = sweepRafs.get(el);
-            if (prevRaf) cancelAnimationFrame(prevRaf);
-            sweepRafs.delete(el);
-            el.classList.remove('is-touch-active');
+            visibleSet.delete(el);
+            clearTorchLoop(el);
           }
         });
       }, { threshold: 0.2 });
