@@ -171,9 +171,9 @@
       if (reducedMotion || !isMobileOrTouch()) return;
       var vw = window.innerWidth || document.documentElement.clientWidth || 360;
       var vh = window.innerHeight || document.documentElement.clientHeight || 640;
-      var t = (ts || performance.now()) * 0.00065;
-      var cx = vw * (0.5 + 0.36 * Math.sin(t));
-      var cy = vh * (0.48 + 0.34 * Math.cos(t * 0.77));
+      var t = (ts || performance.now()) * 0.0008;
+      var cx = vw * (0.5 + 0.46 * Math.sin(t));
+      var cy = vh * (0.48 + 0.38 * Math.cos(t * 0.77));
       var rect = mainWrap.getBoundingClientRect();
       mainWrap.style.setProperty('--gx', Math.round(cx - rect.left) + 'px');
       mainWrap.style.setProperty('--gy', Math.round(cy - rect.top) + 'px');

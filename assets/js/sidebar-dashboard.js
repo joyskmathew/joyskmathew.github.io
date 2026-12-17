@@ -1182,6 +1182,11 @@
         var duration = 1450;
         var start = performance.now();
         el.classList.add('is-touch-active');
+        if (el.classList.contains('card-wrapper')) {
+          el.classList.remove('is-touch-sweep');
+          void el.offsetWidth;
+          el.classList.add('is-touch-sweep');
+        }
 
         function frame(now) {
           if (!el.isConnected || !visibleSet.has(el)) {
