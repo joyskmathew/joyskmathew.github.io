@@ -321,24 +321,31 @@
   line-height: 1.2 !important;
   color: var(--t-text) !important;
   text-decoration: none !important;
-  box-shadow: none !important;
-  transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease !important;
+  box-shadow: var(--t-btn-3d) !important;
+  transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.14s ease !important;
 }
 
 #sidebar .sidebar-bottom a#sidebar-whoami.is-active {
   background: var(--t-accent-soft) !important;
   border-color: var(--t-accent-border) !important;
   color: var(--t-accent) !important;
-  box-shadow: none !important;
+  box-shadow: var(--t-btn-3d) !important;
 }
 
-#sidebar .sidebar-bottom a#sidebar-whoami:hover,
+#sidebar .sidebar-bottom a#sidebar-whoami:hover {
+  background: var(--t-surface-hover) !important;
+  border-color: var(--t-accent) !important;
+  color: var(--t-accent-hover) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--t-btn-3d-hover) !important;
+}
+
 #sidebar .sidebar-bottom a#sidebar-whoami:active {
   background: var(--t-surface-hover) !important;
   border-color: var(--t-accent) !important;
   color: var(--t-accent-hover) !important;
-  transform: translateY(-1px);
-  box-shadow: 0 0 14px var(--t-accent-glow) !important;
+  transform: translateY(2px) !important;
+  box-shadow: var(--t-btn-3d-active) !important;
 }
 
 #sidebar .sidebar-bottom a#sidebar-whoami .whoami-prompt {
