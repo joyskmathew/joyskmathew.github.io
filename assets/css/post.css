@@ -59,6 +59,14 @@ main > article:not(.card-wrapper):not(.term-search-card) > header .post-desc {
   margin-bottom: 0.85rem;
 }
 
+.header-tags-icon {
+  color: var(--t-accent);
+  opacity: 0.85;
+  font-size: 0.78rem;
+  margin-right: 0.1rem;
+  flex-shrink: 0;
+}
+
 .header-tag-pill {
   display: inline-flex;
   align-items: center;

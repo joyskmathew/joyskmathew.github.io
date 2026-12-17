@@ -737,7 +737,8 @@ html[data-bs-theme="light"] .kp-panic-screen {
 }
 
 .term-search-note-card.is-read-completed .card-title-pin,
-.term-search-note-card.is-read-completed .term-search-note-meta i {
+.term-search-note-card.is-read-completed .term-search-note-meta i,
+.term-search-note-card.is-read-completed .term-search-note-tags > i {
   color: var(--t-text-muted) !important;
   transition: color 0.22s ease;
 }
@@ -754,6 +755,7 @@ html[data-bs-theme="light"] .kp-panic-screen {
 
 .term-search-note-card.is-read-completed:hover .card-title-pin,
 .term-search-note-card.is-read-completed:hover .term-search-note-meta i,
+.term-search-note-card.is-read-completed:hover .term-search-note-tags > i,
 .term-search-note-card.is-read-completed:hover .card-cat-pill,
 .term-search-note-card.is-read-completed:hover .card-tag-pill {
   color: var(--t-accent) !important;

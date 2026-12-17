@@ -23,6 +23,7 @@ layout: default
 
     {% if page.tags.size > 0 %}
       <div class="header-tags">
+        <i class="fas fa-tags fa-fw header-tags-icon" aria-hidden="true"></i>
         {% for tg in page.tags %}
           {% assign tg_slug = tg | slugify | url_encode %}
           <a href="{{ '/tags/' | append: tg_slug | append: '/' | relative_url }}" class="header-tag-pill">#{{ tg }}</a>

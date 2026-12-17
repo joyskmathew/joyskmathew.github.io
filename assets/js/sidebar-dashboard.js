@@ -323,6 +323,10 @@
     if (Array.isArray(post.tags) && post.tags.length) {
       var tagsRow = document.createElement('div');
       tagsRow.className = 'card-meta-tags';
+      var tagIcon = document.createElement('i');
+      tagIcon.className = 'fas fa-tags fa-fw card-meta-tags-icon';
+      tagIcon.setAttribute('aria-hidden', 'true');
+      tagsRow.appendChild(tagIcon);
 
       post.tags.forEach(function (t) {
         var name = String(t);

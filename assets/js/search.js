@@ -292,6 +292,10 @@
     if (Array.isArray(post.tags) && post.tags.length) {
       var tagsRow = document.createElement('div');
       tagsRow.className = 'term-search-note-tags';
+      var tagIcon = document.createElement('i');
+      tagIcon.className = 'fas fa-tags fa-fw';
+      tagIcon.setAttribute('aria-hidden', 'true');
+      tagsRow.appendChild(tagIcon);
 
       post.tags.forEach(function (tg) {
         var pill = document.createElement('span');
