@@ -6,15 +6,19 @@ dynamic_title: false
 ---
 
 <div class="kp-panic-screen" role="status">
-  <pre class="kp-ascii" aria-hidden="true">╔══╗ ╔══╗    ╔══════╗    ╔══╗ ╔══╗
-║  ║ ║  ║    ║ ╔══╗ ║    ║  ║ ║  ║
-║  ╚═╝  ║    ║ ║  ║ ║    ║  ╚═╝  ║
-╚════╗  ║    ║ ║  ║ ║    ╚════╗  ║
-     ║  ║    ║ ╚══╝ ║         ║  ║
-     ╚══╝    ╚══════╝         ╚══╝</pre>
+  <pre class="kp-ascii" aria-hidden="true">   __ __       ____       __ __
+  / // /      / __ \     / // /
+ / // /_     / / / /    / // /_
+/__  __/    / /_/ /    /__  __/
+  /_/       \____/       /_/   </pre>
 
-  <h1 class="kp-title">Page not found</h1>
-  <p class="kp-subtitle">The requested path does not exist in ~/write-ups/.</p>
+  <div class="kp-status-badge">
+    <span class="kp-pulse-dot" aria-hidden="true"></span>
+    <span>ERR 404 · NOT SYNCING</span>
+  </div>
+
+  <h1 class="kp-title">bash: <span id="kp-404-path">route</span>: No such file or directory</h1>
+  <p class="kp-subtitle">VFS: Unable to mount requested path in ~/write-ups/.</p>
 
   <div class="kp-actions">
     <button type="button" class="kp-action-btn" onclick="window.location.href='{{ '/' | relative_url }}'">
@@ -23,3 +27,12 @@ dynamic_title: false
     </button>
   </div>
 </div>
+
+<script>
+  (function () {
+    var el = document.getElementById('kp-404-path');
+    if (el && window.location && window.location.pathname) {
+      el.textContent = window.location.pathname;
+    }
+  })();
+</script>

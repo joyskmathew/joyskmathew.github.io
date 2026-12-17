@@ -436,26 +436,29 @@
           asciiEl.className = 'kp-ascii';
           asciiEl.setAttribute('aria-hidden', 'true');
           asciiEl.textContent = [
-            '╔══╗ ╔══╗    ╔══════╗    ╔══╗ ╔══╗',
-            '║  ║ ║  ║    ║ ╔══╗ ║    ║  ║ ║  ║',
-            '║  ╚═╝  ║    ║ ║  ║ ║    ║  ╚═╝  ║',
-            '╚════╗  ║    ║ ║  ║ ║    ╚════╗  ║',
-            '     ║  ║    ║ ╚══╝ ║         ║  ║',
-            '     ╚══╝    ╚══════╝         ╚══╝'
+            '   __ __       ____       __ __',
+            '  / // /      / __ \\     / // /',
+            ' / // /_     / / / /    / // /_',
+            '/__  __/    / /_/ /    /__  __/',
+            '  /_/       \\____/       /_/   '
           ].join('\n');
+
+          var badgeEl = document.createElement('div');
+          badgeEl.className = 'kp-status-badge';
+          badgeEl.innerHTML = '<span class="kp-pulse-dot" aria-hidden="true"></span><span>ERR 404 · 0 MATCHES</span>';
 
           var titleEl = document.createElement('div');
           titleEl.className = 'kp-title';
-          titleEl.appendChild(document.createTextNode('No matches found for "'));
+          titleEl.appendChild(document.createTextNode('find: "*'));
           var qSpan = document.createElement('span');
           qSpan.className = 'kp-query-val';
           qSpan.textContent = q;
           titleEl.appendChild(qSpan);
-          titleEl.appendChild(document.createTextNode('"'));
+          titleEl.appendChild(document.createTextNode('*": No such file or directory'));
 
           var subEl = document.createElement('p');
           subEl.className = 'kp-subtitle';
-          subEl.textContent = 'Try a different keyword or return to ~/write-ups/.';
+          subEl.textContent = '0 matching entries in ~/write-ups/ index.';
 
           var actionsEl = document.createElement('div');
           actionsEl.className = 'kp-actions';
@@ -471,6 +474,7 @@
           actionsEl.appendChild(homeBtn);
 
           termEmpty.appendChild(asciiEl);
+          termEmpty.appendChild(badgeEl);
           termEmpty.appendChild(titleEl);
           termEmpty.appendChild(subEl);
           termEmpty.appendChild(actionsEl);
