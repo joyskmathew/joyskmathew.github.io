@@ -436,16 +436,13 @@
           asciiEl.className = 'kp-ascii';
           asciiEl.setAttribute('aria-hidden', 'true');
           asciiEl.textContent = [
-            '   __ __       ____       __ __',
-            '  / // /      / __ \\     / // /',
-            ' / // /_     / / / /    / // /_',
-            '/__  __/    / /_/ /    /__  __/',
-            '  /_/       \\____/       /_/   '
+            ' _   _       ___       _   _  ',
+            '| | | |     / _ \\     | | | | ',
+            '| |_| |    | | | |    | |_| | ',
+            '|___  |    | | | |    |___  | ',
+            '    | |    | |_| |        | | ',
+            '    |_|     \\___/         |_| '
           ].join('\n');
-
-          var badgeEl = document.createElement('div');
-          badgeEl.className = 'kp-status-badge';
-          badgeEl.innerHTML = '<span class="kp-pulse-dot" aria-hidden="true"></span><span>ERR 404 · 0 MATCHES</span>';
 
           var titleEl = document.createElement('div');
           titleEl.className = 'kp-title';
@@ -474,7 +471,6 @@
           actionsEl.appendChild(homeBtn);
 
           termEmpty.appendChild(asciiEl);
-          termEmpty.appendChild(badgeEl);
           termEmpty.appendChild(titleEl);
           termEmpty.appendChild(subEl);
           termEmpty.appendChild(actionsEl);
