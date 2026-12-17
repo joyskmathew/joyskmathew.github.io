@@ -402,7 +402,7 @@ html[data-bs-theme="light"] .card-kind-badge.is-flashcard {
 }
 
 article:not(.card-wrapper) header .post-meta [data-card-tip] {
-  cursor: help;
+  cursor: var(--t-cursor-pointer);
 }
 
 #post-list .card-meta-piece i {
