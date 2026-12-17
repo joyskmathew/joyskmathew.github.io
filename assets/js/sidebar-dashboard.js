@@ -231,7 +231,9 @@
         hideCardTooltip();
         return;
       }
-      var isTouchEnv = (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches) || e.pointerType === 'touch';
+      var isTouchEnv = (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse)').matches) ||
+        e.pointerType === 'touch' ||
+        (('ontouchstart' in window || (navigator.maxTouchPoints || 0) > 0) && window.innerWidth < 850);
       if (isTouchEnv) {
         e.preventDefault();
         e.stopPropagation();
@@ -245,6 +247,31 @@
 
     window.addEventListener('scroll', hideCardTooltip, { passive: true });
     window.addEventListener('resize', hideCardTooltip, { passive: true });
+  }
+
+  function initPostHeaderTooltips() {
+    bindGlobalCardTooltips();
+    var headerMeta = document.querySelector('article:not(.card-wrapper) header .post-meta');
+    if (!headerMeta) return;
+    headerMeta.querySelectorAll('time[data-ts]').forEach(function (timeEl) {
+      if (timeEl.getAttribute('data-card-tip')) return;
+      var tip = formatCardTooltipDate(timeEl.getAttribute('data-ts'));
+      if (!tip) return;
+      timeEl.setAttribute('data-card-tip', tip);
+      timeEl.setAttribute('tabindex', '0');
+      timeEl.removeAttribute('data-bs-toggle');
+      timeEl.removeAttribute('data-bs-placement');
+    });
+    headerMeta.querySelectorAll('.readtime[title]').forEach(function (rtEl) {
+      if (rtEl.getAttribute('data-card-tip')) return;
+      var titleTip = rtEl.getAttribute('title');
+      if (!titleTip) return;
+      rtEl.setAttribute('data-card-tip', titleTip);
+      rtEl.setAttribute('tabindex', '0');
+      rtEl.removeAttribute('title');
+      rtEl.removeAttribute('data-bs-toggle');
+      rtEl.removeAttribute('data-bs-placement');
+    });
   }
 
   function buildCardMetaElement(post, catUrlMap, tagUrlMap) {
@@ -1105,6 +1132,7 @@
       if (isHomeOrPaginated) renderUnifiedHomepageFeed(data, currentPath);
       renderArchiveAsHomepage(data, currentPath);
       enhanceHomepageCards(data);
+      initPostHeaderTooltips();
       syncFixedPaginationLayout();
     } catch (e) {
       console.error('Sidebar/Category UI error:', e);

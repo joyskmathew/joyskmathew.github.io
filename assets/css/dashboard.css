@@ -401,6 +401,10 @@ html[data-bs-theme="light"] .card-kind-badge.is-flashcard {
   transform: translateY(0);
 }
 
+article:not(.card-wrapper) header .post-meta [data-card-tip] {
+  cursor: help;
+}
+
 #post-list .card-meta-piece i {
   color: var(--t-accent);
   opacity: 0.85;
