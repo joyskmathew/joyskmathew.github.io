@@ -136,7 +136,7 @@
   border-radius: 10px;
   border: 1.5px solid var(--t-border);
   background: var(--t-surface);
-  box-shadow: var(--t-img-shadow);
+  box-shadow: var(--t-btn-3d);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   display: flex;
@@ -149,7 +149,7 @@
 .study-flashcard:hover .study-flashcard-face,
 .study-flashcard:focus-visible .study-flashcard-face {
   border-color: var(--t-accent-border);
-  box-shadow: 0 0 16px var(--t-accent-glow), var(--t-img-shadow);
+  box-shadow: var(--t-btn-3d-hover), 0 0 16px var(--t-accent-glow);
 }
 
 .study-face-front {
@@ -192,7 +192,7 @@
   border-radius: 10px;
   border: 1px solid var(--t-border);
   background: var(--t-surface);
-  box-shadow: var(--t-img-shadow);
+  box-shadow: var(--t-btn-3d);
 }
 
 .study-quiz-q {
@@ -386,6 +386,7 @@
   border-radius: 9px;
   border: 1px solid var(--t-border);
   background: var(--t-surface-alt, rgba(255, 255, 255, 0.02));
+  box-shadow: var(--t-pill-3d);
   transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
 }
 
@@ -474,6 +475,7 @@
   border-radius: 9px;
   border: 1px dotted var(--t-border);
   background: var(--t-surface);
+  box-shadow: var(--t-pill-3d);
   min-height: 90px;
 }
 

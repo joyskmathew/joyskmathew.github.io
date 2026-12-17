@@ -460,7 +460,7 @@ article:not(.card-wrapper) .content figure.highlight {
   background-color: var(--t-surface) !important;
   border: 1.5px solid var(--t-accent-border) !important;
   border-radius: 8px !important;
-  box-shadow: var(--t-img-shadow) !important;
+  box-shadow: var(--t-btn-3d) !important;
   overflow: hidden !important;
   transition: border-color 0.22s ease, box-shadow 0.22s ease !important;
 }
@@ -470,7 +470,7 @@ article:not(.card-wrapper) .content div[class^="language-"].highlighter-rouge:ac
 article:not(.card-wrapper) .content figure.highlight:hover,
 article:not(.card-wrapper) .content figure.highlight:active {
   border-color: var(--t-accent) !important;
-  box-shadow: 0 0 18px var(--t-accent-glow), var(--t-img-shadow) !important;
+  box-shadow: var(--t-btn-3d-hover), 0 0 18px var(--t-accent-glow) !important;
 }
 
 article:not(.card-wrapper) .content .code-header {
@@ -755,7 +755,7 @@ article:not(.card-wrapper) .content .table-wrapper {
   background-color: var(--t-surface) !important;
   border: 1.5px solid var(--t-accent-border) !important;
   border-radius: 8px !important;
-  box-shadow: var(--t-img-shadow) !important;
+  box-shadow: var(--t-btn-3d) !important;
   overflow-x: auto !important;
   transition: border-color 0.22s ease, box-shadow 0.22s ease !important;
 }
@@ -763,7 +763,7 @@ article:not(.card-wrapper) .content .table-wrapper {
 article:not(.card-wrapper) .content .table-wrapper:hover,
 article:not(.card-wrapper) .content .table-wrapper:active {
   border-color: var(--t-accent) !important;
-  box-shadow: 0 0 18px var(--t-accent-glow), var(--t-img-shadow) !important;
+  box-shadow: var(--t-btn-3d-hover), 0 0 18px var(--t-accent-glow) !important;
 }
 
 article:not(.card-wrapper) .content .table-wrapper > table {
@@ -1879,6 +1879,7 @@ article:not(.card-wrapper) .content .auto-img-caption {
   border-radius: 8px;
   border-style: dotted !important;
   border-width: 2px !important;
+  box-shadow: var(--t-btn-3d);
   transition: box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
