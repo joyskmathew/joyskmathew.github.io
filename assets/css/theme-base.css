@@ -16,6 +16,7 @@ html[data-bs-theme="dark"] {
   --t-surface: #0e1311;
   --t-surface-hover: #131b18;
   --t-border: #1c2923;
+  --t-control-border: rgba(74, 222, 128, 0.34);
   --t-accent: #4ade80;
   --t-accent-hover: #86efac;
   --t-accent-soft: rgba(74, 222, 128, 0.08);
@@ -106,6 +107,7 @@ html[data-bs-theme="dark"] {
     --t-surface: #ffffff;
     --t-surface-hover: #e2f2e8;
     --t-border: #c5d6cc;
+    --t-control-border: rgba(21, 128, 61, 0.38);
     --t-accent: #15803d;
     --t-accent-hover: #14532d;
     --t-accent-soft: rgba(21, 128, 61, 0.14);
@@ -179,6 +181,7 @@ html[data-bs-theme="light"] {
   --t-surface: #ffffff;
   --t-surface-hover: #e2f2e8;
   --t-border: #c5d6cc;
+  --t-control-border: rgba(21, 128, 61, 0.38);
   --t-accent: #15803d;
   --t-accent-hover: #14532d;
   --t-accent-soft: rgba(21, 128, 61, 0.14);
