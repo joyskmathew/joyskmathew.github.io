@@ -262,53 +262,9 @@ html[data-mode="light"] #avatar {
   opacity: 1;
 }
 
-@media (hover: none), (pointer: coarse), (max-width: 849.98px) {
-  #main-wrapper::after {
-    opacity: 0.85;
-    -webkit-mask-image: radial-gradient(
-      240px circle at center,
-      rgba(0, 0, 0, 0.95) 0%,
-      rgba(0, 0, 0, 0.45) 48%,
-      transparent 78%
-    );
-    mask-image: radial-gradient(
-      240px circle at center,
-      rgba(0, 0, 0, 0.95) 0%,
-      rgba(0, 0, 0, 0.45) 48%,
-      transparent 78%
-    );
-    -webkit-mask-size: 200% 200%;
-    mask-size: 200% 200%;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: 85% 85%;
-    mask-position: 85% 85%;
-    animation: termGridMobileSweep 10s ease-in-out infinite;
-  }
-}
-
-@keyframes termGridMobileSweep {
-  0%, 100% {
-    -webkit-mask-position: 85% 85%;
-    mask-position: 85% 85%;
-  }
-  25% {
-    -webkit-mask-position: 20% 72%;
-    mask-position: 20% 72%;
-  }
-  50% {
-    -webkit-mask-position: 28% 18%;
-    mask-position: 28% 18%;
-  }
-  75% {
-    -webkit-mask-position: 80% 25%;
-    mask-position: 80% 25%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   #main-wrapper::after {
-    animation: none !important;
+    opacity: 0 !important;
   }
 }
 

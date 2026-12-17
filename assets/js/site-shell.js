@@ -149,13 +149,13 @@
       return window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse), (max-width: 849.98px)').matches;
     }
 
-    if (isMobileOrTouch()) {
-      mainWrap.classList.remove('is-grid-active');
-    }
-
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var lastClientX = null;
     var lastClientY = null;
     var rafId = 0;
+    var isTouching = false;
+    var touchGridTimer = 0;
+    var mobileSweepRaf = 0;
 
     function applyPoint() {
       rafId = 0;
@@ -168,11 +168,29 @@
       mainWrap.classList.add('is-grid-active');
     }
 
-    function onMove(clientX, clientY) {
-      if (isMobileOrTouch()) {
-        mainWrap.classList.remove('is-grid-active');
-        return;
+    function runMobileSweep(ts) {
+      mobileSweepRaf = 0;
+      if (reducedMotion || !isMobileOrTouch()) return;
+      if (!isTouching) {
+        var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+        var vh = window.innerHeight || document.documentElement.clientHeight || 640;
+        var t = (ts || performance.now()) * 0.00055;
+        var cx = vw * (0.5 + 0.34 * Math.sin(t));
+        var cy = vh * (0.48 + 0.32 * Math.cos(t * 0.77));
+        var rect = mainWrap.getBoundingClientRect();
+        mainWrap.style.setProperty('--gx', Math.round(cx - rect.left) + 'px');
+        mainWrap.style.setProperty('--gy', Math.round(cy - rect.top) + 'px');
+        mainWrap.classList.add('is-grid-active');
       }
+      mobileSweepRaf = window.requestAnimationFrame(runMobileSweep);
+    }
+
+    if (isMobileOrTouch() && !reducedMotion) {
+      mobileSweepRaf = window.requestAnimationFrame(runMobileSweep);
+    }
+
+    function onMove(clientX, clientY) {
+      if (isMobileOrTouch()) return;
       if (typeof clientX !== 'number' || typeof clientY !== 'number') return;
       var rect = mainWrap.getBoundingClientRect();
       if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
@@ -195,17 +213,20 @@
       onMove(e.clientX, e.clientY);
     }, { passive: true });
 
-    var touchGridTimer = 0;
     function onTouchGrid(clientX, clientY) {
       if (typeof clientX !== 'number' || typeof clientY !== 'number') return;
+      isTouching = true;
       if (touchGridTimer) clearTimeout(touchGridTimer);
       lastClientX = clientX;
       lastClientY = clientY;
       if (!rafId) rafId = window.requestAnimationFrame(applyPoint);
       touchGridTimer = setTimeout(function () {
-        lastClientX = null;
-        lastClientY = null;
-        mainWrap.classList.remove('is-grid-active');
+        isTouching = false;
+        if (!isMobileOrTouch()) {
+          lastClientX = null;
+          lastClientY = null;
+          mainWrap.classList.remove('is-grid-active');
+        }
       }, 900);
     }
 
@@ -220,10 +241,17 @@
     }, { passive: true });
 
     document.addEventListener('mouseleave', function () {
+      if (isMobileOrTouch()) return;
       lastClientX = null;
       lastClientY = null;
       mainWrap.classList.remove('is-grid-active');
     });
+
+    window.addEventListener('resize', function () {
+      if (isMobileOrTouch() && !reducedMotion && !mobileSweepRaf) {
+        mobileSweepRaf = window.requestAnimationFrame(runMobileSweep);
+      }
+    }, { passive: true });
 
     window.addEventListener('scroll', function () {
       if (lastClientX !== null && lastClientY !== null && !rafId) {

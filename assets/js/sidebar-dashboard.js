@@ -1196,15 +1196,17 @@
       var elemObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           var el = entry.target;
-          if (!entry.isIntersecting || el.getAttribute('data-mobile-swept')) return;
-          el.setAttribute('data-mobile-swept', '1');
-          var rect = el.getBoundingClientRect();
-          el.style.setProperty('--mx', Math.round(rect.width * 0.5) + 'px');
-          el.style.setProperty('--my', Math.round(rect.height * 0.5) + 'px');
-          el.classList.add('is-touch-active');
-          setTimeout(function () {
+          if (entry.isIntersecting) {
+            var rect = el.getBoundingClientRect();
+            el.style.setProperty('--mx', Math.round(rect.width * 0.5) + 'px');
+            el.style.setProperty('--my', Math.round(rect.height * 0.5) + 'px');
+            el.classList.add('is-touch-active');
+            setTimeout(function () {
+              el.classList.remove('is-touch-active');
+            }, 950);
+          } else {
             el.classList.remove('is-touch-active');
-          }, 950);
+          }
         });
       }, { threshold: 0.22 });
 
