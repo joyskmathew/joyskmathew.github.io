@@ -3,9 +3,8 @@
   background-color: var(--t-sidebar-bg) !important;
   background-image:
     radial-gradient(260px circle at 50% 78px, var(--t-accent-soft), transparent 74%),
-    linear-gradient(var(--t-grid, rgba(74, 222, 128, 0.068)) 1px, transparent 1px),
-    linear-gradient(90deg, var(--t-grid, rgba(74, 222, 128, 0.068)) 1px, transparent 1px) !important;
-  background-size: 100% 100%, 26px 26px, 26px 26px !important;
+    radial-gradient(circle, var(--t-grid, rgba(74, 222, 128, 0.16)) 1.15px, transparent 1.15px) !important;
+  background-size: 100% 100%, 22px 22px !important;
   border-right: 1px solid var(--t-control-border, var(--t-sidebar-border)) !important;
   box-shadow: 4px 0 22px rgba(0, 0, 0, 0.22) !important;
   display: flex !important;

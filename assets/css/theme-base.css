@@ -65,8 +65,8 @@ html[data-bs-theme="dark"] {
   --t-spoiler-badge-bg: rgba(10, 14, 12, 0.9);
   --t-spoiler-badge-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
   --t-kbd-bg: #141e19;
-  --t-grid: rgba(74, 222, 128, 0.068);
-  --t-grid-glow: rgba(74, 222, 128, 0.38);
+  --t-grid: rgba(74, 222, 128, 0.16);
+  --t-grid-glow: rgba(74, 222, 128, 0.68);
   --t-cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 36 36'%3E%3Cpath d='M3 2L14 33L19 21.5L30.5 16.5L3 2Z' fill='%23080d0b' stroke='%234ade80' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M7 6.8L22.2 15.8L16 18.4L13.4 24.6L7 6.8Z' fill='%234ade80' fill-opacity='0.2'/%3E%3C/svg%3E") 4 3, auto;
   --t-cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 36 36'%3E%3Cpath d='M3 2L14 33L19 21.5L30.5 16.5L3 2Z' fill='%234ade80' stroke='%23060a08' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M7.2 7L21.5 15.5L15.8 18L13.3 23.8L7.2 7Z' fill='%23dcfce7' fill-opacity='0.38'/%3E%3C/svg%3E") 4 3, pointer;
   --t-cursor-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 36 36'%3E%3Cpath d='M12 5h12M12 31h12M18 5v26' stroke='%23060a08' stroke-width='4.6' stroke-linecap='round'/%3E%3Cpath d='M12 5h12M12 31h12M18 5v26' stroke='%234ade80' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 24 24, text;
@@ -156,8 +156,8 @@ html[data-bs-theme="dark"] {
     --t-spoiler-badge-bg: rgba(255, 255, 255, 0.94);
     --t-spoiler-badge-shadow: 0 6px 18px rgba(15, 23, 20, 0.14);
     --t-kbd-bg: #edf2ef;
-    --t-grid: rgba(21, 128, 61, 0.11);
-    --t-grid-glow: rgba(21, 128, 61, 0.85);
+    --t-grid: rgba(21, 128, 61, 0.18);
+    --t-grid-glow: rgba(21, 128, 61, 0.72);
     --t-cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 36 36'%3E%3Cpath d='M3 2L14 33L19 21.5L30.5 16.5L3 2Z' fill='%23ffffff' stroke='%2315803d' stroke-width='2.3' stroke-linejoin='round'/%3E%3Cpath d='M7 6.8L22.2 15.8L16 18.4L13.4 24.6L7 6.8Z' fill='%2315803d' fill-opacity='0.14'/%3E%3C/svg%3E") 4 3, auto;
     --t-cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 36 36'%3E%3Cpath d='M3 2L14 33L19 21.5L30.5 16.5L3 2Z' fill='%2315803d' stroke='%23ffffff' stroke-width='2.3' stroke-linejoin='round'/%3E%3Cpath d='M7.2 7L21.5 15.5L15.8 18L13.3 23.8L7.2 7Z' fill='%23bbf7d0' fill-opacity='0.4'/%3E%3C/svg%3E") 4 3, pointer;
     --t-cursor-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 36 36'%3E%3Cpath d='M12 5h12M12 31h12M18 5v26' stroke='%23ffffff' stroke-width='4.8' stroke-linecap='round'/%3E%3Cpath d='M12 5h12M12 31h12M18 5v26' stroke='%2315803d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 24 24, text;
@@ -230,8 +230,8 @@ html[data-bs-theme="light"] {
   --t-spoiler-badge-bg: rgba(255, 255, 255, 0.94);
   --t-spoiler-badge-shadow: 0 6px 18px rgba(15, 23, 20, 0.14);
   --t-kbd-bg: #edf2ef;
-  --t-grid: rgba(21, 128, 61, 0.11);
-  --t-grid-glow: rgba(21, 128, 61, 0.85);
+  --t-grid: rgba(21, 128, 61, 0.18);
+  --t-grid-glow: rgba(21, 128, 61, 0.72);
   --t-cursor-default: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 36 36'%3E%3Cpath d='M3 2L14 33L19 21.5L30.5 16.5L3 2Z' fill='%23ffffff' stroke='%2315803d' stroke-width='2.3' stroke-linejoin='round'/%3E%3Cpath d='M7 6.8L22.2 15.8L16 18.4L13.4 24.6L7 6.8Z' fill='%2315803d' fill-opacity='0.14'/%3E%3C/svg%3E") 4 3, auto;
   --t-cursor-pointer: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 36 36'%3E%3Cpath d='M3 2L14 33L19 21.5L30.5 16.5L3 2Z' fill='%2315803d' stroke='%23ffffff' stroke-width='2.3' stroke-linejoin='round'/%3E%3Cpath d='M7.2 7L21.5 15.5L15.8 18L13.3 23.8L7.2 7Z' fill='%23bbf7d0' fill-opacity='0.4'/%3E%3C/svg%3E") 4 3, pointer;
   --t-cursor-text: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 36 36'%3E%3Cpath d='M12 5h12M12 31h12M18 5v26' stroke='%23ffffff' stroke-width='4.8' stroke-linecap='round'/%3E%3Cpath d='M12 5h12M12 31h12M18 5v26' stroke='%2315803d' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") 24 24, text;
