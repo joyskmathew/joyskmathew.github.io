@@ -1157,35 +1157,13 @@
       updateTargetTorch(e.target, e.clientX, e.clientY, false);
     }, { passive: true });
 
-    document.addEventListener('pointerdown', function (e) {
-      updateTargetTorch(e.target, e.clientX, e.clientY, e.pointerType === 'touch');
-    }, { passive: true });
-
-    document.addEventListener('touchstart', function (e) {
-      var pt = e.touches && e.touches[0];
-      if (pt) updateTargetTorch(e.target, pt.clientX, pt.clientY, true);
-    }, { passive: true });
-
-    var torchMoveRaf = 0;
-    var lastTorchPt = null;
-    document.addEventListener('touchmove', function (e) {
-      var pt = e.touches && e.touches[0];
-      if (!pt) return;
-      lastTorchPt = { target: e.target, x: pt.clientX, y: pt.clientY };
-      if (!torchMoveRaf) {
-        torchMoveRaf = window.requestAnimationFrame(function () {
-          torchMoveRaf = 0;
-          if (!lastTorchPt) return;
-          updateTargetTorch(lastTorchPt.target, lastTorchPt.x, lastTorchPt.y, true);
-        });
-      }
-    }, { passive: true });
-
-    /* Trigger brief spotlight pulse on mobile when post/search elements scroll into view */
+    /* Automatic torch spotlight sweep on mobile (like card shimmer) when elements scroll into view */
     var isTouchMobile = (window.matchMedia && window.matchMedia('(hover: none), (pointer: coarse), (max-width: 849.98px)').matches) ||
       'ontouchstart' in window || (navigator.maxTouchPoints || 0) > 0;
-    if (isTouchMobile && 'IntersectionObserver' in window) {
+    var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (isTouchMobile && !reducedMotion && 'IntersectionObserver' in window) {
       var sweepSel = [
+        '#post-list .card-wrapper',
         '.term-search-note-card',
         '.term-callout-block',
         '.term-spoiler-block',
@@ -1193,22 +1171,47 @@
         'article:not(.card-wrapper) .content figure.highlight',
         'article:not(.card-wrapper) .content .table-wrapper'
       ].join(', ');
+
+      var sweepRafs = new WeakMap();
+      function runAutoTorchSweep(el) {
+        var prevRaf = sweepRafs.get(el);
+        if (prevRaf) cancelAnimationFrame(prevRaf);
+        var duration = 1150;
+        var start = performance.now();
+        el.classList.add('is-touch-active');
+
+        function frame(now) {
+          if (!el.isConnected) return;
+          var p = Math.min(1, (now - start) / duration);
+          var w = el.offsetWidth || 300;
+          var h = el.offsetHeight || 120;
+          var x = Math.round(w * (0.12 + 0.76 * p));
+          var y = Math.round(h * (0.4 + 0.2 * Math.sin(p * Math.PI)));
+          el.style.setProperty('--mx', x + 'px');
+          el.style.setProperty('--my', y + 'px');
+          if (p < 1) {
+            sweepRafs.set(el, requestAnimationFrame(frame));
+          } else {
+            sweepRafs.delete(el);
+            el.classList.remove('is-touch-active');
+          }
+        }
+        sweepRafs.set(el, requestAnimationFrame(frame));
+      }
+
       var elemObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           var el = entry.target;
           if (entry.isIntersecting) {
-            var rect = el.getBoundingClientRect();
-            el.style.setProperty('--mx', Math.round(rect.width * 0.5) + 'px');
-            el.style.setProperty('--my', Math.round(rect.height * 0.5) + 'px');
-            el.classList.add('is-touch-active');
-            setTimeout(function () {
-              el.classList.remove('is-touch-active');
-            }, 950);
+            runAutoTorchSweep(el);
           } else {
+            var prevRaf = sweepRafs.get(el);
+            if (prevRaf) cancelAnimationFrame(prevRaf);
+            sweepRafs.delete(el);
             el.classList.remove('is-touch-active');
           }
         });
-      }, { threshold: 0.22 });
+      }, { threshold: 0.2 });
 
       function observeSweepables() {
         document.querySelectorAll(sweepSel).forEach(function (el) {

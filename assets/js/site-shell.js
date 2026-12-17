@@ -153,8 +153,6 @@
     var lastClientX = null;
     var lastClientY = null;
     var rafId = 0;
-    var isTouching = false;
-    var touchGridTimer = 0;
     var mobileSweepRaf = 0;
 
     function applyPoint() {
@@ -171,17 +169,15 @@
     function runMobileSweep(ts) {
       mobileSweepRaf = 0;
       if (reducedMotion || !isMobileOrTouch()) return;
-      if (!isTouching) {
-        var vw = window.innerWidth || document.documentElement.clientWidth || 360;
-        var vh = window.innerHeight || document.documentElement.clientHeight || 640;
-        var t = (ts || performance.now()) * 0.00055;
-        var cx = vw * (0.5 + 0.34 * Math.sin(t));
-        var cy = vh * (0.48 + 0.32 * Math.cos(t * 0.77));
-        var rect = mainWrap.getBoundingClientRect();
-        mainWrap.style.setProperty('--gx', Math.round(cx - rect.left) + 'px');
-        mainWrap.style.setProperty('--gy', Math.round(cy - rect.top) + 'px');
-        mainWrap.classList.add('is-grid-active');
-      }
+      var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+      var vh = window.innerHeight || document.documentElement.clientHeight || 640;
+      var t = (ts || performance.now()) * 0.00065;
+      var cx = vw * (0.5 + 0.36 * Math.sin(t));
+      var cy = vh * (0.48 + 0.34 * Math.cos(t * 0.77));
+      var rect = mainWrap.getBoundingClientRect();
+      mainWrap.style.setProperty('--gx', Math.round(cx - rect.left) + 'px');
+      mainWrap.style.setProperty('--gy', Math.round(cy - rect.top) + 'px');
+      mainWrap.classList.add('is-grid-active');
       mobileSweepRaf = window.requestAnimationFrame(runMobileSweep);
     }
 
@@ -211,33 +207,6 @@
     document.addEventListener('pointermove', function (e) {
       if (e.pointerType === 'touch') return;
       onMove(e.clientX, e.clientY);
-    }, { passive: true });
-
-    function onTouchGrid(clientX, clientY) {
-      if (typeof clientX !== 'number' || typeof clientY !== 'number') return;
-      isTouching = true;
-      if (touchGridTimer) clearTimeout(touchGridTimer);
-      lastClientX = clientX;
-      lastClientY = clientY;
-      if (!rafId) rafId = window.requestAnimationFrame(applyPoint);
-      touchGridTimer = setTimeout(function () {
-        isTouching = false;
-        if (!isMobileOrTouch()) {
-          lastClientX = null;
-          lastClientY = null;
-          mainWrap.classList.remove('is-grid-active');
-        }
-      }, 900);
-    }
-
-    document.addEventListener('touchstart', function (e) {
-      var pt = e.touches && e.touches[0];
-      if (pt) onTouchGrid(pt.clientX, pt.clientY);
-    }, { passive: true });
-
-    document.addEventListener('touchmove', function (e) {
-      var pt = e.touches && e.touches[0];
-      if (pt) onTouchGrid(pt.clientX, pt.clientY);
     }, { passive: true });
 
     document.addEventListener('mouseleave', function () {
