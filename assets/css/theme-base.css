@@ -43,6 +43,12 @@ html[data-bs-theme="dark"] {
   --t-img-shadow: 0 10px 28px rgba(0, 0, 0, 0.52);
   --t-btt-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
   --t-btt-hover-shadow: 0 0 16px rgba(74, 222, 128, 0.28);
+  --t-btn-3d: 0 3px 0 rgba(0, 0, 0, 0.72), 0 6px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --t-btn-3d-hover: 0 4px 0 rgba(0, 0, 0, 0.78), 0 8px 18px rgba(0, 0, 0, 0.55), 0 0 14px rgba(74, 222, 128, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --t-btn-3d-active: 0 1px 0 rgba(0, 0, 0, 0.8), 0 2px 5px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  --t-pill-3d: 0 2px 0 rgba(0, 0, 0, 0.65), 0 3px 8px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --t-pill-3d-hover: 0 3px 0 rgba(0, 0, 0, 0.72), 0 5px 12px rgba(0, 0, 0, 0.42), 0 0 10px rgba(74, 222, 128, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  --t-pill-3d-active: 0 1px 0 rgba(0, 0, 0, 0.75), 0 1px 3px rgba(0, 0, 0, 0.35);
   --t-minimap-bar: rgba(156, 175, 165, 0.38);
   --t-minimap-bar-hover: rgba(156, 175, 165, 0.6);
   --t-toc-bg: rgba(9, 13, 11, 0.88);
@@ -127,6 +133,12 @@ html[data-bs-theme="dark"] {
     --t-img-shadow: 0 8px 24px rgba(15, 23, 20, 0.12);
     --t-btt-shadow: 0 6px 18px rgba(15, 23, 20, 0.14);
     --t-btt-hover-shadow: 0 0 16px rgba(21, 128, 61, 0.24);
+    --t-btn-3d: 0 3px 0 rgba(15, 23, 20, 0.2), 0 5px 12px rgba(15, 23, 20, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    --t-btn-3d-hover: 0 4px 0 rgba(21, 128, 61, 0.28), 0 8px 16px rgba(15, 23, 20, 0.16), 0 0 14px rgba(21, 128, 61, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --t-btn-3d-active: 0 1px 0 rgba(15, 23, 20, 0.22), 0 2px 4px rgba(15, 23, 20, 0.1);
+    --t-pill-3d: 0 2px 0 rgba(15, 23, 20, 0.16), 0 3px 8px rgba(15, 23, 20, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    --t-pill-3d-hover: 0 3px 0 rgba(21, 128, 61, 0.24), 0 5px 12px rgba(15, 23, 20, 0.13), 0 0 10px rgba(21, 128, 61, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+    --t-pill-3d-active: 0 1px 0 rgba(15, 23, 20, 0.2), 0 1px 3px rgba(15, 23, 20, 0.08);
     --t-minimap-bar: rgba(82, 102, 92, 0.35);
     --t-minimap-bar-hover: rgba(82, 102, 92, 0.65);
     --t-toc-bg: rgba(255, 255, 255, 0.9);
@@ -194,6 +206,12 @@ html[data-bs-theme="light"] {
   --t-img-shadow: 0 8px 24px rgba(15, 23, 20, 0.12);
   --t-btt-shadow: 0 6px 18px rgba(15, 23, 20, 0.14);
   --t-btt-hover-shadow: 0 0 16px rgba(21, 128, 61, 0.24);
+  --t-btn-3d: 0 3px 0 rgba(15, 23, 20, 0.2), 0 5px 12px rgba(15, 23, 20, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --t-btn-3d-hover: 0 4px 0 rgba(21, 128, 61, 0.28), 0 8px 16px rgba(15, 23, 20, 0.16), 0 0 14px rgba(21, 128, 61, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --t-btn-3d-active: 0 1px 0 rgba(15, 23, 20, 0.22), 0 2px 4px rgba(15, 23, 20, 0.1);
+  --t-pill-3d: 0 2px 0 rgba(15, 23, 20, 0.16), 0 3px 8px rgba(15, 23, 20, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+  --t-pill-3d-hover: 0 3px 0 rgba(21, 128, 61, 0.24), 0 5px 12px rgba(15, 23, 20, 0.13), 0 0 10px rgba(21, 128, 61, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.88);
+  --t-pill-3d-active: 0 1px 0 rgba(15, 23, 20, 0.2), 0 1px 3px rgba(15, 23, 20, 0.08);
   --t-minimap-bar: rgba(82, 102, 92, 0.35);
   --t-minimap-bar-hover: rgba(82, 102, 92, 0.65);
   --t-toc-bg: rgba(255, 255, 255, 0.9);
@@ -389,4 +407,113 @@ body:has(#page-category) #back-to-top,
 body:has(#page-tag) #back-to-top,
 body:has(.study-article) #back-to-top {
   display: none !important;
+}
+
+/* Global Tactile 3D Style for All Interactive Buttons & Action Pills */
+#custom-theme-toggle,
+#back-to-top,
+#sidebar-whoami,
+#sidebar-trigger,
+#search-trigger,
+#search-cancel,
+#term-topbar-clear,
+#toc-popup-close,
+.toc-toggle-btn,
+.sidebar-cat-btn,
+.study-btn,
+.study-quiz-option,
+.study-dd-chip,
+.kp-action-btn,
+.term-page-btn,
+.pagination .page-link,
+.post-navigation a,
+.code-header button,
+.tp-tab-btn,
+.tp-social-btn,
+.tp-proj-arrow {
+  box-shadow: var(--t-btn-3d);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+#custom-theme-toggle:hover,
+#back-to-top:hover,
+#sidebar-whoami:hover,
+#sidebar-trigger:hover,
+#search-trigger:hover,
+#search-cancel:hover,
+#term-topbar-clear:hover,
+#toc-popup-close:hover,
+.toc-toggle-btn:hover,
+.sidebar-cat-btn:hover,
+.study-btn:hover:not(:disabled),
+.study-quiz-option:hover:not(:disabled),
+.study-dd-chip:hover,
+.kp-action-btn:hover,
+.term-page-btn:hover:not(.is-disabled),
+.pagination .page-item:not(.disabled) .page-link:hover,
+.post-navigation a:hover,
+.code-header button:hover,
+.tp-tab-btn:hover,
+.tp-social-btn:hover,
+.tp-proj-arrow:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--t-btn-3d-hover);
+}
+
+#custom-theme-toggle:active,
+#back-to-top:active,
+#sidebar-whoami:active,
+#sidebar-trigger:active,
+#search-trigger:active,
+#search-cancel:active,
+#term-topbar-clear:active,
+#toc-popup-close:active,
+.toc-toggle-btn:active,
+.sidebar-cat-btn:active,
+.study-btn:active:not(:disabled),
+.study-quiz-option:active:not(:disabled),
+.study-dd-chip:active,
+.kp-action-btn:active,
+.term-page-btn:active:not(.is-disabled),
+.pagination .page-item:not(.disabled) .page-link:active,
+.post-navigation a:active,
+.code-header button:active,
+.tp-tab-btn:active,
+.tp-social-btn:active,
+.tp-proj-arrow:active {
+  transform: translateY(2px);
+  box-shadow: var(--t-btn-3d-active);
+}
+
+.card-cat-pill,
+.card-tag-pill,
+.card-kind-badge,
+.header-cat-pill,
+.header-tag-pill,
+.header-lab-link,
+.custom-toc-link {
+  box-shadow: var(--t-pill-3d);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.card-cat-pill:hover,
+.card-tag-pill:hover,
+.card-kind-badge:hover,
+.header-cat-pill:hover,
+.header-tag-pill:hover,
+.header-lab-link:hover,
+.custom-toc-link:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--t-pill-3d-hover);
+}
+
+.card-cat-pill:active,
+.card-tag-pill:active,
+.card-kind-badge:active,
+.header-cat-pill:active,
+.header-tag-pill:active,
+.header-lab-link:active,
+.custom-toc-link:active {
+  transform: translateY(1px);
+  box-shadow: var(--t-pill-3d-active);
 }

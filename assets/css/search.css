@@ -749,8 +749,8 @@ html[data-bs-theme="light"] .kp-panic-screen {
   color: var(--t-text-muted) !important;
   background-color: rgba(148, 163, 184, 0.08) !important;
   border-color: var(--t-border) !important;
-  box-shadow: none !important;
-  transition: color 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+  box-shadow: var(--t-pill-3d) !important;
+  transition: transform 0.14s ease, color 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
 .term-search-note-card.is-read-completed:hover .card-title-pin,
