@@ -3,6 +3,7 @@ main > article:not(.card-wrapper):not(.term-search-card) > header {
   background-color: var(--t-surface);
   border: 2px dotted var(--t-accent-border);
   border-radius: 8px;
+  box-shadow: var(--t-btn-3d);
   padding: 1.35rem 1.5rem 1.1rem;
   margin-top: 0.85rem !important;
   margin-bottom: 1.45rem !important;
