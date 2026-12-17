@@ -477,7 +477,7 @@
             card.classList.remove('is-touch-sweep');
           }
         });
-      }, { threshold: 0.2 });
+      }, { threshold: 0.05 });
     }
 
     list.querySelectorAll('article.card-wrapper:not([data-sweep-observed])').forEach(function (card) {
@@ -1275,7 +1275,7 @@
             clearTorchLoop(el);
           }
         });
-      }, { threshold: 0.2 });
+      }, { threshold: 0.05 });
 
       function observeSweepables() {
         document.querySelectorAll(sweepSel).forEach(function (el) {

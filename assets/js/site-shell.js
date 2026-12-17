@@ -152,7 +152,20 @@
     var lastClientX = null;
     var lastClientY = null;
     var rafId = 0;
+    var mobileCanvas = null;
+    var mobileCtx = null;
     var mobileSweepRaf = 0;
+
+    function ensureMobileCanvas() {
+      if (mobileCanvas && mobileCanvas.isConnected) return mobileCanvas;
+      mobileCanvas = document.createElement('canvas');
+      mobileCanvas.id = 'cybergrid-mobile-canvas';
+      mobileCanvas.setAttribute('aria-hidden', 'true');
+      mobileCanvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;';
+      mainWrap.insertBefore(mobileCanvas, mainWrap.firstChild);
+      mobileCtx = mobileCanvas.getContext('2d');
+      return mobileCanvas;
+    }
 
     function applyPoint() {
       rafId = 0;
@@ -167,16 +180,70 @@
 
     function runMobileSweep(ts) {
       mobileSweepRaf = 0;
-      if (!isMobileOrTouch()) return;
-      var vw = window.innerWidth || document.documentElement.clientWidth || 360;
-      var vh = window.innerHeight || document.documentElement.clientHeight || 640;
-      var t = (ts || performance.now()) * 0.0008;
-      var cx = vw * (0.5 + 0.46 * Math.sin(t));
-      var cy = vh * (0.48 + 0.38 * Math.cos(t * 0.77));
-      var rect = mainWrap.getBoundingClientRect();
-      mainWrap.style.setProperty('--gx', Math.round(cx - rect.left) + 'px');
-      mainWrap.style.setProperty('--gy', Math.round(cy - rect.top) + 'px');
-      mainWrap.classList.add('is-grid-active');
+      if (!isMobileOrTouch()) {
+        if (mobileCanvas && mobileCanvas.parentNode) mobileCanvas.parentNode.removeChild(mobileCanvas);
+        return;
+      }
+      ensureMobileCanvas();
+      if (mobileCtx) {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var vw = window.innerWidth || document.documentElement.clientWidth || 360;
+        var vh = window.innerHeight || document.documentElement.clientHeight || 640;
+        var targetW = Math.round(vw * dpr);
+        var targetH = Math.round(vh * dpr);
+        if (mobileCanvas.width !== targetW || mobileCanvas.height !== targetH) {
+          mobileCanvas.width = targetW;
+          mobileCanvas.height = targetH;
+        }
+        mobileCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        mobileCtx.clearRect(0, 0, vw, vh);
+
+        var t = (ts || performance.now()) * 0.00085;
+        var cx = vw * (0.5 + 0.45 * Math.sin(t));
+        var cy = vh * (0.48 + 0.38 * Math.cos(t * 0.77));
+        var radius = 250;
+
+        var rect = mainWrap.getBoundingClientRect();
+        var step = 26;
+        var ox = ((rect.left % step) + step) % step;
+        var oy = ((rect.top % step) + step) % step;
+
+        var isLight = document.documentElement.getAttribute('data-mode') === 'light' ||
+          document.documentElement.getAttribute('data-bs-theme') === 'light';
+        var glowColor = (window.getComputedStyle(document.documentElement).getPropertyValue('--t-grid-glow') || '').trim() ||
+          (isLight ? 'rgba(21, 128, 61, 0.34)' : 'rgba(74, 222, 128, 0.42)');
+
+        mobileCtx.save();
+        mobileCtx.beginPath();
+        mobileCtx.strokeStyle = glowColor;
+        mobileCtx.lineWidth = 1;
+
+        var startX = Math.floor((cx - radius - ox) / step) * step + ox;
+        var endX = cx + radius;
+        for (var gx = startX; gx <= endX; gx += step) {
+          var px = Math.floor(gx) + 0.5;
+          mobileCtx.moveTo(px, Math.max(0, cy - radius));
+          mobileCtx.lineTo(px, Math.min(vh, cy + radius));
+        }
+
+        var startY = Math.floor((cy - radius - oy) / step) * step + oy;
+        var endY = cy + radius;
+        for (var gy = startY; gy <= endY; gy += step) {
+          var py = Math.floor(gy) + 0.5;
+          mobileCtx.moveTo(Math.max(0, cx - radius), py);
+          mobileCtx.lineTo(Math.min(vw, cx + radius), py);
+        }
+        mobileCtx.stroke();
+
+        mobileCtx.globalCompositeOperation = 'destination-in';
+        var grad = mobileCtx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+        grad.addColorStop(0, 'rgba(0, 0, 0, 0.96)');
+        grad.addColorStop(0.5, 'rgba(0, 0, 0, 0.55)');
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        mobileCtx.fillStyle = grad;
+        mobileCtx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+        mobileCtx.restore();
+      }
       mobileSweepRaf = window.requestAnimationFrame(runMobileSweep);
     }
 
