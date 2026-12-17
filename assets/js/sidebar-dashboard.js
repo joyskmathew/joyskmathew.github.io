@@ -1200,20 +1200,14 @@
       ].join(', ');
 
       var sweepRafs = new WeakMap();
-      var sweepLoops = new WeakMap();
       var visibleSet = new Set();
 
       function runAutoTorchSweep(el) {
         var prevRaf = sweepRafs.get(el);
         if (prevRaf) cancelAnimationFrame(prevRaf);
-        var duration = 1450;
+        var duration = 1350;
         var start = performance.now();
         el.classList.add('is-touch-active');
-        if (el.classList.contains('card-wrapper')) {
-          el.classList.remove('is-touch-sweep');
-          void el.offsetWidth;
-          el.classList.add('is-touch-sweep');
-        }
 
         function frame(now) {
           if (!el.isConnected || !visibleSet.has(el)) {
@@ -1238,41 +1232,26 @@
         sweepRafs.set(el, requestAnimationFrame(frame));
       }
 
-      function scheduleTorchLoop(el, initialDelay) {
-        if (sweepLoops.has(el)) return;
-        var timer = setTimeout(function tick() {
-          if (!el.isConnected || !visibleSet.has(el)) {
-            sweepLoops.delete(el);
-            return;
-          }
-          runAutoTorchSweep(el);
-          sweepLoops.set(el, setTimeout(tick, 3200));
-        }, initialDelay);
-        sweepLoops.set(el, timer);
-      }
-
-      function clearTorchLoop(el) {
-        var t = sweepLoops.get(el);
-        if (t) clearTimeout(t);
-        sweepLoops.delete(el);
-        var prevRaf = sweepRafs.get(el);
-        if (prevRaf) cancelAnimationFrame(prevRaf);
-        sweepRafs.delete(el);
-        el.classList.remove('is-touch-active');
-      }
-
       var initialIdx = 0;
       var elemObserver = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           var el = entry.target;
           if (entry.isIntersecting) {
             visibleSet.add(el);
-            var delay = 150 + (initialIdx % 4) * 350;
+            var delay = el.getAttribute('data-torch-initial') ? 100 : (160 + (initialIdx % 4) * 240);
+            el.setAttribute('data-torch-initial', '1');
             initialIdx++;
-            scheduleTorchLoop(el, delay);
+            setTimeout(function () {
+              if (el.isConnected && visibleSet.has(el)) {
+                runAutoTorchSweep(el);
+              }
+            }, delay);
           } else {
             visibleSet.delete(el);
-            clearTorchLoop(el);
+            var prevRaf = sweepRafs.get(el);
+            if (prevRaf) cancelAnimationFrame(prevRaf);
+            sweepRafs.delete(el);
+            el.classList.remove('is-touch-active');
           }
         });
       }, { threshold: 0.05 });
