@@ -43,7 +43,7 @@ content:
           multiple: true
           max: 2
           values:
-            - Internships
+            - Cybrot
 
       - name: new_categories
         label: New Categories (Optional)
@@ -161,7 +161,7 @@ content:
           multiple: true
           max: 2
           values:
-            - Internships
+            - Cybrot
 
       - name: new_categories
         label: New Categories (Optional)
@@ -313,7 +313,7 @@ content:
           multiple: true
           max: 2
           values:
-            - Internships
+            - Cybrot
 
       - name: new_categories
         label: New Categories (Optional)
