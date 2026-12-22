@@ -943,7 +943,7 @@ html[data-bs-theme="light"] .kp-panic-screen {
   overflow: hidden;
 }
 
-#kp-arena-canvas {
+.kp-arena-canvas {
   position: absolute;
   inset: 0;
   width: 100%;
