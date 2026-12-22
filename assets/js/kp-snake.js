@@ -81,11 +81,6 @@
         '</header>' +
         '<div class="kp-arena">' +
           '<canvas class="kp-arena-canvas" aria-hidden="true"></canvas>' +
-          '<div class="kp-arena-content">' +
-            '<pre class="kp-ascii" aria-hidden="true"></pre>' +
-            '<div class="kp-title"></div>' +
-            '<p class="kp-subtitle"></p>' +
-          '</div>' +
           '<div class="kp-arena-status kp-arena-win" hidden>' +
             '<i class="fas fa-trophy" aria-hidden="true"></i>' +
             '<span class="kp-status-text">' + esc(winLabel) + '</span>' +
@@ -93,13 +88,19 @@
           '</div>' +
           '<div class="kp-arena-status kp-arena-gameover" hidden>' +
             '<i class="fas fa-skull-crossbones" aria-hidden="true"></i>' +
-            '<span class="kp-status-text">Game Over · Snake hit itself!</span>' +
+            '<span class="kp-status-text kp-gameover-msg">Game Over!</span>' +
             '<button type="button" class="kp-mini-btn kp-restart-btn">Restart</button>' +
+          '</div>' +
+          '<div class="kp-arena-content">' +
+            '<pre class="kp-ascii" aria-hidden="true"></pre>' +
+            '<div class="kp-title"></div>' +
+            '<p class="kp-subtitle"></p>' +
           '</div>' +
         '</div>' +
         '<footer class="kp-arena-footer">' +
           '<div class="kp-arena-actions">' +
-            '<span class="kp-arena-play-hint">Use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> to play Snake</span>' +
+            '<span class="kp-arena-play-hint kp-hint-desktop">Use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> to play Snake</span>' +
+            '<span class="kp-arena-play-hint kp-hint-mobile">Use D-pad or Swipe to play Snake</span>' +
             '<span class="kp-arena-or" aria-hidden="true">OR</span>' +
             '<button type="button" class="kp-action-btn kp-home-btn">' +
               '<i class="fas fa-terminal" aria-hidden="true"></i>' +
@@ -127,6 +128,7 @@
     var fillEl = hostEl.querySelector('.kp-arena-progress-fill');
     var winEl = hostEl.querySelector('.kp-arena-win');
     var gameOverEl = hostEl.querySelector('.kp-arena-gameover');
+    var gameOverMsgEl = hostEl.querySelector('.kp-gameover-msg');
     var homeBtn = hostEl.querySelector('.kp-home-btn');
 
     if (homeBtn) {
@@ -177,8 +179,8 @@
     updateTelemetry();
 
     function spawnSnakeAtStart() {
-      var sx = Math.max(3, Math.floor(cols * 0.16));
-      var sy = Math.max(2, rows - 2);
+      var sx = Math.min(cols - 1, 4);
+      var sy = Math.max(0, rows - 1);
       snake = [
         { x: sx, y: sy },
         { x: Math.max(0, sx - 1), y: sy },
@@ -317,19 +319,34 @@
       }
     }
 
+    function triggerGameOver(gx, gy, msg) {
+      gameOver = true;
+      var c = themeColors();
+      spawnBurst(gx * CELL + CELL * 0.5, gy * CELL + CELL * 0.5, c.danger, 14);
+      if (gameOverMsgEl) gameOverMsgEl.textContent = msg;
+      if (gameOverEl) gameOverEl.hidden = false;
+    }
+
     function stepSnake() {
       if (!started || won || gameOver) return;
       dir = nextDir;
-      var nx = (snake[0].x + dir.x + cols) % cols;
-      var ny = (snake[0].y + dir.y + rows) % rows;
+      var nx = snake[0].x + dir.x;
+      var ny = snake[0].y + dir.y;
+
+      /* Edge/wall collision triggers Game Over */
+      if (nx < 0 || nx >= cols || ny < 0 || ny >= rows) {
+        triggerGameOver(
+          Math.max(0, Math.min(cols - 1, nx)),
+          Math.max(0, Math.min(rows - 1, ny)),
+          'Game Over · Hit the wall!'
+        );
+        return;
+      }
 
       /* Self-collision triggers Game Over */
       for (var i = 0; i < snake.length - 1; i++) {
         if (snake[i].x === nx && snake[i].y === ny) {
-          gameOver = true;
-          var c = themeColors();
-          spawnBurst(nx * CELL + CELL * 0.5, ny * CELL + CELL * 0.5, c.danger, 14);
-          if (gameOverEl) gameOverEl.hidden = false;
+          triggerGameOver(nx, ny, 'Game Over · Snake hit itself!');
           return;
         }
       }
