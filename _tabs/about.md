@@ -19,8 +19,8 @@ platforms:
     url: https://tryhackme.com/p/0xCyNj4X
   - name: HackTheBox
     url: https://app.hackthebox.com/profile
-  - name: Codelively
-    url: https://www.codelively.com
+  - name: Codelivly
+    url: https://codelivly.com/profile/0xcynj4x
   - name: SOC Simulator
     url: https://www.socsimulator.com/u/0xcynj4x
 summary: >-
