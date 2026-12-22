@@ -1066,18 +1066,22 @@ html[data-bs-theme="light"] .kp-panic-screen {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
+  gap: 0.65rem 0.9rem;
 }
 
-.kp-action-btn--primary {
-  border-color: var(--t-accent-border) !important;
-  background-color: var(--t-accent-soft) !important;
-  color: var(--t-accent) !important;
+.kp-arena-play-hint {
+  font-size: 0.78rem;
+  color: var(--t-text-muted);
+  line-height: 1.5;
+  text-align: center;
 }
 
-.kp-action-btn--primary.is-playing {
-  opacity: 0.7;
-  cursor: default;
+.kp-arena-or {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--t-accent);
+  opacity: 0.85;
 }
 
 .kp-snake-pad-btn {
