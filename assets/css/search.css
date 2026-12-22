@@ -826,10 +826,6 @@ html[data-bs-theme="light"] .kp-panic-screen {
   white-space: nowrap;
 }
 
-.kp-arena-sep {
-  opacity: 0.5;
-}
-
 .kp-arena-pct {
   color: var(--t-accent);
   font-weight: 700;

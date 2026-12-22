@@ -71,8 +71,6 @@
             '<span>TERMINAL</span>' +
           '</div>' +
           '<div class="kp-arena-telemetry" aria-live="polite">' +
-            '<span class="kp-arena-left">0 / 0</span>' +
-            '<span class="kp-arena-sep">·</span>' +
             '<span class="kp-arena-pct">0%</span>' +
           '</div>' +
           '<div class="kp-arena-progress-track" aria-hidden="true">' +
@@ -125,7 +123,6 @@
     var asciiEl = hostEl.querySelector('.kp-ascii');
     var titleEl = hostEl.querySelector('.kp-title');
     var subEl = hostEl.querySelector('.kp-subtitle');
-    var leftEl = hostEl.querySelector('.kp-arena-left');
     var pctEl = hostEl.querySelector('.kp-arena-pct');
     var fillEl = hostEl.querySelector('.kp-arena-progress-fill');
     var winEl = hostEl.querySelector('.kp-arena-win');
@@ -174,7 +171,6 @@
     function updateTelemetry() {
       var eaten = total - remaining;
       var pct = total > 0 ? Math.round((eaten / total) * 100) : 100;
-      if (leftEl) leftEl.textContent = eaten + ' / ' + total;
       if (pctEl) pctEl.textContent = pct + '%';
       if (fillEl) fillEl.style.width = pct + '%';
     }
@@ -182,7 +178,7 @@
 
     function spawnSnakeAtStart() {
       var sx = Math.min(cols - 1, 4);
-      var sy = Math.max(0, rows - 1);
+      var sy = Math.max(0, rows - 2);
       snake = [
         { x: sx, y: sy },
         { x: Math.max(0, sx - 1), y: sy },
