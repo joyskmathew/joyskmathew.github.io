@@ -5,41 +5,83 @@ permalink: /404.html
 dynamic_title: false
 ---
 
-<div id="kp-snake-arena" class="kp-panic-screen kp-arena" role="region" aria-label="404 Page Not Found">
-  <canvas id="kp-arena-canvas" aria-hidden="true"></canvas>
+<div class="kp-panic-screen kp-arena-page" role="region" aria-label="404 Page Not Found">
+  <div class="kp-arena-shell">
+    <header class="kp-arena-topbar">
+      <div class="kp-arena-brand">
+        <span class="kp-arena-led" aria-hidden="true"></span>
+        <span class="kp-arena-code">404</span>
+        <span class="kp-arena-route" id="kp-404-route">~/unknown</span>
+      </div>
 
-  <div class="kp-arena-content">
-    <pre id="kp-ascii-art" class="kp-ascii" aria-hidden="true">    ___        ___        ___   
+      <div class="kp-arena-telemetry" aria-live="polite">
+        <div class="kp-arena-stats">
+          <span id="kp-arena-left">0 / 0 eaten</span>
+          <span id="kp-arena-pct" class="kp-arena-pct">0%</span>
+        </div>
+        <div class="kp-arena-progress-track" aria-hidden="true">
+          <div id="kp-arena-progress-fill" class="kp-arena-progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <div id="kp-snake-arena" class="kp-arena">
+      <canvas id="kp-arena-canvas" aria-hidden="true"></canvas>
+
+      <div class="kp-arena-content">
+        <pre id="kp-ascii-art" class="kp-ascii" aria-hidden="true">    ___        ___        ___   
    /   |      / _ \      /   |  
   / /| |     | | | |    / /| |  
  / /_| |_    | | | |   / /_| |_ 
 |____   _|   | |_| |  |____   _|
      |_|      \___/        |_|  </pre>
 
-    <h1 id="kp-error-title" class="kp-title" data-toc-skip>bash: <span id="kp-404-path">route</span>: No such file or directory</h1>
-    <p id="kp-error-sub" class="kp-subtitle">VFS: Unable to mount requested path in ~/write-ups/.</p>
+        <h1 id="kp-error-title" class="kp-title" data-toc-skip>bash: <span id="kp-404-path">route</span>: No such file or directory</h1>
+        <p id="kp-error-sub" class="kp-subtitle">VFS: Unable to mount requested path in ~/write-ups/.</p>
+      </div>
 
-    <div id="kp-arena-hud" class="kp-arena-hud">
-      <span>Eat all 404 &amp; error text to auto-redirect</span>
-      <span class="kp-arena-sep">·</span>
-      <span id="kp-arena-left">Left: --</span>
+      <div id="kp-arena-prompt" class="kp-arena-prompt">
+        <button type="button" id="kp-play-btn" class="kp-play-btn">
+          <i class="fas fa-play" aria-hidden="true"></i>
+          <span>Play Snake</span>
+        </button>
+        <p class="kp-prompt-desc">
+          Eat every <code>404</code> &amp; error token to auto-redirect home
+        </p>
+        <div class="kp-keycaps" aria-hidden="true">
+          <span class="kp-keycap-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
+          <span class="kp-keycap-sep">or</span>
+          <span class="kp-keycap-group"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>
+          <span class="kp-keycap-sep kp-touch-only">/ Swipe</span>
+        </div>
+      </div>
+
+      <div id="kp-arena-win" class="kp-arena-win" hidden>
+        <i class="fas fa-check-circle" aria-hidden="true"></i>
+        <span>404 Cleared! Redirecting to ~/write-ups/…</span>
+      </div>
     </div>
 
-    <div class="kp-actions">
+    <footer class="kp-arena-footer">
       <button type="button" class="kp-action-btn" onclick="window.location.href='{{ '/' | relative_url }}'">
         <i class="fas fa-terminal" aria-hidden="true"></i>
         <span>cd ~/write-ups/</span>
       </button>
-    </div>
 
-    <div class="kp-snake-dpad" aria-label="Touch directional controls">
-      <button type="button" class="kp-snake-pad-btn" data-dir="up" aria-label="Move Up"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>
-      <div class="kp-snake-dpad-mid">
-        <button type="button" class="kp-snake-pad-btn" data-dir="left" aria-label="Move Left"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
-        <button type="button" class="kp-snake-pad-btn" data-dir="down" aria-label="Move Down"><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
-        <button type="button" class="kp-snake-pad-btn" data-dir="right" aria-label="Move Right"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+      <div class="kp-arena-footer-hint" aria-hidden="true">
+        <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>
+        <span>Move snake · Eat text to clear</span>
       </div>
-    </div>
+
+      <div class="kp-snake-dpad" aria-label="Touch directional controls">
+        <button type="button" class="kp-snake-pad-btn" data-dir="up" aria-label="Move Up"><i class="fas fa-chevron-up" aria-hidden="true"></i></button>
+        <div class="kp-snake-dpad-mid">
+          <button type="button" class="kp-snake-pad-btn" data-dir="left" aria-label="Move Left"><i class="fas fa-chevron-left" aria-hidden="true"></i></button>
+          <button type="button" class="kp-snake-pad-btn" data-dir="down" aria-label="Move Down"><i class="fas fa-chevron-down" aria-hidden="true"></i></button>
+          <button type="button" class="kp-snake-pad-btn" data-dir="right" aria-label="Move Right"><i class="fas fa-chevron-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </footer>
   </div>
 </div>
 
@@ -47,9 +89,10 @@ dynamic_title: false
 (function () {
   var homeUrl = {{ '/' | relative_url | jsonify }};
   var pathEl = document.getElementById('kp-404-path');
-  if (pathEl && window.location && window.location.pathname) {
-    pathEl.textContent = window.location.pathname;
-  }
+  var routeBadgeEl = document.getElementById('kp-404-route');
+  var rawPath = (window.location && window.location.pathname) ? window.location.pathname : '/unknown';
+  if (pathEl) pathEl.textContent = rawPath;
+  if (routeBadgeEl) routeBadgeEl.textContent = rawPath;
 
   var arena = document.getElementById('kp-snake-arena');
   var canvas = document.getElementById('kp-arena-canvas');
@@ -57,6 +100,12 @@ dynamic_title: false
   var titleEl = document.getElementById('kp-error-title');
   var subEl = document.getElementById('kp-error-sub');
   var leftEl = document.getElementById('kp-arena-left');
+  var pctEl = document.getElementById('kp-arena-pct');
+  var fillEl = document.getElementById('kp-arena-progress-fill');
+  var promptEl = document.getElementById('kp-arena-prompt');
+  var playBtn = document.getElementById('kp-play-btn');
+  var winEl = document.getElementById('kp-arena-win');
+
   if (!arena || !canvas || !canvas.getContext || !asciiEl || !titleEl || !subEl) return;
 
   var ctx = canvas.getContext('2d');
@@ -105,11 +154,17 @@ dynamic_title: false
   tokenizeWords(subEl);
 
   var edibles = Array.prototype.slice.call(arena.querySelectorAll('.kp-edible'));
-  var remaining = edibles.length;
-  function updateLeftLabel() {
-    if (leftEl) leftEl.textContent = 'Left: ' + remaining;
+  var total = edibles.length;
+  var remaining = total;
+
+  function updateTelemetry() {
+    var eaten = total - remaining;
+    var pct = total > 0 ? Math.round((eaten / total) * 100) : 100;
+    if (leftEl) leftEl.textContent = eaten + ' / ' + total + ' eaten';
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (fillEl) fillEl.style.width = pct + '%';
   }
-  updateLeftLabel();
+  updateTelemetry();
 
   var CELL = 18;
   var cols = 20;
@@ -121,21 +176,21 @@ dynamic_title: false
   var won = false;
   var particles = [];
   var lastTick = 0;
-  var tickMs = 95;
+  var tickMs = 92;
 
   function resizeArena() {
     var rect = arena.getBoundingClientRect();
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = Math.max(240, Math.round(rect.width));
-    var h = Math.max(280, Math.round(rect.height));
+    var h = Math.max(260, Math.round(rect.height));
     canvas.width = Math.round(w * dpr);
     canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cols = Math.max(10, Math.floor(w / CELL));
-    rows = Math.max(10, Math.floor(h / CELL));
+    cols = Math.max(12, Math.floor(w / CELL));
+    rows = Math.max(12, Math.floor(h / CELL));
     if (!snake.length) {
-      var sx = Math.floor(cols * 0.2);
-      var sy = Math.floor(rows * 0.82);
+      var sx = Math.max(3, Math.floor(cols * 0.16));
+      var sy = Math.max(2, Math.floor(rows * 0.48));
       snake = [
         { x: sx, y: sy },
         { x: Math.max(0, sx - 1), y: sy },
@@ -197,15 +252,15 @@ dynamic_title: false
     }
 
     if (ateAny) {
-      updateLeftLabel();
+      updateTelemetry();
       var tail = snake[snake.length - 1];
       snake.push({ x: tail.x, y: tail.y });
       if (remaining <= 0) {
         won = true;
-        if (leftEl) leftEl.textContent = 'Cleared! Redirecting...';
+        if (winEl) winEl.hidden = false;
         setTimeout(function () {
           window.location.href = homeUrl;
-        }, 650);
+        }, 700);
       }
     }
   }
@@ -258,30 +313,40 @@ dynamic_title: false
       ctx.restore();
     }
 
-    /* Draw snake */
-    if (started || snake.length) {
-      for (var s = snake.length - 1; s >= 0; s--) {
-        var seg = snake[s];
-        var pad = s === 0 ? 1.5 : 2.5;
-        var rx = seg.x * CELL + pad;
-        var ry = seg.y * CELL + pad;
-        var rw = CELL - pad * 2;
-        ctx.save();
-        ctx.fillStyle = s === 0 ? c.accentHover : c.accent;
-        ctx.globalAlpha = s === 0 ? 0.96 : Math.max(0.4, 0.88 - s * 0.015);
-        if (s === 0) {
-          ctx.shadowColor = c.accent;
-          ctx.shadowBlur = 10;
-        }
-        ctx.beginPath();
-        if (ctx.roundRect) ctx.roundRect(rx, ry, rw, rw, 4);
-        else ctx.rect(rx, ry, rw, rw);
-        ctx.fill();
-        ctx.restore();
+    /* Draw snake with subtle idle pulse before start */
+    var idlePulse = !started ? (0.65 + 0.35 * Math.sin(now * 0.006)) : 1;
+    for (var s = snake.length - 1; s >= 0; s--) {
+      var seg = snake[s];
+      var pad = s === 0 ? 1.5 : 2.5;
+      var rx = seg.x * CELL + pad;
+      var ry = seg.y * CELL + pad;
+      var rw = CELL - pad * 2;
+      ctx.save();
+      ctx.fillStyle = s === 0 ? c.accentHover : c.accent;
+      ctx.globalAlpha = (s === 0 ? 0.96 : Math.max(0.42, 0.88 - s * 0.014)) * idlePulse;
+      if (s === 0) {
+        ctx.shadowColor = c.accent;
+        ctx.shadowBlur = started ? 10 : 14;
       }
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(rx, ry, rw, rw, 4);
+      else ctx.rect(rx, ry, rw, rw);
+      ctx.fill();
+      ctx.restore();
     }
 
     window.requestAnimationFrame(renderFrame);
+  }
+
+  function startGame(initialDir) {
+    if (!started) {
+      started = true;
+      lastTick = performance.now();
+      if (promptEl) promptEl.classList.add('is-hidden');
+    }
+    if (initialDir) {
+      nextDir = initialDir;
+    }
   }
 
   function setDirection(name) {
@@ -294,11 +359,13 @@ dynamic_title: false
     var cand = map[name];
     if (!cand) return;
     if (started && cand.x === -dir.x && cand.y === -dir.y) return;
-    nextDir = cand;
-    if (!started) {
-      started = true;
-      lastTick = performance.now();
-    }
+    startGame(cand);
+  }
+
+  if (playBtn) {
+    playBtn.addEventListener('click', function () {
+      setDirection('right');
+    });
   }
 
   document.querySelectorAll('.kp-snake-pad-btn').forEach(function (btn) {
