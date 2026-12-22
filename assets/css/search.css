@@ -896,6 +896,11 @@ html[data-bs-theme="light"] .kp-panic-screen {
   text-align: center !important;
 }
 
+.kp-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 .kp-edible {
   display: inline-block;
   transition: opacity 0.14s ease, transform 0.14s ease;

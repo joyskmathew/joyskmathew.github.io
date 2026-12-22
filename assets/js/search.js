@@ -435,7 +435,7 @@
               homeUrl: homeUrl,
               errorLine: 'find: "*' + q + '*": No such file or directory',
               subtitle: '0 matches in ~/*',
-              winLabel: 'Search Cleared! All tokens eaten.'
+              winLabel: 'All tokens are eaten.'
             });
           }
           return;

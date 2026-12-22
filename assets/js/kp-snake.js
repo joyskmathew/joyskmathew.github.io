@@ -16,20 +16,11 @@
     var lines = el.textContent.split('\n');
     el.innerHTML = lines.map(function (line) {
       var out = '';
-      var i = 0;
-      while (i < line.length) {
+      for (var i = 0; i < line.length; i++) {
         if (line[i] === ' ') {
           out += ' ';
-          i++;
         } else {
-          var chunk = line.slice(i, i + 2);
-          if (chunk.length === 2 && chunk[1] === ' ') {
-            out += '<span class="kp-edible">' + esc(chunk[0]) + '</span> ';
-            i += 2;
-          } else {
-            out += '<span class="kp-edible">' + esc(chunk) + '</span>';
-            i += chunk.length;
-          }
+          out += '<span class="kp-edible">' + esc(line[i]) + '</span>';
         }
       }
       return out;
@@ -41,7 +32,11 @@
     var parts = txt.split(/(\s+)/);
     el.innerHTML = parts.map(function (part) {
       if (!part || /^\s+$/.test(part)) return part;
-      return '<span class="kp-edible">' + esc(part) + '</span>';
+      var letters = '';
+      for (var i = 0; i < part.length; i++) {
+        letters += '<span class="kp-edible">' + esc(part[i]) + '</span>';
+      }
+      return '<span class="kp-word">' + letters + '</span>';
     }).join('');
   }
 
@@ -56,7 +51,7 @@
     var asciiText = opts.ascii || DEFAULT_ASCII;
     var errorLine = opts.errorLine || 'bash: route: No such file or directory';
     var subtitle = opts.subtitle || 'VFS: Unable to mount requested path in ~/write-ups/.';
-    var winLabel = opts.winLabel || 'Cleared! All tokens eaten.';
+    var winLabel = opts.winLabel || 'All tokens are eaten.';
 
     hostEl.innerHTML =
       '<div class="kp-arena-shell">' +
@@ -285,7 +280,7 @@
       var head = snake[0];
       var hx = head.x * CELL + CELL * 0.5;
       var hy = head.y * CELL + CELL * 0.5;
-      var pad = 11;
+      var pad = 4;
       var ateAny = false;
       var colors = themeColors();
 
