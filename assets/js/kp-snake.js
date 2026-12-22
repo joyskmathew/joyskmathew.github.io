@@ -82,14 +82,16 @@
         '<div class="kp-arena">' +
           '<canvas class="kp-arena-canvas" aria-hidden="true"></canvas>' +
           '<div class="kp-arena-status kp-arena-win" hidden>' +
-            '<i class="fas fa-trophy" aria-hidden="true"></i>' +
-            '<span class="kp-status-text">' + esc(winLabel) + '</span>' +
-            '<button type="button" class="kp-mini-btn kp-restart-btn">Play Again</button>' +
+            '<i class="fas fa-trophy kp-status-icon" aria-hidden="true"></i>' +
+            '<div class="kp-status-title">AREA CLEARED</div>' +
+            '<p class="kp-status-sub">' + esc(winLabel) + '</p>' +
+            '<button type="button" class="kp-mini-btn kp-restart-btn"><i class="fas fa-rotate-right" aria-hidden="true"></i><span>Play Again</span></button>' +
           '</div>' +
           '<div class="kp-arena-status kp-arena-gameover" hidden>' +
-            '<i class="fas fa-skull-crossbones" aria-hidden="true"></i>' +
-            '<span class="kp-status-text kp-gameover-msg">Game Over!</span>' +
-            '<button type="button" class="kp-mini-btn kp-restart-btn">Restart</button>' +
+            '<i class="fas fa-skull-crossbones kp-status-icon" aria-hidden="true"></i>' +
+            '<div class="kp-status-title">GAME OVER</div>' +
+            '<p class="kp-status-sub kp-gameover-msg">You collided with the arena.</p>' +
+            '<button type="button" class="kp-mini-btn kp-restart-btn"><i class="fas fa-rotate-right" aria-hidden="true"></i><span>Try Again</span></button>' +
           '</div>' +
           '<div class="kp-arena-content">' +
             '<pre class="kp-ascii" aria-hidden="true"></pre>' +
@@ -338,7 +340,7 @@
         triggerGameOver(
           Math.max(0, Math.min(cols - 1, nx)),
           Math.max(0, Math.min(rows - 1, ny)),
-          'Game Over · Hit the wall!'
+          'You hit the arena boundary.'
         );
         return;
       }
@@ -346,7 +348,7 @@
       /* Self-collision triggers Game Over */
       for (var i = 0; i < snake.length - 1; i++) {
         if (snake[i].x === nx && snake[i].y === ny) {
-          triggerGameOver(nx, ny, 'Game Over · Snake hit itself!');
+          triggerGameOver(nx, ny, 'You collided with your own tail.');
           return;
         }
       }

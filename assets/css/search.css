@@ -931,21 +931,23 @@ html[data-bs-theme="light"] .kp-panic-screen {
 
 .kp-arena-status {
   position: absolute;
-  top: 0.75rem;
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
+  transform: translate(-50%, -50%);
   z-index: 6;
-  max-width: calc(100% - 1.5rem);
-  display: inline-flex;
-  flex-wrap: wrap;
+  width: min(340px, calc(100% - 2rem));
+  display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  padding: 0.55rem 0.95rem;
-  border-radius: 10px;
-  font-size: 0.8rem;
-  font-weight: 700;
-  box-shadow: var(--t-pill-3d);
+  gap: 0.55rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: 14px;
+  background-color: var(--t-surface);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  text-align: center;
+  box-shadow: var(--t-btt-shadow);
 }
 
 .kp-arena-status[hidden] {
@@ -953,28 +955,49 @@ html[data-bs-theme="light"] .kp-panic-screen {
 }
 
 .kp-arena-win {
-  border: 1px solid var(--t-accent);
-  background-color: var(--t-accent-soft);
+  border: 1.5px dotted var(--t-accent-border);
   color: var(--t-accent);
 }
 
 .kp-arena-gameover {
-  border: 1px solid var(--kp-err-border);
-  background-color: var(--kp-err-soft);
+  border: 1.5px dotted var(--kp-err-border);
   color: var(--kp-err);
+}
+
+.kp-status-icon {
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.kp-status-title {
+  font-size: clamp(1.25rem, 3.6vw, 1.6rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+}
+
+.kp-status-sub {
+  margin: 0 !important;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--t-text-muted);
+  text-align: center !important;
 }
 
 .kp-mini-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.28rem 0.68rem;
-  border-radius: 6px;
+  gap: 0.45rem;
+  margin: 0.35rem auto 0;
+  padding: 0.5rem 1.15rem;
+  border-radius: 8px;
   border: 1px solid currentColor;
   background-color: var(--t-topbar-control-bg);
   color: inherit;
   font-family: 'JetBrains Mono', monospace;
-  font-size: 0.74rem;
+  font-size: 0.8rem;
   font-weight: 700;
   box-shadow: var(--t-pill-3d);
   cursor: pointer;
