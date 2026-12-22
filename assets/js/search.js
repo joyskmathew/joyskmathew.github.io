@@ -378,7 +378,9 @@
           updatePromptFindCommand('', 0);
           mobileMeta.classList.remove('is-visible');
           mobileMeta.innerHTML = '';
-          results.innerHTML = '';
+          var prevArena2 = results.querySelector('.kp-arena-page');
+        if (prevArena2 && typeof prevArena2._kpDestroy === 'function') prevArena2._kpDestroy();
+        results.innerHTML = '';
           return;
         }
 
@@ -417,68 +419,30 @@
         mobileMeta.appendChild(mRight);
 
         if (!scored.length) {
-          var cleanFind = formatFindPattern(q);
-          var existingEmpty = results.querySelector('.term-search-empty-term');
-          if (existingEmpty) {
-            var qNode = existingEmpty.querySelector('.empty-query-val');
-            if (qNode) qNode.textContent = q;
-            var qLogNode = existingEmpty.querySelector('.empty-log-query');
-            if (qLogNode) qLogNode.textContent = 'find ~/write-ups/ -iname "*' + cleanFind + '*" -> 0 matches';
-            return;
-          }
-
-          results.innerHTML = '';
+          var prevArena = results.querySelector('.kp-arena-page');
+          if (prevArena && typeof prevArena._kpDestroy === 'function') prevArena._kpDestroy();
+          var prevArena2 = results.querySelector('.kp-arena-page');
+        if (prevArena2 && typeof prevArena2._kpDestroy === 'function') prevArena2._kpDestroy();
+        results.innerHTML = '';
           var termEmpty = document.createElement('div');
-          termEmpty.className = 'kp-panic-screen';
+          termEmpty.className = 'kp-panic-screen kp-arena-page';
           termEmpty.setAttribute('role', 'status');
-
-          var asciiEl = document.createElement('pre');
-          asciiEl.className = 'kp-ascii';
-          asciiEl.setAttribute('aria-hidden', 'true');
-          asciiEl.textContent = [
-            '    ___        ___        ___   ',
-            '   /   |      / _ \\      /   |  ',
-            '  / /| |     | | | |    / /| |  ',
-            ' / /_| |_    | | | |   / /_| |_ ',
-            '|____   _|   | |_| |  |____   _|',
-            '     |_|      \\___/        |_|  '
-          ].join('\n');
-
-          var titleEl = document.createElement('div');
-          titleEl.className = 'kp-title';
-          titleEl.appendChild(document.createTextNode('find: "*'));
-          var qSpan = document.createElement('span');
-          qSpan.className = 'kp-query-val';
-          qSpan.textContent = q;
-          titleEl.appendChild(qSpan);
-          titleEl.appendChild(document.createTextNode('*": No such file or directory'));
-
-          var subEl = document.createElement('p');
-          subEl.className = 'kp-subtitle';
-          subEl.textContent = '0 matches in ~/*';
-
-          var actionsEl = document.createElement('div');
-          actionsEl.className = 'kp-actions';
-
-          var homeBtn = document.createElement('button');
-          homeBtn.type = 'button';
-          homeBtn.className = 'kp-action-btn';
-          homeBtn.innerHTML = '<i class="fas fa-terminal" aria-hidden="true"></i><span>cd ~/write-ups/</span>';
-          homeBtn.addEventListener('click', function () {
-            var homeUrl = (window.CYNJ4X_SITE && window.CYNJ4X_SITE.homeUrl) || '/';
-            window.location.href = homeUrl;
-          });
-          actionsEl.appendChild(homeBtn);
-
-          termEmpty.appendChild(asciiEl);
-          termEmpty.appendChild(titleEl);
-          termEmpty.appendChild(subEl);
-          termEmpty.appendChild(actionsEl);
-
           results.appendChild(termEmpty);
+
+          if (typeof window.mountKpSnakeArena === 'function') {
+            var homeUrl = (window.CYNJ4X_SITE && window.CYNJ4X_SITE.homeUrl) || '/';
+            window.mountKpSnakeArena(termEmpty, {
+              homeUrl: homeUrl,
+              errorLine: 'find: "*' + q + '*": No such file or directory',
+              subtitle: '0 matches in ~/*',
+              winLabel: 'Search Cleared! All tokens eaten.'
+            });
+          }
           return;
         }
 
+        var prevArena2 = results.querySelector('.kp-arena-page');
+        if (prevArena2 && typeof prevArena2._kpDestroy === 'function') prevArena2._kpDestroy();
         results.innerHTML = '';
 
         var listWrap = document.createElement('div');

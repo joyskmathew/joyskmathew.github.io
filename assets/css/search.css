@@ -1031,23 +1031,61 @@ html[data-bs-theme="light"] .kp-panic-screen {
   display: none;
 }
 
-.kp-arena-win {
+.kp-arena-status {
   position: relative;
   z-index: 6;
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 1rem;
-  border-radius: 8px;
-  border: 1px solid var(--t-accent);
-  background-color: var(--t-accent-soft);
-  color: var(--t-accent);
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+  border-radius: 10px;
   font-size: 0.82rem;
   font-weight: 700;
 }
 
-.kp-arena-win[hidden] {
+.kp-arena-status[hidden] {
   display: none;
+}
+
+.kp-arena-win {
+  border: 1px solid var(--t-accent);
+  background-color: var(--t-accent-soft);
+  color: var(--t-accent);
+}
+
+.kp-arena-gameover {
+  border: 1px solid var(--kp-err-border);
+  background-color: var(--kp-err-soft);
+  color: var(--kp-err);
+}
+
+.kp-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.28rem 0.68rem;
+  border-radius: 6px;
+  border: 1px solid currentColor;
+  background-color: var(--t-topbar-control-bg);
+  color: inherit;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  box-shadow: var(--t-pill-3d);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.18s ease;
+}
+
+.kp-mini-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--t-pill-3d-hover);
+}
+
+.kp-mini-btn:active {
+  transform: translateY(1px);
+  box-shadow: var(--t-pill-3d-active);
 }
 
 .kp-arena-footer {
@@ -1056,17 +1094,18 @@ html[data-bs-theme="light"] .kp-panic-screen {
   align-items: center;
   justify-content: center;
   gap: 0.9rem;
-  padding: 0.9rem 1.15rem;
+  padding: 0.95rem 1.15rem;
   background-color: var(--t-surface-hover);
   border-top: 1.5px dotted var(--t-accent-border);
 }
 
 .kp-arena-actions {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem 0.9rem;
+  gap: 0.5rem;
+  width: 100%;
 }
 
 .kp-arena-play-hint {
