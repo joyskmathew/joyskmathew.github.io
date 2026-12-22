@@ -7,21 +7,26 @@ dynamic_title: false
 
 <div class="kp-panic-screen kp-arena-page" role="region" aria-label="404 Page Not Found">
   <div class="kp-arena-shell">
-    <header class="kp-arena-topbar">
-      <div class="kp-arena-brand">
-        <span class="kp-arena-led" aria-hidden="true"></span>
-        <span class="kp-arena-code">404</span>
-        <span class="kp-arena-route" id="kp-404-route">~/unknown</span>
+    <header class="kp-arena-titlebar">
+      <div class="kp-arena-dots" aria-hidden="true">
+        <span class="kp-dot kp-dot--red"></span>
+        <span class="kp-dot kp-dot--amber"></span>
+        <span class="kp-dot kp-dot--green"></span>
+      </div>
+
+      <div class="kp-arena-title">
+        <i class="fas fa-terminal" aria-hidden="true"></i>
+        <span>404 · SNAKE</span>
       </div>
 
       <div class="kp-arena-telemetry" aria-live="polite">
-        <div class="kp-arena-stats">
-          <span id="kp-arena-left">0 / 0 eaten</span>
-          <span id="kp-arena-pct" class="kp-arena-pct">0%</span>
-        </div>
-        <div class="kp-arena-progress-track" aria-hidden="true">
-          <div id="kp-arena-progress-fill" class="kp-arena-progress-fill"></div>
-        </div>
+        <span id="kp-arena-left">0 / 0</span>
+        <span class="kp-arena-sep">·</span>
+        <span id="kp-arena-pct" class="kp-arena-pct">0%</span>
+      </div>
+
+      <div class="kp-arena-progress-track" aria-hidden="true">
+        <div id="kp-arena-progress-fill" class="kp-arena-progress-fill"></div>
       </div>
     </header>
 
@@ -36,25 +41,13 @@ dynamic_title: false
 |____   _|   | |_| |  |____   _|
      |_|      \___/        |_|  </pre>
 
-        <h1 id="kp-error-title" class="kp-title" data-toc-skip>bash: <span id="kp-404-path">route</span>: No such file or directory</h1>
+        <div id="kp-error-title" class="kp-title">bash: <span id="kp-404-path">route</span>: No such file or directory</div>
         <p id="kp-error-sub" class="kp-subtitle">VFS: Unable to mount requested path in ~/write-ups/.</p>
       </div>
 
-      <div id="kp-arena-prompt" class="kp-arena-prompt">
-        <button type="button" id="kp-play-btn" class="kp-play-btn">
-          <i class="fas fa-play" aria-hidden="true"></i>
-          <span>Play Snake</span>
-        </button>
-        <p class="kp-prompt-desc">
-          Eat every <code>404</code> &amp; error token to auto-redirect home
-        </p>
-        <div class="kp-keycaps" aria-hidden="true">
-          <span class="kp-keycap-group"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>
-          <span class="kp-keycap-sep">or</span>
-          <span class="kp-keycap-group"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd></span>
-          <span class="kp-keycap-sep kp-touch-only">/ Swipe</span>
-        </div>
-      </div>
+      <p id="kp-arena-prompt" class="kp-arena-hint">
+        Eat all <code>404</code> &amp; error text using <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span class="kp-touch-only">/ Swipe </span>to auto-redirect
+      </p>
 
       <div id="kp-arena-win" class="kp-arena-win" hidden>
         <i class="fas fa-check-circle" aria-hidden="true"></i>
@@ -63,14 +56,16 @@ dynamic_title: false
     </div>
 
     <footer class="kp-arena-footer">
-      <button type="button" class="kp-action-btn" onclick="window.location.href='{{ '/' | relative_url }}'">
-        <i class="fas fa-terminal" aria-hidden="true"></i>
-        <span>cd ~/write-ups/</span>
-      </button>
+      <div class="kp-arena-actions">
+        <button type="button" id="kp-play-btn" class="kp-action-btn kp-action-btn--primary">
+          <i class="fas fa-play" aria-hidden="true"></i>
+          <span>Play Snake</span>
+        </button>
 
-      <div class="kp-arena-footer-hint" aria-hidden="true">
-        <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>
-        <span>Move snake · Eat text to clear</span>
+        <button type="button" class="kp-action-btn" onclick="window.location.href='{{ '/' | relative_url }}'">
+          <i class="fas fa-terminal" aria-hidden="true"></i>
+          <span>cd ~/write-ups/</span>
+        </button>
       </div>
 
       <div class="kp-snake-dpad" aria-label="Touch directional controls">
@@ -160,7 +155,7 @@ dynamic_title: false
   function updateTelemetry() {
     var eaten = total - remaining;
     var pct = total > 0 ? Math.round((eaten / total) * 100) : 100;
-    if (leftEl) leftEl.textContent = eaten + ' / ' + total + ' eaten';
+    if (leftEl) leftEl.textContent = eaten + ' / ' + total;
     if (pctEl) pctEl.textContent = pct + '%';
     if (fillEl) fillEl.style.width = pct + '%';
   }
@@ -343,6 +338,11 @@ dynamic_title: false
       started = true;
       lastTick = performance.now();
       if (promptEl) promptEl.classList.add('is-hidden');
+      if (playBtn) {
+        playBtn.disabled = true;
+        playBtn.classList.add('is-playing');
+        playBtn.innerHTML = '<i class="fas fa-gamepad" aria-hidden="true"></i><span>Playing…</span>';
+      }
     }
     if (initialDir) {
       nextDir = initialDir;
