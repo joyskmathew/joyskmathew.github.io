@@ -3,7 +3,7 @@ icon: fas fa-info-circle
 order: 4
 dynamic_title: false
 portfolio: true
-under_construction: true
+under_construction: false
 full_name: Joys K Mathew
 photo: /assets/img/profile-photo.jpg
 role_title: M.Sc. in Cybersecurity | SOC Analyst L1
