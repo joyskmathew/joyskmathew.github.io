@@ -528,11 +528,18 @@
           captionText = (table.getAttribute('data-caption') || '').trim();
         } else {
           var next = wrap.nextElementSibling;
-          if (next && next.tagName === 'P' && next.children.length === 1 &&
+          if (next && next.tagName === 'P') {
+            var nextText = (next.textContent || '').trim();
+            var tagMatch = nextText.match(/^\[table-caption\]([\s\S]*?)\[\/table-caption\]$/i);
+            if (tagMatch) {
+              captionText = tagMatch[1].trim();
+              next.parentNode.removeChild(next);
+            } else if (next.children.length === 1 &&
               next.children[0].tagName === 'EM' &&
-              next.textContent.trim() === next.children[0].textContent.trim()) {
-            captionText = next.children[0].textContent.trim();
-            next.parentNode.removeChild(next);
+              nextText === next.children[0].textContent.trim()) {
+              captionText = next.children[0].textContent.trim();
+              next.parentNode.removeChild(next);
+            }
           }
         }
 
