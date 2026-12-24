@@ -43,7 +43,7 @@ content:
           multiple: true
           max: 2
           values:
-            - Comptia
+            - CompTIA
             - Cybrot
 
       - name: new_categories
@@ -166,7 +166,7 @@ content:
           multiple: true
           max: 2
           values:
-            - Comptia
+            - CompTIA
             - Cybrot
 
       - name: new_categories
@@ -318,7 +318,7 @@ content:
           multiple: true
           max: 2
           values:
-            - Comptia
+            - CompTIA
             - Cybrot
 
       - name: new_categories
