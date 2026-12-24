@@ -7,8 +7,8 @@ new_tags:
   - Cheat_Sheets
   - Exam_Preparations
 description: >-
-  This is a last-minute revision cheat sheet for CompTIA A+ Core 1's Domain 1:
-  Mobile Devices.
+  This is a last-minute revision cheat sheet for CompTIA A+ Core 1's Mobile
+  Devices Domain.
 image:
   path: /assets/img/posts/CompTIA A+ Mobile Devices Cheat Sheet.png
 pin: false
