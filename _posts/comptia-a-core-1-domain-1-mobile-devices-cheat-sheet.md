@@ -46,3 +46,14 @@ A failing lithium-ion cell can build up gas and swell, and a swollen pack is dan
 Order the battery by the laptop maker's part number for that model. Packs that look alike can differ in voltage, cell layout and connector pinout, and some laptops refuse to charge a pack they do not recognize. Inside the laptop, an internal battery keeps powering the board after shutdown, so unplug its cable from the board before handling anything else.
 
 \[tip\]The main battery keeps the board powered after shutdown. The coin-cell CMOS battery only keeps the clock and firmware settings, so removing it does not cut main power.\[/tip\]
+
+## The keyboard is one part
+
+A laptop keyboard is replaced as one assembly, which plugs into the system board by a flat ribbon cable that a latch locks in place. Liquid spills usually kill a group of keys by damaging the membrane under them. Windows runs it with the built-in keyboard driver, so swapping in the right part needs no new software.
+
+- Plug in a USB keyboard to isolate the fault
+- External works, built-in fails: built-in keyboard or its cable
+- Both fail: look at the OS or the board
+- Ribbon cable not latched: no key responds at all
+
+\[tip\]A driver fault affects every key, and a layout change remaps characters rather than killing keys. A block of dead keys is physical damage.\[/tip\]
