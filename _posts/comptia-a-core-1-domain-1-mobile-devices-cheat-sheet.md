@@ -62,12 +62,12 @@ A laptop keyboard is replaced as one assembly, which plugs into the system board
 
 Small laptop keyboards give many keys a second job, reached by holding the Fn key. The top row carries both F1-F12 and media controls such as brightness and volume. Laptops without a number pad hide an embedded numeric keypad in a block of letter keys on the right.
 
-| Settings | What it changes |  |
-| ---------------------------- | ------------------------------------------------------ | --- |
-| Fn Lock or firmware key mode | Whether top-row keys send F1-F12 or their media action |  |
-| Num Lock | Turns the embedded keypad letters into digits |  |
-| Sticky Keys | Lets Shift, Ctrl and Alt latch for one press |  |
-| Keyboard layout | Moves symbols and some letters for a region |  |
+| Settings | What it changes |
+| ---------------------------- | ------------------------------------------------------ | 
+| Fn Lock or firmware key mode | Whether top-row keys send F1-F12 or their media action |
+| Num Lock | Turns the embedded keypad letters into digits | 
+| Sticky Keys | Lets Shift, Ctrl and Alt latch for one press | 
+| Keyboard layout | Moves symbols and some letters for a region | 
 
 \[tip\]Fn Lock affects only the top row. Num Lock affects only the embedded keypad letters. Match the keys that misbehave to the setting that controls them.\[/tip\]
 
@@ -75,12 +75,12 @@ Small laptop keyboards give many keys a second job, reached by holding the Fn ke
 
 Laptops with upgradeable RAM, the working memory that holds running apps and their data, take small outline dual inline memory modules (SODIMMs), memory modules shorter than the DIMMs in desktops. Each DDR generation has its own pin count and key notch position, so a module seats only in a slot of the same generation. A 32-bit edition of Windows can use at most 4 GB; using more needs a 64-bit edition. Dual channel needs a module in both channels.
 
-| Generation | Sodimm Pins |  |
-| ---------- | ----------- | --- |
-| DDR2 | 200 |  |
-| DDR3 | 204 |  |
-| DDR4 | 260 |  |
-| DDR5 | 262 |  |
+| Generation | Sodimm Pins |
+| ---------- | ----------- | 
+| DDR2 | 200 |  
+| DDR3 | 204 |  
+| DDR4 | 260 |  
+| DDR5 | 262 |  
 
 \[tip\]Installed memory is what the system detects. Usable memory is what the OS can address. Mismatched module speeds just run at the slower speed. Graphics reserves only a little.\[/tip\]
 
