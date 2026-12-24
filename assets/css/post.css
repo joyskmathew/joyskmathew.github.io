@@ -819,6 +819,7 @@ article:not(.card-wrapper) .content .table-wrapper > table tbody tr:hover {
 
 article:not(.card-wrapper) .content .table-wrapper > table tbody td {
   color: var(--t-text) !important;
+  text-align: center !important;
   padding: 0.55rem 1.15rem !important;
   border-bottom: 1px solid var(--t-accent-border) !important;
 }
