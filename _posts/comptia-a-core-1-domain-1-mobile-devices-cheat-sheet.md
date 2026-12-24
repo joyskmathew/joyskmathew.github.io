@@ -30,3 +30,13 @@ Laptops run on lithium-ion or lithium-ion polymer packs, which are light for the
 | Cycle count | Full charge-discharge cycles so far |
 
 \[tip\]Divide full charge capacity by design capacity to judge health. A worn pack still reaches 100% but drains fast. Charger and jack faults show up as slow or failed charging.\[/tip\]
+
+## Swollen battery: stop and replace
+
+A failing lithium-ion cell can build up gas and swell, and a swollen pack is dangerous if it is pressed, punctured or bent. Because the pack sits under the keyboard and touchpad, swelling pushes those parts up and forces the case apart. Shut the laptop down, unplug it, replace the battery and send the old one for proper recycling.
+
+- Touchpad or keyboard lifting out of place
+- Bottom cover bulging or case seams opening
+- Laptop rocks on a flat desk
+
+\[tip\]Calibrating the battery or limiting its charge level only affects how a healthy pack is charged and reported. Neither makes a swollen pack safe.\[/tip\]
