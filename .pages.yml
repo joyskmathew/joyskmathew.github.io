@@ -131,8 +131,8 @@ content:
               source: "[info]Key info here[/info]"
             - label: "Note Callout"
               source: "[note]Helpful note here[/note]"
-            - label: "Table Caption"
-              source: "[table-caption]Table caption here[/table-caption]"
+            - label: "Caption"
+              source: "[caption]Caption here[/caption]"
 
   - name: flashcards
     label: Flashcards
@@ -283,8 +283,8 @@ content:
               source: "[info]Key info here[/info]"
             - label: "Note Callout"
               source: "[note]Helpful note here[/note]"
-            - label: "Table Caption"
-              source: "[table-caption]Table caption here[/table-caption]"
+            - label: "Caption"
+              source: "[caption]Caption here[/caption]"
 
   - name: quizzes
     label: Quizzes
@@ -481,8 +481,8 @@ content:
               source: "[info]Key info here[/info]"
             - label: "Note Callout"
               source: "[note]Helpful note here[/note]"
-            - label: "Table Caption"
-              source: "[table-caption]Table caption here[/table-caption]"
+            - label: "Caption"
+              source: "[caption]Caption here[/caption]"
 
   - name: about
     label: About / Whoami Page

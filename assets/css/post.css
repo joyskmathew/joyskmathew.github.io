@@ -763,7 +763,8 @@ article:not(.card-wrapper) .content .table-wrapper {
   transition: border-color 0.22s ease, box-shadow 0.22s ease !important;
 }
 
-article:not(.card-wrapper) .content .table-wrapper.has-caption {
+article:not(.card-wrapper) .content .table-wrapper.has-caption,
+article:not(.card-wrapper) .content p:has(+ .auto-img-caption) {
   margin-bottom: 0 !important;
 }
 

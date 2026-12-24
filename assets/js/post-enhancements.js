@@ -505,54 +505,36 @@
     try {
       var tables = document.querySelectorAll('article:not(.card-wrapper) .content table:not(.rouge-table)');
       tables.forEach(function (table) {
-        if (!table.parentElement) return;
-        var wrap = table.parentElement;
-        if (!wrap.classList.contains('table-wrapper')) {
-          wrap = document.createElement('div');
-          wrap.className = 'table-wrapper';
-          table.parentNode.insertBefore(wrap, table);
-          wrap.appendChild(table);
-        }
+        if (!table.parentElement || table.parentElement.classList.contains('table-wrapper')) return;
+        var wrap = document.createElement('div');
+        wrap.className = 'table-wrapper';
+        table.parentNode.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      });
 
-        if (wrap.classList.contains('has-caption') ||
-            (wrap.nextElementSibling && wrap.nextElementSibling.classList.contains('auto-table-caption'))) {
+      document.querySelectorAll('article:not(.card-wrapper) .content p').forEach(function (p) {
+        var text = (p.textContent || '').trim();
+        var match = text.match(/^\[caption\]([\s\S]*?)\[\/caption\]$/i);
+        if (!match) return;
+
+        var capText = match[1].trim();
+        if (!capText) {
+          p.parentNode.removeChild(p);
           return;
         }
 
-        var captionText = '';
-        var capEl = table.querySelector('caption');
-        if (capEl) {
-          captionText = (capEl.textContent || '').trim();
-          capEl.parentNode.removeChild(capEl);
-        } else if (table.getAttribute('data-caption')) {
-          captionText = (table.getAttribute('data-caption') || '').trim();
-        } else {
-          var next = wrap.nextElementSibling;
-          if (next && next.tagName === 'P') {
-            var nextText = (next.textContent || '').trim();
-            var tagMatch = nextText.match(/^\[table-caption\]([\s\S]*?)\[\/table-caption\]$/i);
-            if (tagMatch) {
-              captionText = tagMatch[1].trim();
-              next.parentNode.removeChild(next);
-            } else if (next.children.length === 1 &&
-              next.children[0].tagName === 'EM' &&
-              nextText === next.children[0].textContent.trim()) {
-              captionText = next.children[0].textContent.trim();
-              next.parentNode.removeChild(next);
-            }
-          }
+        var prev = p.previousElementSibling;
+        if (prev && prev.classList.contains('table-wrapper')) {
+          prev.classList.add('has-caption');
         }
 
-        if (captionText) {
-          wrap.classList.add('has-caption');
-          var caption = document.createElement('span');
-          caption.className = 'auto-img-caption auto-table-caption';
-          caption.textContent = captionText;
-          wrap.insertAdjacentElement('afterend', caption);
-        }
+        var caption = document.createElement('span');
+        caption.className = 'auto-img-caption';
+        caption.textContent = capText;
+        p.parentNode.replaceChild(caption, p);
       });
     } catch (e) {
-      console.error('Table wrapper init error:', e);
+      console.error('Table and caption init error:', e);
     }
   }
 
@@ -569,31 +551,6 @@
     initCodeBlocks();
     renderSpoilersAndUnderlines();
   });
-})();
-
-(function () {
-  function renderAltCaptions() {
-    try {
-      document.querySelectorAll('article:not(.card-wrapper) .content img[alt]').forEach(function (img) {
-        var text = (img.getAttribute('alt') || '').trim();
-        if (!text || img.closest('header')) return;
-
-        var target = img.closest('a.popup, a.img-link') || img;
-        var next = target.nextElementSibling;
-        if (next && (next.tagName === 'EM' || next.classList.contains('auto-img-caption'))) return;
-
-        var caption = document.createElement('span');
-        caption.className = 'auto-img-caption';
-        caption.textContent = text;
-        target.insertAdjacentElement('afterend', caption);
-      });
-    } catch (e) {
-      console.error('Caption error:', e);
-    }
-  }
-
-  document.addEventListener('DOMContentLoaded', renderAltCaptions);
-  window.addEventListener('load', renderAltCaptions);
 })();
 
 (function () {
