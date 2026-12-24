@@ -21,7 +21,7 @@ tags: []
 Laptops run on lithium-ion or lithium-ion polymer packs, which are light for the energy they hold. Older laptops used nickel-cadmium or nickel-metal hydride, and sealed lead-acid belongs in UPS units. Every lithium-ion pack loses capacity as it ages and racks up charge cycles, so runtime shrinks even when charging works perfectly.
 
 | Battery report field | Meaning |
-| -------------------- | ------- |
+| -------------------- | ----------------------------------- |
 | Design capacity | What the pack held when new |
 | Full charge capacity | What it holds today at 100% |
 | Cycle count | Full charge-discharge cycles so far |
