@@ -1,11 +1,14 @@
 ---
-title: "[Comptia A+ Core 1] Domain 1: Mobile Devices Cheat sheet"
+title: "[CompTIA A+ Core 1] Domain 1: Mobile Devices Cheat sheet"
 date: 2026-12-24 18:58:00
 new_categories:
-  - Comptia
+  - CompTIA
 new_tags:
   - Cheat_Sheets
   - Exam_Preparations
+description: >-
+  This is a last-minute revision cheat sheet for CompTIA A+ Core 1's Domain 1:
+  Mobile Devices.
 image:
   path: /assets/img/posts/CompTIA A+ Mobile Devices Cheat Sheet.png
 pin: false
