@@ -26,6 +26,4 @@ Laptops run on lithium-ion or lithium-ion polymer packs, which are light for the
 | Full charge capacity | What it holds today at 100% |
 | Cycle count | Full charge-discharge cycles so far |
 
-\[table-caption\]Table caption here\[/table-caption\]
-
 \[tip\]Divide full charge capacity by design capacity to judge health. A worn pack still reaches 100% but drains fast. Charger and jack faults show up as slow or failed charging.\[/tip\]
