@@ -5,9 +5,16 @@ new_categories:
   - Comptia
 new_tags:
   - Cheat sheet
+image:
+  path: /assets/img/posts/CompTIA A+ Mobile Devices Cheat Sheet.png
 pin: false
 math: false
 mermaid: false
 categories: []
 tags: []
 ---
+# Laptop batteries, keyboards &amp; RAM
+
+## Lithium-ion batteries wear out
+
+Laptops run on lithium-ion or lithium-ion polymer packs, which are light for the energy they hold. Older laptops used nickel-cadmium or nickel-metal hydride, and sealed lead-acid belongs in UPS units. Every lithium-ion pack loses capacity as it ages and racks up charge cycles, so runtime shrinks even when charging works perfectly.
