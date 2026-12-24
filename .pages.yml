@@ -58,9 +58,9 @@ content:
         options:
           multiple: true
           values:
-            - CheatSheets
+            - Cheat_Sheets
             - CTFs
-            - ExamPreparations
+            - Exam_Preparations
             - Internships
 
       - name: new_tags
@@ -179,9 +179,9 @@ content:
         options:
           multiple: true
           values:
-            - CheatSheets
+            - Cheat_Sheets
             - CTFs
-            - ExamPreparations
+            - Exam_Preparations
             - Internships
 
       - name: new_tags
@@ -329,9 +329,9 @@ content:
         options:
           multiple: true
           values:
-            - CheatSheets
+            - Cheat_Sheets
             - CTFs
-            - ExamPreparations
+            - Exam_Preparations
             - Internships
 
       - name: new_tags
