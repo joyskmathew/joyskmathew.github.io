@@ -43,6 +43,7 @@ content:
           multiple: true
           max: 2
           values:
+            - Comptia
             - Cybrot
 
       - name: new_categories
@@ -57,6 +58,7 @@ content:
         options:
           multiple: true
           values:
+            - Cheat sheet
             - CTFs
             - Internships
 
@@ -161,6 +163,7 @@ content:
           multiple: true
           max: 2
           values:
+            - Comptia
             - Cybrot
 
       - name: new_categories
@@ -175,6 +178,7 @@ content:
         options:
           multiple: true
           values:
+            - Cheat sheet
             - CTFs
             - Internships
 
@@ -308,6 +312,7 @@ content:
           multiple: true
           max: 2
           values:
+            - Comptia
             - Cybrot
 
       - name: new_categories
@@ -322,6 +327,7 @@ content:
         options:
           multiple: true
           values:
+            - Cheat sheet
             - CTFs
             - Internships
 
