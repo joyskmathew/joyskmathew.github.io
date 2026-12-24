@@ -133,6 +133,12 @@ content:
               source: "[note]Helpful note here[/note]"
             - label: "Caption"
               source: "[caption]Caption here[/caption]"
+            - label: "2-Column Table"
+              source: |
+                | Column 1 | Column 2 |
+                | --- | --- |
+                | Value 1 | Value 2 |
+                | Value 3 | Value 4 |
 
   - name: flashcards
     label: Flashcards
@@ -285,6 +291,12 @@ content:
               source: "[note]Helpful note here[/note]"
             - label: "Caption"
               source: "[caption]Caption here[/caption]"
+            - label: "2-Column Table"
+              source: |
+                | Column 1 | Column 2 |
+                | --- | --- |
+                | Value 1 | Value 2 |
+                | Value 3 | Value 4 |
 
   - name: quizzes
     label: Quizzes
@@ -483,6 +495,12 @@ content:
               source: "[note]Helpful note here[/note]"
             - label: "Caption"
               source: "[caption]Caption here[/caption]"
+            - label: "2-Column Table"
+              source: |
+                | Column 1 | Column 2 |
+                | --- | --- |
+                | Value 1 | Value 2 |
+                | Value 3 | Value 4 |
 
   - name: about
     label: About / Whoami Page
