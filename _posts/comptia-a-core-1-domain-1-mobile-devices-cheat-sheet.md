@@ -40,3 +40,9 @@ A failing lithium-ion cell can build up gas and swell, and a swollen pack is dan
 - Laptop rocks on a flat desk
 
 \[tip\]Calibrating the battery or limiting its charge level only affects how a healthy pack is charged and reported. Neither makes a swollen pack safe.\[/tip\]
+
+## Fitting a replacement battery
+
+Order the battery by the laptop maker's part number for that model. Packs that look alike can differ in voltage, cell layout and connector pinout, and some laptops refuse to charge a pack they do not recognize. Inside the laptop, an internal battery keeps powering the board after shutdown, so unplug its cable from the board before handling anything else.
+
+\[tip\]The main battery keeps the board powered after shutdown. The coin-cell CMOS battery only keeps the clock and firmware settings, so removing it does not cut main power.\[/tip\]
