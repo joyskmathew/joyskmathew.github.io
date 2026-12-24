@@ -1898,7 +1898,17 @@ article:not(.card-wrapper) .content .auto-img-caption {
   border-style: dotted !important;
   border-width: 2px !important;
   box-shadow: var(--t-btn-3d);
-  transition: box-shadow 0.22s ease, border-color 0.22s ease;
+  opacity: 0.68;
+  transition: opacity 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.term-callout-block:hover,
+.term-callout-block:active,
+.term-callout-block.is-touch-active,
+.term-callout-inline:hover,
+.term-callout-inline:active,
+.term-callout-inline.is-touch-active {
+  opacity: 1;
 }
 
 .term-callout-header {
