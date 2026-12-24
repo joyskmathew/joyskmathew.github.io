@@ -505,11 +505,44 @@
     try {
       var tables = document.querySelectorAll('article:not(.card-wrapper) .content table:not(.rouge-table)');
       tables.forEach(function (table) {
-        if (!table.parentElement || table.parentElement.classList.contains('table-wrapper')) return;
-        var wrap = document.createElement('div');
-        wrap.className = 'table-wrapper';
-        table.parentNode.insertBefore(wrap, table);
-        wrap.appendChild(table);
+        if (!table.parentElement) return;
+        var wrap = table.parentElement;
+        if (!wrap.classList.contains('table-wrapper')) {
+          wrap = document.createElement('div');
+          wrap.className = 'table-wrapper';
+          table.parentNode.insertBefore(wrap, table);
+          wrap.appendChild(table);
+        }
+
+        if (wrap.classList.contains('has-caption') ||
+            (wrap.nextElementSibling && wrap.nextElementSibling.classList.contains('auto-table-caption'))) {
+          return;
+        }
+
+        var captionText = '';
+        var capEl = table.querySelector('caption');
+        if (capEl) {
+          captionText = (capEl.textContent || '').trim();
+          capEl.parentNode.removeChild(capEl);
+        } else if (table.getAttribute('data-caption')) {
+          captionText = (table.getAttribute('data-caption') || '').trim();
+        } else {
+          var next = wrap.nextElementSibling;
+          if (next && next.tagName === 'P' && next.children.length === 1 &&
+              next.children[0].tagName === 'EM' &&
+              next.textContent.trim() === next.children[0].textContent.trim()) {
+            captionText = next.children[0].textContent.trim();
+            next.parentNode.removeChild(next);
+          }
+        }
+
+        if (captionText) {
+          wrap.classList.add('has-caption');
+          var caption = document.createElement('span');
+          caption.className = 'auto-img-caption auto-table-caption';
+          caption.textContent = captionText;
+          wrap.insertAdjacentElement('afterend', caption);
+        }
       });
     } catch (e) {
       console.error('Table wrapper init error:', e);

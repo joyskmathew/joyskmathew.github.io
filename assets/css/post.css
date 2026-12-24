@@ -763,6 +763,10 @@ article:not(.card-wrapper) .content .table-wrapper {
   transition: border-color 0.22s ease, box-shadow 0.22s ease !important;
 }
 
+article:not(.card-wrapper) .content .table-wrapper.has-caption {
+  margin-bottom: 0 !important;
+}
+
 article:not(.card-wrapper) .content .table-wrapper:hover,
 article:not(.card-wrapper) .content .table-wrapper:active {
   border-color: var(--t-accent) !important;
@@ -786,6 +790,7 @@ article:not(.card-wrapper) .content .table-wrapper > table thead {
 article:not(.card-wrapper) .content .table-wrapper > table thead th {
   color: var(--t-accent) !important;
   font-weight: 700 !important;
+  text-align: center !important;
   padding: 0.65rem 1.15rem !important;
   border-bottom: 1px solid var(--t-accent-border) !important;
 }
