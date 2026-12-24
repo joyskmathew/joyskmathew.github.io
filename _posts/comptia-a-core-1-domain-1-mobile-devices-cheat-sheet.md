@@ -4,8 +4,8 @@ date: 2026-12-24 18:58:00
 new_categories:
   - Comptia
 new_tags:
-  - CheatSheets
-  - ExamPreparations
+  - Cheat_Sheets
+  - Exam_Preparations
 image:
   path: /assets/img/posts/CompTIA A+ Mobile Devices Cheat Sheet.png
 pin: false
