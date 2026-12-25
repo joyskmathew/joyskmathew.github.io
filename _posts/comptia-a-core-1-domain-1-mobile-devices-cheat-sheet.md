@@ -10,7 +10,7 @@ description: >-
   This is a last-minute revision cheat sheet for CompTIA A+ Core 1's Mobile
   Devices Domain.
 image:
-  path: /assets/img/posts/CompTIA A+ Mobile Devices Cheat Sheet.png
+  path: /assets/img/posts/[CompTIA_A+_Core_1]_Domain_1_Mobile_Devices_Cheat_sheet/CompTIA A+ Mobile Devices Cheat Sheet.png
 pin: false
 math: false
 mermaid: false

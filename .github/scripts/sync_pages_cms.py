@@ -10,6 +10,7 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 POSTS_DIR = ROOT / "_posts"
@@ -21,8 +22,9 @@ IMG_POSTS_DIR = ROOT / "assets" / "img" / "posts"
 PAGES_YML = ROOT / ".pages.yml"
 
 FM_RE = re.compile(r"\A---\s*\r?\n(.*?)\r?\n---\s*(?:\r?\n|$)", re.S)
-ROOT_IMG_RE = re.compile(r"/assets/img/posts/([^/\s\"')>]+)")
-ANY_POST_IMG_RE = re.compile(r"(?:/assets/img/posts/|assets/img/posts/)([^\s\"')>]+)")
+IMG_EXT_PAT = r"(?:png|jpe?g|webp|gif|svg|avif)"
+ROOT_IMG_RE = re.compile(rf"/assets/img/posts/([^/\r\n\"')>]+\.{IMG_EXT_PAT})", re.I)
+ANY_POST_IMG_RE = re.compile(rf"(?:/?assets/img/posts/)([^\r\n\"')>]+\.{IMG_EXT_PAT})", re.I)
 
 
 def parse_frontmatter(text: str):
@@ -102,7 +104,7 @@ def collect_all_referenced_post_images():
             continue
         txt = sf.read_text(encoding="utf-8", errors="ignore")
         for rel in ANY_POST_IMG_RE.findall(txt):
-            refs.add(rel.lstrip("/"))
+            refs.add(unquote(rel).lstrip("/"))
     return refs
 
 
@@ -158,7 +160,8 @@ def organize_post_images():
                 continue
 
             updated_text = text
-            for filename in matches:
+            for raw_name in matches:
+                filename = unquote(raw_name)
                 src = IMG_POSTS_DIR / filename
                 if not src.is_file():
                     continue
@@ -169,7 +172,7 @@ def organize_post_images():
                     shutil.copy2(src, dest)
                     changed = True
                 moved_root_files.add(filename)
-                old_url = f"/assets/img/posts/{filename}"
+                old_url = f"/assets/img/posts/{raw_name}"
                 new_url = f"/assets/img/posts/{folder}/{filename}"
                 if old_url in updated_text:
                     updated_text = updated_text.replace(old_url, new_url)
