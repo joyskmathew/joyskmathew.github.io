@@ -1,46 +1,84 @@
-# 0xCyNj4X_Write-Ups
+# 🛡️ 0xCyNj4X_Write-Ups
 
-Personal cybersecurity knowledge base, SOC triage write-ups, interactive flashcards, and scenario-based quizzes built with Jekyll and managed through Pages CMS.
+[![Live Site](https://img.shields.io/badge/Live-joyskmathew.github.io-22c55e?style=flat-square&logo=githubpages&logoColor=white)](https://joyskmathew.github.io)
+[![Built with Jekyll](https://img.shields.io/badge/Built%20with-Jekyll-cc0000?style=flat-square&logo=jekyll&logoColor=white)](https://jekyllrb.com/)
+[![Managed via Pages CMS](https://img.shields.io/badge/CMS-Pages%20CMS-0ea5e9?style=flat-square)](https://pagescms.org/)
 
-## Overview
+> Personal cybersecurity write-ups, CTF walkthroughs, and cheat sheets by **Joys K Mathew (`0xCyNj4X`)** — built with a custom cybersec terminal UI on Jekyll and managed via Pages CMS.
 
-- **Write-Ups (`_posts/`)**: Investigation notes, detection engineering walkthroughs, terminal codeblocks, callouts (`[tip]`, `[warning]`, `[note]`), inline/block spoilers (`%%...%%`), stateless checklists, and end-of-post read tracking.
-- **Flashcards (`_flashcards/`)**: Card decks rendered directly inside the unified write-up feed with 3D flip transitions and progress tracking.
-- **Quizzes (`_quizzes/`)**: Single-choice and multi-select knowledge checks with instant per-option grading, inline explanations, and gated progression.
-- **Unified Search**: Full-content client-side search across titles, descriptions, categories, tags, and bodies via `search.json`, complete with animated terminal empty-state feedback.
-- **Custom Terminal UI**: Custom animated `/404.html` terminal page, dark/light themes, system theme default with cookie persistence (`cynj4x_theme`), and read-post card tracking (`cynj4x_read_posts`).
+---
 
-## Repository Structure
+## ✨ Key Features
+
+- 📝 **Cybersecurity Write-Ups (`_posts/`)**
+  - Tactile 3D terminal cards, center-aligned tables, syntax-highlighted codeblocks with copy buttons, and end-of-post confetti / read-status tracking (`cynj4x_read_posts`).
+  - Rich authoring shortcodes via `/` slash commands in Pages CMS:
+    - **Callouts**: `[tip]`, `[hint]`, `[warning]`, `[info]` (subdued at rest, full brightness on hover)
+    - **Spoilers**: Inline `%%hidden text%%` and multi-line `%% ... %%` spoiler blocks
+    - **Universal Captions**: `[caption]...[/caption]` for both images and tables
+    - **2-Column Table** & interactive **Checklists** (`[ ] `)
+- 💻 **Interactive Terminal `whoami` (`/about/`)**
+  - Multi-tab terminal portfolio (`overview`, `skills`, `projects`, `experience`, `education`, `credentials`) configured cleanly from `_tabs/about.md`.
+- 🔍 **Full-Content Terminal Search**
+  - Instant client-side search across titles, summaries, categories, tags, and full post bodies powered by `assets/js/data/search.json`.
+- 🐍 **Playable Terminal Snake (`404` & Search Not Found)**
+  - Interactive ASCII `404` Snake arena (`assets/js/kp-snake.js`) where the snake eats individual characters (`WASD` / `↑↓←→` on desktop, D-pad or swipe on mobile) with celebratory confetti on completion and a quick `cd ~/write-ups/` escape button.
+- 🎨 **Dark & Light Terminal Themes**
+  - Cybergrid background, floating/inline Table of Contents (`toc.js`), and persistent theme toggle (`cynj4x_theme`).
+- ⚙️ **Pages CMS + Automated Asset Sync**
+  - Manage **Blog Posts**, **Sidebar Name & Subtitle** (`_data/profile.yml`), and **About / Whoami** (`_tabs/about.md`) directly from Pages CMS.
+  - On push, `.github/scripts/sync_pages_cms.py` automatically moves uploaded post images into per-post subfolders under `assets/img/posts/<Post_Title>/`, cleans up orphaned images, and syncs new categories/tags back into `.pages.yml`.
+
+---
+
+## 📁 Repository Structure
 
 ```text
 .
-├── _config.yml          # Jekyll site & collection configuration
-├── _posts/              # Cybersecurity write-ups
-├── _flashcards/         # Interactive flashcard decks
-├── _quizzes/            # Single & multi-select quizzes
-├── _tabs/               # Standalone pages (About, Archives, Categories, Tags)
-├── _includes/           # Custom head, topbar, sidebar, search results, site data
-├── _layouts/            # Flashcard and quiz page layouts
-├── _plugins/            # Slug normalization and last-modified hooks
-├── assets/              # Stylesheets, client scripts, media, 404 terminal page
-└── .pages.yml           # Pages CMS content schemas and slash snippets
+├── .github/
+│   ├── scripts/
+│   │   └── sync_pages_cms.py   # Per-post image organizer & taxonomy sync
+│   └── workflows/
+│       └── pages-deploy.yml    # Build, htmlproofer & GitHub Pages deploy
+├── _data/
+│   └── profile.yml             # Sidebar display name & subtitle
+├── _includes/                  # Sidebar, topbar, search, site-data, portfolio UI
+├── _layouts/                   # Default, home, page, post, archives, categories, tags
+├── _plugins/                   # Slug normalization & last-modified hooks
+├── _posts/                     # Cybersecurity write-ups & cheat sheets
+├── _tabs/                      # Standalone tabs (about, archives, categories, tags)
+├── assets/
+│   ├── 404.html                # Playable 404 Snake terminal page
+│   ├── css/                    # Theme, dashboard, post, search & portfolio styles
+│   ├── img/                    # Avatars, favicons, portfolio logos & post images
+│   └── js/                     # Dashboard, search, TOC, post enhancements & Snake game
+├── _config.yml                 # Jekyll configuration
+└── .pages.yml                  # Pages CMS collections & slash snippets
 ```
 
-## Local Development
+---
 
-Run locally using Ruby + Bundler (or container runtime):
+## 🚀 Local Development
+
+Serve locally with Ruby & Bundler:
 
 ```bash
 bundle exec jekyll serve --host 127.0.0.1 --port 4000 --livereload
 ```
 
-Build & validate HTML/links:
+Build and validate internal links & images with `htmlproofer`:
 
 ```bash
 bundle exec jekyll build -d _site
-bundle exec htmlproofer _site --disable-external --ignore-urls "/^http:\/\/127.0.0.1/,/^http:\/\/0.0.0.0/,/^http:\/\/localhost/"
+bundle exec htmlproofer _site --disable-external --ignore-urls "/^#/,/^javascript:/"
 ```
 
-## Deployment
+---
 
-Pushes to `main` trigger the GitHub Actions workflow in `.github/workflows/pages-deploy.yml`, which builds the production bundle, validates links with `htmlproofer`, and deploys to GitHub Pages.
+## 🌐 Deployment
+
+Every push to `main` triggers [`.github/workflows/pages-deploy.yml`](.github/workflows/pages-deploy.yml), which:
+1. Runs `.github/scripts/sync_pages_cms.py` to organize post image folders and sync new categories/tags.
+2. Builds the production Jekyll site (`JEKYLL_ENV=production`).
+3. Validates all generated HTML, links, and images with `htmlproofer`.
+4. Deploys to **GitHub Pages** at [joyskmathew.github.io](https://joyskmathew.github.io).
