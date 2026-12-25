@@ -87,13 +87,17 @@ layout: default
       </div>
 
       {% if page.lab_url and page.lab_url != '' %}
+        {% capture safe_lab_url %}{% include safe-url.html url=page.lab_url %}{% endcapture %}
+        {% assign safe_lab_url = safe_lab_url | strip %}
+        {% if safe_lab_url != '' %}
         <div class="post-lab-row">
           <span class="post-lab-label"><i class="fas fa-flask fa-fw" aria-hidden="true"></i> Lab:</span>
-          <a class="post-lab-link" href="{{ page.lab_url }}" target="_blank" rel="noopener noreferrer">
-            <span>{{ page.lab_url }}</span>
+          <a class="post-lab-link" href="{{ safe_lab_url }}" target="_blank" rel="noopener noreferrer">
+            <span>{{ safe_lab_url }}</span>
             <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
           </a>
         </div>
+        {% endif %}
       {% endif %}
     </div>
   </header>

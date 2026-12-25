@@ -3,7 +3,7 @@ media:
     label: Post Images
     input: assets/img/posts
     output: /assets/img/posts
-    extensions: [png, jpg, jpeg, webp, gif, svg]
+    extensions: [png, jpg, jpeg, webp, gif]
   - name: site_images
     label: Site & Portfolio Logos
     input: assets/img

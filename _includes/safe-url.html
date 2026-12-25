@@ -1,0 +1,8 @@
+{%- assign raw_u = include.url | strip -%}
+{%- assign lower_u = raw_u | downcase -%}
+{%- assign u_prefix8 = lower_u | slice: 0, 8 -%}
+{%- assign u_prefix7 = lower_u | slice: 0, 7 -%}
+{%- assign u_prefix1 = lower_u | slice: 0, 1 -%}
+{%- if u_prefix8 == 'https://' or u_prefix7 == 'http://' or u_prefix7 == 'mailto:' or u_prefix1 == '/' -%}
+  {{- raw_u -}}
+{%- endif -%}
