@@ -655,7 +655,9 @@ html[data-bs-theme="light"] .tp-body {
   gap: 0.44rem;
 }
 
-.tp-bullets li {
+.tp-bullets li,
+.tp-inline-li {
+  display: block;
   position: relative;
   padding-left: 0.95rem;
   font-size: 0.79rem;
@@ -663,7 +665,8 @@ html[data-bs-theme="light"] .tp-body {
   color: var(--t-text);
 }
 
-.tp-bullets li::before {
+.tp-bullets li::before,
+.tp-inline-li::before {
   content: '>';
   position: absolute;
   left: 0;
@@ -1751,6 +1754,27 @@ html[data-bs-theme="light"] .tp-tone-1 {
 .tp-proj-card:active::before,
 .tp-proj-card.is-touch-active::before {
   opacity: 1;
+}
+
+.tp-tl-inline-detail {
+  display: none;
+}
+
+@media (max-width: 849.98px) {
+  .tp-tl-detail-col {
+    display: none !important;
+  }
+
+  .tp-tl-item.is-mobile-open .tp-tl-inline-detail {
+    display: block;
+    width: 100%;
+    margin-top: 0.45rem;
+    text-align: left;
+  }
+
+  .tp-tl-inline-bullets {
+    margin: 0.45rem 0 0;
+  }
 }
 
 /* Responsive Breakpoints */

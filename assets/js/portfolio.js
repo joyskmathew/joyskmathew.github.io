@@ -102,6 +102,9 @@
 
       items.forEach(function (item, idx) {
         item.addEventListener('click', function () {
+          var wasMobileOpen = item.classList.contains('is-mobile-open');
+          items.forEach(function (it) { it.classList.remove('is-mobile-open'); });
+          if (!wasMobileOpen) item.classList.add('is-mobile-open');
           selectEntry(item.getAttribute('data-tp-tl-item'));
         });
 

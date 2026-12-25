@@ -285,6 +285,16 @@
                         </span>
                       </span>
                       <span class="tp-tl-item-title">{{ job.role }}</span>
+                      {% if job.highlights and job.highlights.size > 0 %}
+                        <span class="tp-tl-inline-detail">
+                          <span class="tp-detail-divider" aria-hidden="true"></span>
+                          <span class="tp-bullets tp-tl-inline-bullets">
+                            {% for point in job.highlights %}
+                              <span class="tp-inline-li">{{ point }}</span>
+                            {% endfor %}
+                          </span>
+                        </span>
+                      {% endif %}
                     </span>
                   </button>
                 {% endfor %}
