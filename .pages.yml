@@ -502,6 +502,20 @@ content:
                 | Value 1 | Value 2 |
                 | Value 3 | Value 4 |
 
+  - name: sidebar_profile
+    label: Sidebar Name & Subtitle
+    type: file
+    path: _data/profile.yml
+    fields:
+      - name: name
+        label: Display Name
+        type: string
+        required: true
+      - name: subtitle
+        label: Subtitle / Role
+        type: string
+        required: true
+
   - name: about
     label: About / Whoami Page
     type: file

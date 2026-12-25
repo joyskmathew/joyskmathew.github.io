@@ -972,14 +972,14 @@
 
   function buildSidebarAndPageUI() {
     try {
+      var data = getSiteData();
+      var sidebarName = (data && data.sidebarName) || 'Joys K Mathew';
       var titleEl = document.querySelector('#sidebar a.site-title');
       if (titleEl) {
-        titleEl.textContent = 'Joys K Mathew';
-        titleEl.setAttribute('data-text', 'Joys K Mathew');
+        titleEl.textContent = sidebarName;
+        titleEl.setAttribute('data-text', sidebarName);
         titleEl.classList.add('term-title-fx');
       }
-
-      var data = getSiteData();
       var currentPath = normalizePath(window.location.pathname);
       var homePath = normalizePath(data.homeUrl);
       var aboutPath = normalizePath(data.aboutUrl);
@@ -1117,7 +1117,7 @@
         var whoami = document.createElement('a');
         whoami.id = 'sidebar-whoami';
         whoami.href = data.aboutUrl || '/about/';
-        whoami.setAttribute('title', 'About Joys K Mathew');
+        whoami.setAttribute('title', 'About ' + sidebarName);
         if (currentPath === aboutPath) whoami.classList.add('is-active');
         whoami.innerHTML =
           '<span class="whoami-prompt">~$</span>' +
