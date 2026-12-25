@@ -24,7 +24,9 @@
 - 🐍 **Playable Terminal Snake (`404` & Search Not Found)**
   - Interactive ASCII `404` Snake arena (`assets/js/kp-snake.js`) where the snake eats individual characters (`WASD` / `↑↓←→` on desktop, D-pad or swipe on mobile) with celebratory confetti on completion and a quick `cd ~/write-ups/` escape button.
 - 🎨 **Dark & Light Terminal Themes**
-  - Cybergrid background, floating/inline Table of Contents (`toc.js`), and persistent theme toggle (`cynj4x_theme`).
+  - Cybergrid background, floating/inline Table of Contents (`toc.js`), high-contrast light/dark typography, and persistent theme toggle (`cynj4x_theme`).
+- 🔒 **Security Hardening**
+  - Content Security Policy (`<meta http-equiv="Content-Security-Policy">`), SHA-384 Subresource Integrity (`integrity`) on CDN assets, scheme-validated CMS links (`_includes/safe-url.html`), raster-only post image uploads (`png`, `jpg`, `jpeg`, `webp`, `gif`), and SHA-pinned GitHub Actions with least-privilege permissions.
 - ⚙️ **Pages CMS + Automated Asset Sync**
   - Manage **Blog Posts**, **Sidebar Name & Subtitle** (`_data/profile.yml`), and **About / Whoami** (`_tabs/about.md`) directly from Pages CMS.
   - On push, `.github/scripts/sync_pages_cms.py` automatically moves uploaded post images into per-post subfolders under `assets/img/posts/<Post_Title>/`, cleans up orphaned images, and syncs new categories/tags back into `.pages.yml`.
@@ -42,7 +44,7 @@
 │       └── pages-deploy.yml    # Build, htmlproofer & GitHub Pages deploy
 ├── _data/
 │   └── profile.yml             # Sidebar display name & subtitle
-├── _includes/                  # Sidebar, topbar, search, site-data, portfolio UI
+├── _includes/                  # Sidebar, topbar, search, site-data, portfolio & safe-url helpers
 ├── _layouts/                   # Default, home, page, post, archives, categories, tags
 ├── _plugins/                   # Slug normalization & last-modified hooks
 ├── _posts/                     # Cybersecurity write-ups & cheat sheets
