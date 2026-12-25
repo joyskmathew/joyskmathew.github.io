@@ -562,10 +562,6 @@ content:
         label: Headline / Role
         type: string
 
-      - name: availability
-        label: Availability Badge
-        type: string
-
       - name: location
         label: Location
         type: string

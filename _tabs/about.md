@@ -7,7 +7,6 @@ under_construction: false
 full_name: Joys K Mathew
 photo: /assets/img/profile-photo.jpg
 role_title: M.Sc. in Cybersecurity | SOC Analyst L1
-availability: Open to Relocation Across India · 24/7 Shifts · Immediate Joiner
 location: Kerala, India
 email: joyskmathew@gmail.com
 linkedin: https://www.linkedin.com/in/joyskmathew
