@@ -574,10 +574,6 @@ content:
         label: LinkedIn URL
         type: string
 
-      - name: github
-        label: GitHub URL (Optional)
-        type: string
-
       - name: platforms
         label: Cybersecurity Platforms
         type: object
