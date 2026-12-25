@@ -665,8 +665,8 @@ article header p.post-desc {
     width: auto !important;
     margin-left: calc(-1 * clamp(1rem, 2.8vw, 3.5rem)) !important;
     margin-right: calc(-1 * clamp(1rem, 2.8vw, 3.5rem)) !important;
-    padding-left: clamp(1rem, 2.8vw, 3.5rem) !important;
-    padding-right: calc(clamp(1rem, 2.8vw, 3.5rem) + 46px) !important;
+    padding-left: 1.15rem !important;
+    padding-right: 3.75rem !important;
   }
 
   #topbar { padding-left: 0 !important; padding-right: 0 !important; min-width: 0 !important; }
@@ -705,8 +705,8 @@ article header p.post-desc {
   #topbar-wrapper {
     margin-left: -4rem !important;
     margin-right: -4rem !important;
-    padding-left: 4rem !important;
-    padding-right: 4.5rem !important;
+    padding-left: 1.25rem !important;
+    padding-right: 3.75rem !important;
   }
 }
 
