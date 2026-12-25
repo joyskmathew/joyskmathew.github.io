@@ -1380,22 +1380,13 @@ article:not(.card-wrapper) .content > :last-child {
   user-select: none;
 }
 
-.custom-toc-sub-bullet {
-  color: var(--t-accent);
-  opacity: 0.78;
-  font-weight: 600;
-  flex-shrink: 0;
-  user-select: none;
-}
-
 .custom-toc-text {
   min-width: 0;
   flex: 1 1 auto;
   overflow-wrap: anywhere;
 }
 
-.custom-toc-link.custom-toc-active .custom-toc-cli-prefix,
-.custom-toc-link.custom-toc-active .custom-toc-sub-bullet {
+.custom-toc-link.custom-toc-active .custom-toc-cli-prefix {
   opacity: 1;
 }
 

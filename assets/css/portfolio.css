@@ -245,23 +245,7 @@ html[data-bs-theme="light"] .tp-body {
   display: none !important;
 }
 
-/* Common Terminal Lines & Boxes */
-.tp-cmd-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.48rem;
-  font-size: 0.74rem;
-  font-weight: 600;
-  color: var(--t-text-muted);
-  margin-bottom: 0.55rem;
-}
-
-.tp-ps1 {
-  color: var(--t-accent);
-  font-weight: 700;
-}
-
+/* Common Terminal Boxes */
 .tp-box {
   background-color: var(--t-bg);
   border: 1px solid var(--t-border);
@@ -461,113 +445,6 @@ html[data-bs-theme="light"] .tp-body {
   gap: 0.72rem;
 }
 
-.tp-deck-bar {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.tp-deck-bar .tp-cmd-line {
-  margin-bottom: 0;
-}
-
-.tp-deck-counter {
-  padding: 0.12rem 0.48rem;
-  border-radius: 5px;
-  background-color: var(--t-tag-bg);
-  border: 1px solid var(--t-tag-border);
-  font-size: 0.69rem;
-  color: var(--t-accent);
-}
-
-.tp-deck-nav {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.42rem;
-}
-
-.tp-nav-btn {
-  padding: 0.28rem 0.65rem;
-  border-radius: 6px;
-  background-color: var(--t-bg);
-  border: 1px solid var(--t-accent-border);
-  color: var(--t-accent);
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
-}
-
-.tp-nav-btn:hover:not(:disabled) {
-  border-color: var(--t-accent);
-  background-color: var(--t-surface-hover);
-  box-shadow: 0 0 10px var(--t-accent-glow);
-}
-
-.tp-nav-btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-.tp-deck-jump-pills {
-  flex: 0 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.42rem;
-}
-
-.tp-jump-chip {
-  padding: 0.22rem 0.58rem;
-  border-radius: 5px;
-  background-color: var(--t-bg);
-  border: 1px solid var(--t-border);
-  color: var(--t-text-muted);
-  font-size: 0.7rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
-}
-
-.tp-jump-chip:hover,
-.tp-jump-chip.is-active {
-  color: var(--t-accent-hover);
-  border-color: var(--t-accent);
-  background-color: var(--t-accent-soft);
-}
-
-.tp-deck-track {
-  flex: 1 1 auto;
-  min-height: 0;
-  display: flex;
-  align-items: stretch;
-  gap: 0.9rem;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-snap-type: x mandatory;
-  padding-bottom: 0.55rem;
-  scrollbar-width: thin;
-  scrollbar-color: var(--t-scroll-thumb) transparent;
-}
-
-.tp-deck-track::-webkit-scrollbar {
-  height: 6px;
-}
-
-.tp-deck-track::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-.tp-deck-track::-webkit-scrollbar-thumb {
-  background-color: var(--t-scroll-thumb);
-  border-radius: 999px;
-}
-
-.tp-deck-track::-webkit-scrollbar-thumb:hover {
-  background-color: var(--t-accent);
-}
-
 .tp-card {
   scroll-snap-align: start;
   flex: 0 0 calc(50% - 0.45rem);
@@ -595,54 +472,6 @@ html[data-bs-theme="light"] .tp-body {
 
 .tp-card[hidden] {
   display: none !important;
-}
-
-.tp-card-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-}
-
-.tp-card-idx {
-  font-size: 0.69rem;
-  font-weight: 700;
-  color: var(--t-text-muted);
-  letter-spacing: 0.06em;
-}
-
-.tp-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.18rem 0.52rem;
-  border-radius: 5px;
-  background-color: var(--t-tag-bg);
-  border: 1px solid var(--t-tag-border);
-  font-size: 0.69rem;
-  font-weight: 600;
-  color: var(--t-accent);
-  white-space: nowrap;
-  text-decoration: none !important;
-}
-
-.tp-badge.is-link:hover {
-  border-color: var(--t-accent);
-  background-color: var(--t-accent-med);
-  color: var(--t-accent-hover) !important;
-}
-
-.tp-badge.is-live {
-  border-color: var(--t-accent);
-  background-color: var(--t-accent-soft);
-}
-
-.tp-card-title {
-  margin: 0 !important;
-  font-size: 0.96rem;
-  font-weight: 700;
-  line-height: 1.38;
-  color: var(--t-text-strong) !important;
 }
 
 /* Terminal Bullets */
@@ -691,11 +520,6 @@ html[data-bs-theme="light"] .tp-body {
   min-height: 0;
   display: flex;
   flex-direction: column;
-}
-
-.tp-pane-prompt {
-  flex: 0 0 auto;
-  margin-bottom: 0.65rem;
 }
 
 .tp-tl-rail {
