@@ -11,7 +11,6 @@ availability: Open to Relocation Across India · 24/7 Shifts · Immediate Joiner
 location: Kerala, India
 email: joyskmathew@gmail.com
 linkedin: https://www.linkedin.com/in/joyskmathew
-github: https://github.com/joyskmathew
 platforms:
   - name: KC7 Cyber
     url: https://kc7cyber.com
