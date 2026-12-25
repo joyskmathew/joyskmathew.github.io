@@ -1653,6 +1653,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
 
   .tp-tl-split {
     grid-template-columns: 1fr;
+    min-height: 0;
   }
 
   .tp-edu-board {
@@ -1698,7 +1699,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
   }
 
   .tp-tl-rail {
-    max-height: 230px;
+    max-height: none;
   }
 
   .tp-cred-grid {
@@ -1709,6 +1710,7 @@ html[data-bs-theme="light"] .tp-tone-1 {
 @media (max-width: 999.98px) {
   .tp-tl-split {
     grid-template-columns: 1fr;
+    min-height: 0;
   }
 }
 
