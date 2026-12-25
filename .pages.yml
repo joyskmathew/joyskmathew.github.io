@@ -129,8 +129,6 @@ content:
               source: "[warning]Important warning here[/warning]"
             - label: "Info Callout"
               source: "[info]Key info here[/info]"
-            - label: "Note Callout"
-              source: "[note]Helpful note here[/note]"
             - label: "Caption"
               source: "[caption]Caption here[/caption]"
             - label: "2-Column Table"
@@ -262,8 +260,6 @@ content:
                       label: Warning
                     - value: info
                       label: Info
-                    - value: note
-                      label: Note (Info)
               - name: text
                 label: Text
                 type: text
@@ -287,8 +283,6 @@ content:
               source: "[warning]Important warning here[/warning]"
             - label: "Info Callout"
               source: "[info]Key info here[/info]"
-            - label: "Note Callout"
-              source: "[note]Helpful note here[/note]"
             - label: "Caption"
               source: "[caption]Caption here[/caption]"
             - label: "2-Column Table"
@@ -466,8 +460,6 @@ content:
                       label: Warning
                     - value: info
                       label: Info
-                    - value: note
-                      label: Note (Info)
               - name: text
                 label: Text
                 type: text
@@ -491,8 +483,6 @@ content:
               source: "[warning]Important warning here[/warning]"
             - label: "Info Callout"
               source: "[info]Key info here[/info]"
-            - label: "Note Callout"
-              source: "[note]Helpful note here[/note]"
             - label: "Caption"
               source: "[caption]Caption here[/caption]"
             - label: "2-Column Table"
@@ -523,23 +513,23 @@ content:
     format: yaml-frontmatter
     fields:
       - name: icon
-        label: Icon Class
         type: string
+        hidden: true
         default: fas fa-info-circle
 
       - name: order
-        label: Tab Order
         type: number
+        hidden: true
         default: 4
 
       - name: dynamic_title
-        label: Show Default Page Heading
         type: boolean
+        hidden: true
         default: false
 
       - name: portfolio
-        label: Enable Resume Portfolio Layout
         type: boolean
+        hidden: true
         default: true
 
       - name: under_construction
@@ -560,10 +550,6 @@ content:
 
       - name: role_title
         label: Headline / Role
-        type: string
-
-      - name: location
-        label: Location
         type: string
 
       - name: email
@@ -758,12 +744,3 @@ content:
             label: Subjects / Coursework (Optional)
             type: string
             list: true
-
-      - name: body
-        label: Additional Markdown Notes (Optional)
-        type: rich-text
-        options:
-          media: images
-          snippets:
-            - label: Checklist
-              source: "[ ] "
