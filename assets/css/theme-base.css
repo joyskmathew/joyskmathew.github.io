@@ -134,7 +134,7 @@ html[data-bs-theme="dark"] {
     --t-text: #1f2937;
     --t-text-strong: #111827;
     --t-desc: #2d6a45;
-    --t-text-muted: #52665c;
+    --t-text-muted: #3f5249;
     --t-prompt-sep: #6b7280;
     --t-prompt-path: #166534;
     --t-scroll-thumb: rgba(21, 128, 61, 0.38);
@@ -211,7 +211,7 @@ html[data-bs-theme="light"] {
   --t-text: #1f2937;
   --t-text-strong: #111827;
   --t-desc: #2d6a45;
-  --t-text-muted: #52665c;
+  --t-text-muted: #3f5249;
   --t-prompt-sep: #6b7280;
   --t-prompt-path: #166534;
   --t-scroll-thumb: rgba(21, 128, 61, 0.38);

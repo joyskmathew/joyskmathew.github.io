@@ -93,6 +93,13 @@ main > article:not(.card-wrapper):not(.term-search-card) > header .post-meta {
   margin-top: 0.8rem !important;
   padding-top: 0.8rem !important;
   border-top: 1px dotted var(--t-accent-border);
+  color: var(--t-text-muted) !important;
+  opacity: 1 !important;
+}
+
+main > article:not(.card-wrapper):not(.term-search-card) > header .post-meta .text-muted {
+  color: var(--t-text-muted) !important;
+  opacity: 1 !important;
 }
 
 main > article:not(.card-wrapper):not(.term-search-card) > header .post-meta > .d-flex {
