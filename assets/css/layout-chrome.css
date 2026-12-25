@@ -585,7 +585,9 @@ article header p.post-desc {
 
 @media (min-width: 850px) {
   #breadcrumb {
-    display: block !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
     flex: 1 1 auto !important;
     min-width: 0 !important;
     width: auto !important;
@@ -593,12 +595,17 @@ article header p.post-desc {
     line-height: 1.5 !important;
     padding-top: 0.38rem !important;
     padding-right: 1rem !important;
-    white-space: normal !important;
-    overflow: visible !important;
-    text-overflow: clip !important;
-    overflow-wrap: break-word !important;
-    word-break: break-word !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
   }
+}
+
+#breadcrumb .term-prompt-user,
+#breadcrumb .term-prompt-sep,
+#breadcrumb .term-prompt-path,
+#breadcrumb .term-prompt-dollar,
+#breadcrumb .term-cursor {
+  flex-shrink: 0;
 }
 
 #breadcrumb .term-prompt-user {
@@ -623,6 +630,10 @@ article header p.post-desc {
 
 #breadcrumb .term-prompt-cmd {
   color: var(--t-text-strong) !important;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 #breadcrumb .term-cursor {

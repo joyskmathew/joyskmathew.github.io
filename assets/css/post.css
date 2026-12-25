@@ -1410,6 +1410,24 @@ body.toc-popup-open #sidebar {
   filter: blur(6px) brightness(0.72);
 }
 
+@media (min-width: 850px) and (max-width: 1240px) {
+  main > article:not(.card-wrapper) {
+    padding-right: 3.4rem !important;
+  }
+}
+
+@media (max-width: 849.98px) {
+  .toc-minimap {
+    padding: 10px 8px;
+  }
+  #back-to-top {
+    width: 40px !important;
+    height: 40px !important;
+    right: 0.65rem !important;
+    bottom: 0.75rem !important;
+  }
+}
+
 /* Standalone Floating Minimap & Terminal Hover TOC (Desktop Hover / Mobile Tap Trigger) */
 #custom-floating-toc {
   position: fixed;

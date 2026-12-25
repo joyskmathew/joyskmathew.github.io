@@ -28,8 +28,8 @@
 
 @media (min-width: 850px) {
   .tp-terminal {
-    height: clamp(580px, calc(100dvh - 5.4rem), 820px);
-    min-height: 580px;
+    height: clamp(460px, calc(100dvh - 5.4rem), 820px);
+    min-height: 460px;
     max-height: none;
   }
 }
@@ -1854,6 +1854,12 @@ html[data-bs-theme="light"] .tp-tone-1 {
   }
 
   .tp-cred-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 999.98px) {
+  .tp-tl-split {
     grid-template-columns: 1fr;
   }
 }
