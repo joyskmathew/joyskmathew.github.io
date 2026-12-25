@@ -375,38 +375,6 @@
     titleEl.insertBefore(pinIcon, titleEl.firstChild);
   }
 
-  function prependKindBadge(titleEl, kind) {
-    if (!titleEl || titleEl.querySelector('.card-kind-badge')) return;
-    if (kind !== 'quiz' && kind !== 'flashcard') return;
-    var filterHref = kind === 'quiz' ? '/?type=quiz' : '/?type=flashcard';
-    var badge = document.createElement('span');
-    badge.className = 'card-kind-badge ' + (kind === 'quiz' ? 'is-quiz' : 'is-flashcard');
-    badge.textContent = kind === 'quiz' ? 'QUIZ' : 'FLASHCARDS';
-    badge.setAttribute('role', 'button');
-    badge.setAttribute('tabindex', '0');
-    badge.setAttribute('aria-label', 'Filter ' + (kind === 'quiz' ? 'Quizzes' : 'Flashcards'));
-    badge.addEventListener('click', function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      window.location.href = filterHref;
-    });
-    badge.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        e.stopPropagation();
-        window.location.href = filterHref;
-      }
-    });
-    var pin = titleEl.querySelector('.card-title-pin');
-    if (pin && pin.nextSibling) {
-      titleEl.insertBefore(badge, pin.nextSibling);
-    } else if (pin) {
-      titleEl.appendChild(badge);
-    } else {
-      titleEl.insertBefore(badge, titleEl.firstChild);
-    }
-  }
-
   function bindCardSpotlight(card) {
     if (!card || card.getAttribute('data-fx-bound')) return;
     card.setAttribute('data-fx-bound', '1');
@@ -531,7 +499,6 @@
 
       var titleEl = cardBody.querySelector('.card-title');
       if (post.pin) prependPinIcon(titleEl);
-      if (post.kind === 'quiz' || post.kind === 'flashcard') prependKindBadge(titleEl, post.kind);
 
       var oldMeta = cardBody.querySelector('.post-meta');
       var newMeta = buildCardMetaElement(post, catUrlMap, tagUrlMap);
@@ -609,8 +576,6 @@
       var mobileTitleEl = document.getElementById('topbar-title');
       var segments = currentPath.split('/').filter(Boolean);
       var aboutPath = siteData && siteData.aboutUrl ? normalizePath(siteData.aboutUrl) : '/about';
-      var studyArt = document.querySelector('article.study-article');
-      var studyType = studyArt ? studyArt.getAttribute('data-study-type') : '';
       var isPost = !!document.querySelector('article:not(.card-wrapper) header .post-meta');
       var cmd = 'ls ~/write-ups/';
       var mobileTitle = "0xCyNj4X's_Write-Up's";
@@ -623,12 +588,6 @@
         }
         if (postCtx && postCtx.name && postCtx.kind) {
           cmd = 'cat ~/write-ups/' + postCtx.kind + '/"' + postCtx.name + '"/"' + postTitle + '"';
-        } else if (studyType === 'flashcard') {
-          cmd = 'cat ~/write-ups/flashcards/"' + postTitle + '"';
-          mobileTitle = 'Flashcard';
-        } else if (studyType === 'quiz') {
-          cmd = 'cat ~/write-ups/quizzes/"' + postTitle + '"';
-          mobileTitle = 'Quiz';
         } else {
           cmd = 'cat ~/write-ups/"' + postTitle + '"';
           mobileTitle = "0xCyNj4X's_Write-Up's";
@@ -655,19 +614,12 @@
           };
           var qCat = cleanParam(qParams.get('category'));
           var qTag = cleanParam(qParams.get('tag'));
-          var qType = cleanParam(qParams.get('type')).toLowerCase();
           if (qCat) {
             cmd = 'ls ~/write-ups/categories/"' + qCat + '"/';
             mobileTitle = 'Category: ' + qCat;
           } else if (qTag) {
             cmd = 'ls ~/write-ups/tags/"' + qTag + '"/';
             mobileTitle = 'Tags: #' + qTag;
-          } else if (qType === 'quiz' || qType === 'quizzes') {
-            cmd = 'ls ~/write-ups/quizzes/';
-            mobileTitle = 'Quizzes';
-          } else if (qType === 'flashcard' || qType === 'flashcards') {
-            cmd = 'ls ~/write-ups/flashcards/';
-            mobileTitle = 'Flashcards';
           } else {
             mobileTitle = "0xCyNj4X's_Write-Up's";
           }
@@ -762,7 +714,6 @@
       title.className = 'card-title my-2 mt-md-0';
       title.textContent = post.title;
       if (post.pin) prependPinIcon(title);
-      if (post.kind === 'quiz' || post.kind === 'flashcard') prependKindBadge(title, post.kind);
 
       var descWrap = document.createElement('div');
       descWrap.className = 'card-text content mt-0 mb-3';
@@ -900,19 +851,11 @@
       } else if (qParams.get('tag')) {
         filterKind = 'tags';
         filterVal = cleanQ(qParams.get('tag'));
-      } else if (qParams.get('type')) {
-        var rawType = cleanQ(qParams.get('type')).toLowerCase();
-        filterKind = 'kind';
-        filterVal = (rawType === 'quizzes' || rawType === 'quiz') ? 'quiz'
-          : ((rawType === 'flashcards' || rawType === 'flashcard') ? 'flashcard' : rawType);
       }
     } catch (e) {}
 
     var filtered = allPosts.filter(function (item) {
       if (!filterKind || !filterVal) return true;
-      if (filterKind === 'kind') {
-        return String(item.kind || '').toLowerCase() === String(filterVal).toLowerCase();
-      }
       var target = String(filterVal).toLowerCase();
       return Array.isArray(item[filterKind]) && item[filterKind].some(function (v) {
         return String(v).toLowerCase() === target;

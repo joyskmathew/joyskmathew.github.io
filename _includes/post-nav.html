@@ -2,7 +2,7 @@
   {% assign previous = 'Older' %}
   {% assign next = 'Newer' %}
 
-  {% assign nav_items = site.posts | concat: site.flashcards | concat: site.quizzes | sort: 'date' %}
+  {% assign nav_items = site.posts | sort: 'date' %}
   {% assign prev_candidate = nil %}
   {% assign prev_item = nil %}
   {% assign next_item = nil %}

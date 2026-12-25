@@ -14,10 +14,8 @@ from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parents[2]
 POSTS_DIR = ROOT / "_posts"
-FLASHCARDS_DIR = ROOT / "_flashcards"
-QUIZZES_DIR = ROOT / "_quizzes"
-CONTENT_DIRS = [POSTS_DIR, FLASHCARDS_DIR, QUIZZES_DIR]
-STUDY_DIRS = [FLASHCARDS_DIR, QUIZZES_DIR, ROOT / "_tabs"]
+CONTENT_DIRS = [POSTS_DIR]
+STUDY_DIRS = [ROOT / "_tabs"]
 IMG_POSTS_DIR = ROOT / "assets" / "img" / "posts"
 PAGES_YML = ROOT / ".pages.yml"
 
@@ -94,7 +92,7 @@ def read_doc_meta(path: Path):
 def collect_all_referenced_post_images():
     """Return set of relative paths (under assets/img/posts/) referenced by any remaining site file."""
     refs = set()
-    scan_dirs = [POSTS_DIR, FLASHCARDS_DIR, QUIZZES_DIR, ROOT / "_tabs", ROOT / "_layouts", ROOT / "_includes", ROOT / "_data"]
+    scan_dirs = [POSTS_DIR, ROOT / "_tabs", ROOT / "_layouts", ROOT / "_includes", ROOT / "_data"]
     scan_files = [ROOT / "_config.yml"]
     for d in scan_dirs:
         if d.is_dir():
@@ -109,11 +107,11 @@ def collect_all_referenced_post_images():
 
 
 def get_deleted_doc_images():
-    """Inspect HEAD~1..HEAD for deleted _posts/_flashcards/_quizzes files and collect their image refs."""
+    """Inspect HEAD~1..HEAD for deleted _posts files and collect their image refs."""
     deleted_imgs = set()
     try:
         res = subprocess.run(
-            ["git", "diff", "--diff-filter=D", "--name-only", "HEAD~1", "HEAD", "--", "_posts", "_flashcards", "_quizzes"],
+            ["git", "diff", "--diff-filter=D", "--name-only", "HEAD~1", "HEAD", "--", "_posts"],
             cwd=ROOT,
             capture_output=True,
             text=True,
@@ -223,7 +221,7 @@ def organize_post_images():
 def gather_taxonomy():
     all_cats = {}
     all_tags = {}
-    all_docs = list(POSTS_DIR.glob("*.md")) + list((ROOT / "_flashcards").glob("*.md")) + list((ROOT / "_quizzes").glob("*.md"))
+    all_docs = list(POSTS_DIR.glob("*.md"))
     for doc in sorted(all_docs):
         meta, _ = read_doc_meta(doc)
         for key, bucket in (("categories", all_cats), ("new_categories", all_cats), ("tags", all_tags), ("new_tags", all_tags)):

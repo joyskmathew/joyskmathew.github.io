@@ -2,7 +2,7 @@
 layout: null
 permalink: /assets/js/data/search.json
 ---
-{%- assign all_searchable = site.posts | concat: site.flashcards | concat: site.quizzes -%}
+{%- assign all_searchable = site.posts -%}
 [
   {%- for item in all_searchable -%}
   {

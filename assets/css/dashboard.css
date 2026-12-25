@@ -187,62 +187,6 @@
   transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.card-kind-badge.is-quiz {
-  border: 1px solid rgba(250, 204, 21, 0.52);
-  background-color: rgba(250, 204, 21, 0.12);
-  color: #facc15;
-}
-
-.card-kind-badge.is-quiz:hover,
-.card-kind-badge.is-quiz:focus-visible {
-  background-color: rgba(250, 204, 21, 0.22);
-  border-color: #facc15;
-  box-shadow: 0 0 10px rgba(250, 204, 21, 0.28);
-  outline: none;
-}
-
-.card-kind-badge.is-flashcard {
-  border: 1px solid rgba(34, 211, 238, 0.52);
-  background-color: rgba(34, 211, 238, 0.12);
-  color: #22d3ee;
-}
-
-.card-kind-badge.is-flashcard:hover,
-.card-kind-badge.is-flashcard:focus-visible {
-  background-color: rgba(34, 211, 238, 0.22);
-  border-color: #22d3ee;
-  box-shadow: 0 0 10px rgba(34, 211, 238, 0.28);
-  outline: none;
-}
-
-@media (prefers-color-scheme: light) {
-  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .card-kind-badge.is-quiz {
-    border-color: rgba(180, 83, 9, 0.45);
-    background-color: rgba(245, 158, 11, 0.15);
-    color: #b45309;
-  }
-
-  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .card-kind-badge.is-flashcard {
-    border-color: rgba(3, 105, 161, 0.45);
-    background-color: rgba(14, 165, 233, 0.14);
-    color: #0369a1;
-  }
-}
-
-html[data-mode="light"] .card-kind-badge.is-quiz,
-html[data-bs-theme="light"] .card-kind-badge.is-quiz {
-  border-color: rgba(180, 83, 9, 0.45);
-  background-color: rgba(245, 158, 11, 0.15);
-  color: #b45309;
-}
-
-html[data-mode="light"] .card-kind-badge.is-flashcard,
-html[data-bs-theme="light"] .card-kind-badge.is-flashcard {
-  border-color: rgba(3, 105, 161, 0.45);
-  background-color: rgba(14, 165, 233, 0.14);
-  color: #0369a1;
-}
-
 #post-list .card-wrapper .card-text.content {
   margin: 0 !important;
   color: var(--t-text) !important;

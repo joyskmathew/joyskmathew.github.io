@@ -358,8 +358,6 @@ input[type="radio"],
 .toc-minimap,
 .toc-minimap-bar,
 .custom-toc-link,
-.study-flashcard,
-.study-quiz-option,
 #custom-theme-toggle,
 #search-trigger,
 #sidebar-trigger,
@@ -412,12 +410,11 @@ body {
   opacity: 0;
 }
 
-/* Hide back-to-top button on homepage, category/tag views, and quiz/flashcard study pages */
+/* Hide back-to-top button on homepage and category/tag views */
 body.is-dashboard #back-to-top,
 body:has(#post-list) #back-to-top,
 body:has(#page-category) #back-to-top,
-body:has(#page-tag) #back-to-top,
-body:has(.study-article) #back-to-top {
+body:has(#page-tag) #back-to-top {
   display: none !important;
 }
 
@@ -432,9 +429,6 @@ body:has(.study-article) #back-to-top {
 #toc-popup-close,
 .toc-toggle-btn,
 .sidebar-cat-btn,
-.study-btn,
-.study-quiz-option,
-.study-dd-chip,
 .kp-action-btn,
 .term-page-btn,
 .pagination .page-link,
@@ -457,9 +451,6 @@ body:has(.study-article) #back-to-top {
 #toc-popup-close:hover,
 .toc-toggle-btn:hover,
 .sidebar-cat-btn:hover,
-.study-btn:hover:not(:disabled),
-.study-quiz-option:hover:not(:disabled),
-.study-dd-chip:hover,
 .kp-action-btn:hover,
 .term-page-btn:hover:not(.is-disabled),
 .pagination .page-item:not(.disabled) .page-link:hover,
@@ -482,9 +473,6 @@ body:has(.study-article) #back-to-top {
 #toc-popup-close:active,
 .toc-toggle-btn:active,
 .sidebar-cat-btn:active,
-.study-btn:active:not(:disabled),
-.study-quiz-option:active:not(:disabled),
-.study-dd-chip:active,
 .kp-action-btn:active,
 .term-page-btn:active:not(.is-disabled),
 .pagination .page-item:not(.disabled) .page-link:active,

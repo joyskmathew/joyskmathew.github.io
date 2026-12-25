@@ -103,9 +103,7 @@
 
   function scorePostMatch(post, bodyContent, tokens) {
     var titleLower = (post.title || '').toLowerCase();
-    var kindTerms = post.kind === 'flashcard'
-      ? 'flashcard flashcards study cards'
-      : (post.kind === 'quiz' ? 'quiz quizzes drill test' : 'post write-up write-ups writeup blog');
+    var kindTerms = 'post write-up write-ups writeup blog';
     var urlLower = (post.url || '').toLowerCase();
     var catsLower = (Array.isArray(post.categories) ? post.categories.join(' ') : '').toLowerCase();
     var tagsLower = (Array.isArray(post.tags) ? post.tags.join(' ') : '').toLowerCase();
@@ -216,28 +214,6 @@
       pinIcon.className = 'fas fa-thumbtack card-title-pin';
       pinIcon.setAttribute('aria-hidden', 'true');
       h2.appendChild(pinIcon);
-    }
-    if (post.kind === 'quiz' || post.kind === 'flashcard') {
-      var kBadge = document.createElement('span');
-      var filterHref = post.kind === 'quiz' ? '/?type=quiz' : '/?type=flashcard';
-      kBadge.className = 'card-kind-badge ' + (post.kind === 'quiz' ? 'is-quiz' : 'is-flashcard');
-      kBadge.textContent = post.kind === 'quiz' ? 'QUIZ' : 'FLASHCARDS';
-      kBadge.setAttribute('role', 'button');
-      kBadge.setAttribute('tabindex', '0');
-      kBadge.setAttribute('aria-label', 'Filter ' + (post.kind === 'quiz' ? 'Quizzes' : 'Flashcards'));
-      kBadge.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        window.location.href = filterHref;
-      });
-      kBadge.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          e.stopPropagation();
-          window.location.href = filterHref;
-        }
-      });
-      h2.appendChild(kBadge);
     }
     var titleText = document.createElement('span');
     titleText.textContent = post.title || '';
