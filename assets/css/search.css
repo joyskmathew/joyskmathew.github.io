@@ -826,6 +826,34 @@ html[data-bs-theme="light"] .kp-panic-screen {
   font-weight: 700;
 }
 
+.kp-sound-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  margin-left: 0.2rem;
+  border-radius: 5px;
+  border: 1px solid var(--t-control-border, var(--t-border));
+  background-color: var(--t-topbar-control-bg);
+  color: var(--t-accent);
+  font-size: 0.72rem;
+  cursor: pointer;
+  box-shadow: var(--t-pill-3d);
+  transition: transform 0.14s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.14s ease;
+}
+
+.kp-sound-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--t-accent);
+  box-shadow: var(--t-pill-3d-hover);
+}
+
+.kp-sound-btn.is-muted {
+  color: var(--t-text-muted);
+}
+
 .kp-arena-progress-track {
   position: absolute;
   left: 0;

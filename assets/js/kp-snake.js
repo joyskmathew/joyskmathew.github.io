@@ -67,6 +67,7 @@
           '</div>' +
           '<div class="kp-arena-telemetry" aria-live="polite">' +
             '<span class="kp-arena-pct">0%</span>' +
+            '<button type="button" class="kp-sound-btn" aria-label="Mute sound" title="Toggle sound"><i class="fas fa-volume-high" aria-hidden="true"></i></button>' +
           '</div>' +
           '<div class="kp-arena-progress-track" aria-hidden="true">' +
             '<div class="kp-arena-progress-fill"></div>' +
@@ -123,7 +124,87 @@
     var winEl = hostEl.querySelector('.kp-arena-win');
     var gameOverEl = hostEl.querySelector('.kp-arena-gameover');
     var gameOverMsgEl = hostEl.querySelector('.kp-gameover-msg');
+    var soundBtn = hostEl.querySelector('.kp-sound-btn');
     var homeBtn = hostEl.querySelector('.kp-home-btn');
+
+    var audioCtx = null;
+    var soundMuted = false;
+    try {
+      soundMuted = window.localStorage && window.localStorage.getItem('cynj4x_snake_muted') === '1';
+    } catch (e) {}
+
+    function updateSoundBtn() {
+      if (!soundBtn) return;
+      soundBtn.setAttribute('aria-label', soundMuted ? 'Unmute sound' : 'Mute sound');
+      soundBtn.classList.toggle('is-muted', soundMuted);
+      var icon = soundBtn.querySelector('i');
+      if (icon) icon.className = soundMuted ? 'fas fa-volume-xmark' : 'fas fa-volume-high';
+    }
+    updateSoundBtn();
+
+    if (soundBtn) {
+      soundBtn.addEventListener('click', function () {
+        soundMuted = !soundMuted;
+        try {
+          if (window.localStorage) window.localStorage.setItem('cynj4x_snake_muted', soundMuted ? '1' : '0');
+        } catch (e) {}
+        updateSoundBtn();
+      });
+    }
+
+    function ensureAudio() {
+      if (soundMuted) return null;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) {
+        try { audioCtx = new AC(); } catch (e) { return null; }
+      }
+      if (audioCtx.state === 'suspended') {
+        try { audioCtx.resume(); } catch (e) {}
+      }
+      return audioCtx;
+    }
+
+    function playTone(freqStart, freqEnd, durSec, type, vol, delaySec) {
+      var ctxA = ensureAudio();
+      if (!ctxA) return;
+      try {
+        var now = ctxA.currentTime + (delaySec || 0);
+        var osc = ctxA.createOscillator();
+        var gain = ctxA.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freqStart, now);
+        if (freqEnd && freqEnd !== freqStart) {
+          osc.frequency.exponentialRampToValueAtTime(Math.max(20, freqEnd), now + durSec);
+        }
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol || 0.06, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durSec);
+        osc.connect(gain);
+        gain.connect(ctxA.destination);
+        osc.start(now);
+        osc.stop(now + durSec + 0.01);
+      } catch (e) {}
+    }
+
+    var sfx = {
+      turn: function () {
+        playTone(240, 180, 0.032, 'triangle', 0.035, 0);
+      },
+      eat: function () {
+        playTone(520, 780, 0.075, 'sine', 0.07, 0);
+      },
+      gameOver: function () {
+        playTone(300, 220, 0.11, 'sawtooth', 0.055, 0);
+        playTone(210, 130, 0.22, 'sawtooth', 0.055, 0.11);
+      },
+      win: function () {
+        var notes = [523.25, 659.25, 783.99, 1046.5];
+        for (var i = 0; i < notes.length; i++) {
+          playTone(notes[i], notes[i] * 1.03, 0.14, 'triangle', 0.07, i * 0.085);
+        }
+      }
+    };
 
     if (homeBtn) {
       homeBtn.addEventListener('click', function () {
@@ -306,14 +387,18 @@
         snake.push({ x: tail.x, y: tail.y });
         if (remaining <= 0) {
           won = true;
+          sfx.win();
           if (winEl) winEl.hidden = false;
           launchConfetti();
+        } else {
+          sfx.eat();
         }
       }
     }
 
     function triggerGameOver(gx, gy, msg) {
       gameOver = true;
+      sfx.gameOver();
       var c = themeColors();
       spawnBurst(gx * CELL + CELL * 0.5, gy * CELL + CELL * 0.5, c.danger, 14);
       if (gameOverMsgEl) gameOverMsgEl.textContent = msg;
@@ -437,6 +522,9 @@
       var cand = map[name];
       if (!cand) return;
       if (started && cand.x === -dir.x && cand.y === -dir.y) return;
+      if (!started || cand.x !== nextDir.x || cand.y !== nextDir.y) {
+        sfx.turn();
+      }
       nextDir = cand;
       if (!started) {
         started = true;
