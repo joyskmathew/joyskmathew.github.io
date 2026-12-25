@@ -351,7 +351,6 @@ input[type="radio"],
 .term-checklist-item,
 .card-cat-pill,
 .card-tag-pill,
-.card-kind-badge,
 .header-cat-pill,
 .header-tag-pill,
 .code-header button,
@@ -487,7 +486,6 @@ body:has(#page-tag) #back-to-top {
 
 .card-cat-pill,
 .card-tag-pill,
-.card-kind-badge,
 .header-cat-pill,
 .header-tag-pill,
 .header-lab-link,
@@ -498,7 +496,6 @@ body:has(#page-tag) #back-to-top {
 
 .card-cat-pill:hover,
 .card-tag-pill:hover,
-.card-kind-badge:hover,
 .header-cat-pill:hover,
 .header-tag-pill:hover,
 .header-lab-link:hover,
@@ -509,7 +506,6 @@ body:has(#page-tag) #back-to-top {
 
 .card-cat-pill:active,
 .card-tag-pill:active,
-.card-kind-badge:active,
 .header-cat-pill:active,
 .header-tag-pill:active,
 .header-lab-link:active,

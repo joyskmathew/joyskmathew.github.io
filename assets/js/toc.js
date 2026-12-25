@@ -149,12 +149,12 @@
   function buildToc() {
     try {
       var selector = [
-        'article:not(.card-wrapper):not(.study-article) .content h1:not([data-toc-skip])',
-        'article:not(.card-wrapper):not(.study-article) .content h2:not([data-toc-skip])',
-        'article:not(.card-wrapper):not(.study-article) .content h3:not([data-toc-skip])',
-        'article:not(.card-wrapper):not(.study-article) .content h4:not([data-toc-skip])',
-        'article:not(.card-wrapper):not(.study-article) .content h5:not([data-toc-skip])',
-        'article:not(.card-wrapper):not(.study-article) .content h6:not([data-toc-skip])'
+        'article:not(.card-wrapper) .content h1:not([data-toc-skip])',
+        'article:not(.card-wrapper) .content h2:not([data-toc-skip])',
+        'article:not(.card-wrapper) .content h3:not([data-toc-skip])',
+        'article:not(.card-wrapper) .content h4:not([data-toc-skip])',
+        'article:not(.card-wrapper) .content h5:not([data-toc-skip])',
+        'article:not(.card-wrapper) .content h6:not([data-toc-skip])'
       ].join(', ');
 
       if (document.querySelector('.kp-panic-screen')) {

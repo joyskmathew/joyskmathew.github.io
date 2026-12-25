@@ -931,10 +931,6 @@ article:not(.card-wrapper) .content > :last-child {
   padding-top: 0 !important;
 }
 
-#main-wrapper:has(.study-article) #tail-wrapper {
-  margin-top: 1.75rem !important;
-}
-
 /* Post navigation: previous-style Older / Newer split buttons with terminal theme */
 .post-navigation {
   border-top: none !important;

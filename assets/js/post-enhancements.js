@@ -273,7 +273,7 @@
 
       /* A. Convert paragraph checklist lines ([ ] item / [x] item) into interactive .term-checklist */
       Array.prototype.slice.call(content.querySelectorAll('p')).forEach(function (p) {
-        if (!p.isConnected || p.closest('#post-inline-toc, #post-study-root, pre, code')) return;
+        if (!p.isConnected || p.closest('#post-inline-toc, pre, code')) return;
         var rawText = getNonCodeText(p);
         if (rawText.indexOf('[') === -1) return;
 
@@ -331,7 +331,7 @@
 
       /* B. Convert regular <li> items starting with [ ] / [x] (e.g. Pages CMS bullet + [ ] text) */
       Array.prototype.slice.call(content.querySelectorAll('li')).forEach(function (li) {
-        if (!li.isConnected || li.closest('#post-inline-toc, #post-study-root') || li.querySelector('input[type="checkbox"]')) return;
+        if (!li.isConnected || li.closest('#post-inline-toc') || li.querySelector('input[type="checkbox"]')) return;
         var m = (li.textContent || '').match(CHECK_RE);
         if (!m) return;
 
@@ -678,8 +678,8 @@
 
   function initEndOfPostConfetti() {
     if (triggered) return;
-    var postMeta = document.querySelector('article:not(.card-wrapper):not(.study-article) header .post-meta');
-    var content = document.querySelector('article:not(.card-wrapper):not(.study-article) .content');
+    var postMeta = document.querySelector('article:not(.card-wrapper) header .post-meta');
+    var content = document.querySelector('article:not(.card-wrapper) .content');
     if (!postMeta || !content) return;
 
     var sentinel = content.querySelector('.end-of-post-sentinel');

@@ -611,10 +611,6 @@ html[data-bs-theme="light"] .kp-panic-screen {
   overflow-wrap: anywhere;
 }
 
-.kp-query-val {
-  color: var(--t-accent);
-}
-
 .kp-subtitle {
   margin: 0 !important;
   font-size: 0.85rem;
@@ -702,8 +698,7 @@ html[data-bs-theme="light"] .kp-panic-screen {
 }
 
 .term-search-note-card.is-read-completed .card-cat-pill,
-.term-search-note-card.is-read-completed .card-tag-pill,
-.term-search-note-card.is-read-completed .card-kind-badge {
+.term-search-note-card.is-read-completed .card-tag-pill {
   color: var(--t-text-muted) !important;
   background-color: rgba(148, 163, 184, 0.08) !important;
   border-color: var(--t-border) !important;

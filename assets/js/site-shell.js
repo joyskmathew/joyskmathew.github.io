@@ -98,13 +98,13 @@
   function initBackToTopBehavior() {
     var btn = document.getElementById('back-to-top');
     if (!btn) return;
-    if (document.querySelector('.study-article') || document.body.classList.contains('is-dashboard')) {
+    if (document.body.classList.contains('is-dashboard')) {
       btn.classList.remove('is-visible');
       return;
     }
 
     function updateVisibility() {
-      if (document.querySelector('.study-article') || document.body.classList.contains('is-dashboard')) {
+      if (document.body.classList.contains('is-dashboard')) {
         btn.classList.remove('is-visible');
         return;
       }

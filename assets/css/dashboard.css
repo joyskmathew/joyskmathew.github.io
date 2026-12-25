@@ -169,24 +169,6 @@
   opacity: 1;
 }
 
-.card-kind-badge {
-  position: relative;
-  z-index: 3;
-  display: inline-block !important;
-  padding: 0.12rem 0.48rem;
-  margin-right: 0.5rem;
-  border-radius: 4px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  line-height: 1.25 !important;
-  text-transform: uppercase;
-  vertical-align: 0.14em !important;
-  cursor: pointer;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-}
-
 #post-list .card-wrapper .card-text.content {
   margin: 0 !important;
   color: var(--t-text) !important;
@@ -624,8 +606,7 @@ nav[aria-label="Page Navigation"] .pagination {
 }
 
 #post-list .card-wrapper.is-read-completed .card-cat-pill,
-#post-list .card-wrapper.is-read-completed .card-tag-pill,
-#post-list .card-wrapper.is-read-completed .card-kind-badge {
+#post-list .card-wrapper.is-read-completed .card-tag-pill {
   color: var(--t-text-muted) !important;
   background-color: rgba(148, 163, 184, 0.08) !important;
   border-color: var(--t-border) !important;
