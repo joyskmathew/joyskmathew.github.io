@@ -82,9 +82,28 @@
       if (li) li.classList.toggle('is-active-li', active);
     });
 
+    var activeBar = null;
     document.querySelectorAll('.toc-minimap-bar').forEach(function (bar) {
-      bar.classList.toggle('custom-toc-active', bar.getAttribute('data-target') === currentId);
+      var isActive = bar.getAttribute('data-target') === currentId;
+      bar.classList.toggle('custom-toc-active', isActive);
+      if (isActive) activeBar = bar;
     });
+
+    if (activeBar) {
+      var minimap = activeBar.closest('.toc-minimap');
+      if (minimap && minimap.scrollHeight > minimap.clientHeight + 1) {
+        var targetTop = activeBar.offsetTop - (minimap.clientHeight - activeBar.offsetHeight) / 2;
+        var maxScroll = minimap.scrollHeight - minimap.clientHeight;
+        var clampedTop = Math.max(0, Math.min(maxScroll, targetTop));
+        if (Math.abs(minimap.scrollTop - clampedTop) > 2) {
+          if (typeof minimap.scrollTo === 'function') {
+            minimap.scrollTo({ top: clampedTop, behavior: 'smooth' });
+          } else {
+            minimap.scrollTop = clampedTop;
+          }
+        }
+      }
+    }
   }
 
   function getPageTocCommand() {
