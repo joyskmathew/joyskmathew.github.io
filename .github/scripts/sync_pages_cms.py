@@ -89,6 +89,19 @@ def read_doc_meta(path: Path):
     return data, text
 
 
+def extract_post_image_refs(txt: str):
+    """Extract all assets/img/posts/... refs, including folded multi-line YAML frontmatter paths."""
+    refs = set()
+    for rel in ANY_POST_IMG_RE.findall(txt):
+        refs.add(unquote(rel).lstrip("/"))
+    m = FM_RE.match(txt)
+    if m:
+        unfolded_fm = re.sub(r"\r?\n[ \t]+", " ", m.group(1))
+        for rel in ANY_POST_IMG_RE.findall(unfolded_fm):
+            refs.add(unquote(rel).lstrip("/"))
+    return refs
+
+
 def collect_all_referenced_post_images():
     """Return set of relative paths (under assets/img/posts/) referenced by any remaining site file."""
     refs = set()
@@ -101,8 +114,7 @@ def collect_all_referenced_post_images():
         if not sf.is_file():
             continue
         txt = sf.read_text(encoding="utf-8", errors="ignore")
-        for rel in ANY_POST_IMG_RE.findall(txt):
-            refs.add(unquote(rel).lstrip("/"))
+        refs.update(extract_post_image_refs(txt))
     return refs
 
 
@@ -131,8 +143,7 @@ def get_deleted_doc_images():
                 check=False,
             )
             if show.returncode == 0 and show.stdout:
-                for img_rel in ANY_POST_IMG_RE.findall(show.stdout):
-                    deleted_imgs.add(img_rel.lstrip("/"))
+                deleted_imgs.update(extract_post_image_refs(show.stdout))
     except Exception:
         pass
     return deleted_imgs
