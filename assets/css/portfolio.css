@@ -1000,31 +1000,12 @@ html[data-bs-theme="light"] .tp-tone-1 {
   padding-right: 0.5rem;
 }
 
-.tp-edu-uni-name,
-.tp-edu-uni-link {
+.tp-edu-uni-name {
   font-size: 0.9rem;
   font-weight: 700;
   line-height: 1.35;
   color: var(--t-text-strong) !important;
   text-decoration: none !important;
-}
-
-.tp-edu-uni-link {
-  display: inline;
-  align-self: flex-start;
-  transition: color 0.18s ease;
-}
-
-.tp-edu-uni-link .tp-ext-icon {
-  margin-left: 0;
-  vertical-align: 0.06em;
-}
-
-.tp-edu-uni-link:hover,
-.tp-edu-uni-link:focus-visible {
-  color: var(--tp-tone) !important;
-  text-decoration: underline !important;
-  text-underline-offset: 3px;
 }
 
 .tp-edu-loc {
@@ -1768,7 +1749,6 @@ html[data-bs-theme="light"] .tp-tone-1 {
     grid-template-columns: 46px 14px;
   }
 
-  .tp-edu-uni-link,
   .tp-edu-uni-name,
   .tp-edu-course {
     overflow-wrap: anywhere;

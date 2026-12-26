@@ -470,13 +470,7 @@
                       </div>
 
                       <div class="tp-edu-uni-meta">
-                        {% capture safe_edu_url %}{% include safe-url.html url=edu.url %}{% endcapture %}
-                        {% assign safe_edu_url = safe_edu_url | strip %}
-                        {% if safe_edu_url != '' %}
-                          <a class="tp-edu-uni-link" href="{{ safe_edu_url }}" target="_blank" rel="noopener noreferrer"><span>{{ edu.institution }}</span><i class="fas fa-arrow-up-right-from-square tp-ext-icon" aria-hidden="true"></i></a>
-                        {% else %}
-                          <div class="tp-edu-uni-name">{{ edu.institution }}</div>
-                        {% endif %}
+                        <div class="tp-edu-uni-name">{{ edu.institution }}</div>
 
                         {% if edu.location and edu.location != '' %}
                           <div class="tp-edu-loc">

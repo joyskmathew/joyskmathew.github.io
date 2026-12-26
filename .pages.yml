@@ -377,9 +377,6 @@ content:
             type: image
             options:
               media: site_images
-          - name: url
-            label: Program URL (Optional)
-            type: string
           - name: location
             label: Location (Optional)
             type: string

@@ -280,7 +280,6 @@ education:
   - degree: M.Sc. in Cybersecurity
     institution: Saarland University
     logo: /assets/img/edu/saarland-university.svg
-    url: https://www.uni-saarland.de/en/study/programmes/master/cybersecurity.html
     location: Saarland, Germany
     period: Sep 2023 - Aug 2027
     subjects:
@@ -295,7 +294,6 @@ education:
   - degree: B.Tech (Hons.) in Computer Science and Engineering
     institution: Amal Jyothi College of Engineering
     logo: /assets/img/edu/ajce.png
-    url: https://www.ajce.in/cse/index.html
     location: Kerala, India
     period: Jul 2018 - Jun 2022
     subjects:
