@@ -94,4 +94,4 @@ Laptops with upgradeable RAM, the working memory that holds running apps and the
 | Value 3 | Value 4 |
 |  |  |
 
-why
+why vnbbv
