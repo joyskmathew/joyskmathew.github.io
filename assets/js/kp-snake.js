@@ -359,9 +359,11 @@
       if (!snake.length || won || gameOver) return;
       var arenaRect = arena.getBoundingClientRect();
       var head = snake[0];
-      var hx = head.x * CELL + CELL * 0.5;
-      var hy = head.y * CELL + CELL * 0.5;
-      var pad = 4;
+      var pad = 3;
+      var headLeft = head.x * CELL - pad;
+      var headRight = head.x * CELL + CELL + pad;
+      var headTop = head.y * CELL - pad;
+      var headBottom = head.y * CELL + CELL + pad;
       var ateAny = false;
       var colors = themeColors();
 
@@ -369,11 +371,11 @@
         var el = edibles[i];
         if (el.classList.contains('is-eaten')) continue;
         var r = el.getBoundingClientRect();
-        var left = r.left - arenaRect.left - pad;
-        var right = r.right - arenaRect.left + pad;
-        var top = r.top - arenaRect.top - pad;
-        var bottom = r.bottom - arenaRect.top + pad;
-        if (hx >= left && hx <= right && hy >= top && hy <= bottom) {
+        var left = r.left - arenaRect.left;
+        var right = r.right - arenaRect.left;
+        var top = r.top - arenaRect.top;
+        var bottom = r.bottom - arenaRect.top;
+        if (headRight >= left && headLeft <= right && headBottom >= top && headTop <= bottom) {
           el.classList.add('is-eaten');
           remaining--;
           ateAny = true;
