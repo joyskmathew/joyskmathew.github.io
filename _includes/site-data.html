@@ -5,7 +5,6 @@
   "total": {{ all_study_items.size }},
   "homeUrl": {{ '/' | relative_url | jsonify }},
   "aboutUrl": {{ '/about/' | relative_url | jsonify }},
-  "cybernewsUrl": {{ '/cybernews/' | relative_url | jsonify }},
   "aboutHidden": {% if about_tab.under_construction %}true{% else %}false{% endif %},
   "sidebarName": {{ site.data.profile.name | default: "Joys K Mathew" | jsonify }},
   "categories": [

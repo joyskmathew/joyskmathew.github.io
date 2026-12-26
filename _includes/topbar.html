@@ -49,7 +49,7 @@
         0xCyNj4X's_Write-Up's
       {% elsif page.collection == 'tabs' or page.layout == 'page' %}
         {%- capture tab_key -%}{{ page.url | split: '/' }}{%- endcapture -%}
-        {% if tab_key == 'about' %}whoami{% elsif tab_key == 'cybernews' %}cybernews{% else %}{{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}{% endif %}
+        {% if tab_key == 'about' %}whoami{% else %}{{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}{% endif %}
       {% else %}
         {{- site.data.locales[include.lang].layout[page.layout] | default: page.layout | capitalize -}}
       {% endif %}

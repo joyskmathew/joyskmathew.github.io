@@ -150,42 +150,6 @@ content:
       - name: subtitle
         label: Subtitle / Role
         type: string
-
-  - name: cybernews_feeds
-    label: Cyber News RSS Feeds
-    type: file
-    path: _data/cybernews_feeds.yml
-    fields:
-      - name: feeds
-        label: RSS / Atom Feeds
-        type: object
-        list:
-          collapsible:
-            collapsed: true
-            summary: "{name} ({category})"
-        fields:
-          - name: name
-            label: Source Name
-            type: string
-            required: true
-          - name: url
-            label: Feed URL (RSS / Atom)
-            type: string
-            required: true
-          - name: category
-            label: Category
-            type: select
-            options:
-              values:
-                - Threat Intel
-                - Vulnerabilities & Advisories
-                - Malware & Research
-                - General Security
-                - Cloud & AppSec
-          - name: enabled
-            label: Enabled
-            type: boolean
-            default: true
         required: true
 
   - name: about

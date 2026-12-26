@@ -576,7 +576,6 @@
       var mobileTitleEl = document.getElementById('topbar-title');
       var segments = currentPath.split('/').filter(Boolean);
       var aboutPath = siteData && siteData.aboutUrl ? normalizePath(siteData.aboutUrl) : '/about';
-      var cybernewsPath = siteData && siteData.cybernewsUrl ? normalizePath(siteData.cybernewsUrl) : '/cybernews';
       var isPost = !!document.querySelector('article:not(.card-wrapper) header .post-meta');
       var cmd = 'ls ~/write-ups/';
       var mobileTitle = "0xCyNj4X's_Write-Up's";
@@ -596,9 +595,6 @@
       } else if (currentPath === aboutPath) {
         cmd = 'whoami';
         mobileTitle = 'whoami';
-      } else if (currentPath === cybernewsPath) {
-        cmd = 'tail -f ~/cybernews.rss';
-        mobileTitle = 'cybernews';
       } else if ((segments[0] === 'categories' || segments[0] === 'tags') && segments.length >= 2) {
         var resolved = resolveArchiveFromPath(currentPath, siteData);
         var label = resolved ? resolved.name : decodeURIComponent(segments[segments.length - 1]).replace(/[-_]+/g, ' ');
@@ -1060,22 +1056,6 @@
       }
 
       var bottom = document.querySelector('#sidebar .sidebar-bottom');
-      var cybernewsPath = data && data.cybernewsUrl ? normalizePath(data.cybernewsUrl) : '/cybernews';
-      if (bottom && !document.getElementById('sidebar-cybernews')) {
-        var cybernews = document.createElement('a');
-        cybernews.id = 'sidebar-cybernews';
-        cybernews.href = data.cybernewsUrl || '/cybernews/';
-        cybernews.setAttribute('title', 'Cyber News RSS Aggregator');
-        if (currentPath === cybernewsPath) cybernews.classList.add('is-active');
-        cybernews.innerHTML =
-          '<span class="whoami-prompt">~$</span>' +
-          '<span class="whoami-cmd">cybernews</span>' +
-          '<span class="whoami-cursor" aria-hidden="true"></span>';
-        bottom.appendChild(cybernews);
-        if (window.CyNj4xTypeCommand) {
-          window.CyNj4xTypeCommand(cybernews.querySelector('.whoami-cmd'), 'cybernews', { key: 'sidebar:cybernews', speed: 35 });
-        }
-      }
       if (bottom && !document.getElementById('sidebar-whoami')) {
         var whoami = document.createElement('a');
         whoami.id = 'sidebar-whoami';

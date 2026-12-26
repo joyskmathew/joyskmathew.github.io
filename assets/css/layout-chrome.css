@@ -310,18 +310,15 @@
   padding: 0 1.15rem 1.05rem !important;
   margin: 0 !important;
   display: flex !important;
-  flex-direction: column !important;
   justify-content: center !important;
   align-items: center !important;
-  gap: 0.55rem !important;
 }
 
-#sidebar .sidebar-bottom > *:not(#sidebar-whoami):not(#sidebar-cybernews) {
+#sidebar .sidebar-bottom > *:not(#sidebar-whoami) {
   display: none !important;
 }
 
-#sidebar .sidebar-bottom a#sidebar-whoami,
-#sidebar .sidebar-bottom a#sidebar-cybernews {
+#sidebar .sidebar-bottom a#sidebar-whoami {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
@@ -344,16 +341,14 @@
   transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.14s ease !important;
 }
 
-#sidebar .sidebar-bottom a#sidebar-whoami.is-active,
-#sidebar .sidebar-bottom a#sidebar-cybernews.is-active {
+#sidebar .sidebar-bottom a#sidebar-whoami.is-active {
   background: var(--t-accent-soft) !important;
   border-color: var(--t-accent-border) !important;
   color: var(--t-accent) !important;
   box-shadow: var(--t-btn-3d) !important;
 }
 
-#sidebar .sidebar-bottom a#sidebar-whoami:hover,
-#sidebar .sidebar-bottom a#sidebar-cybernews:hover {
+#sidebar .sidebar-bottom a#sidebar-whoami:hover {
   background: var(--t-surface-hover) !important;
   border-color: var(--t-accent) !important;
   color: var(--t-accent-hover) !important;
@@ -361,8 +356,7 @@
   box-shadow: var(--t-btn-3d-hover) !important;
 }
 
-#sidebar .sidebar-bottom a#sidebar-whoami:active,
-#sidebar .sidebar-bottom a#sidebar-cybernews:active {
+#sidebar .sidebar-bottom a#sidebar-whoami:active {
   background: var(--t-surface-hover) !important;
   border-color: var(--t-accent) !important;
   color: var(--t-accent-hover) !important;
@@ -370,15 +364,13 @@
   box-shadow: var(--t-btn-3d-active) !important;
 }
 
-#sidebar .sidebar-bottom a#sidebar-whoami .whoami-prompt,
-#sidebar .sidebar-bottom a#sidebar-cybernews .whoami-prompt {
+#sidebar .sidebar-bottom a#sidebar-whoami .whoami-prompt {
   color: var(--t-accent) !important;
   margin-right: 0.45rem;
   transition: color 0.18s ease;
 }
 
-#sidebar .sidebar-bottom a#sidebar-whoami .whoami-cmd,
-#sidebar .sidebar-bottom a#sidebar-cybernews .whoami-cmd {
+#sidebar .sidebar-bottom a#sidebar-whoami .whoami-cmd {
   flex: 0 0 auto !important;
   font-size: inherit !important;
   font-weight: inherit !important;
@@ -386,8 +378,7 @@
   letter-spacing: inherit !important;
 }
 
-#sidebar .sidebar-bottom a#sidebar-whoami .whoami-cursor,
-#sidebar .sidebar-bottom a#sidebar-cybernews .whoami-cursor {
+#sidebar .sidebar-bottom a#sidebar-whoami .whoami-cursor {
   display: inline-block;
   flex-shrink: 0;
   width: 0.5rem;
@@ -401,19 +392,13 @@
 
 #sidebar .sidebar-bottom a#sidebar-whoami:hover .whoami-prompt,
 #sidebar .sidebar-bottom a#sidebar-whoami:active .whoami-prompt,
-#sidebar .sidebar-bottom a#sidebar-whoami.is-active .whoami-prompt,
-#sidebar .sidebar-bottom a#sidebar-cybernews:hover .whoami-prompt,
-#sidebar .sidebar-bottom a#sidebar-cybernews:active .whoami-prompt,
-#sidebar .sidebar-bottom a#sidebar-cybernews.is-active .whoami-prompt {
+#sidebar .sidebar-bottom a#sidebar-whoami.is-active .whoami-prompt {
   color: var(--t-accent-hover) !important;
 }
 
 #sidebar .sidebar-bottom a#sidebar-whoami:hover .whoami-cursor,
 #sidebar .sidebar-bottom a#sidebar-whoami:active .whoami-cursor,
-#sidebar .sidebar-bottom a#sidebar-whoami.is-active .whoami-cursor,
-#sidebar .sidebar-bottom a#sidebar-cybernews:hover .whoami-cursor,
-#sidebar .sidebar-bottom a#sidebar-cybernews:active .whoami-cursor,
-#sidebar .sidebar-bottom a#sidebar-cybernews.is-active .whoami-cursor {
+#sidebar .sidebar-bottom a#sidebar-whoami.is-active .whoami-cursor {
   background-color: var(--t-accent-hover) !important;
 }
 
@@ -428,8 +413,7 @@
   #sidebar #avatar { width: 64px; height: 64px; }
   #sidebar .site-subtitle { font-size: 0.78rem !important; }
   #sidebar nav { min-height: 120px !important; }
-  #sidebar .sidebar-bottom a#sidebar-whoami,
-  #sidebar .sidebar-bottom a#sidebar-cybernews { min-height: 36px !important; padding: 0.45rem 0.75rem !important; font-size: 0.92rem !important; }
+  #sidebar .sidebar-bottom a#sidebar-whoami { min-height: 36px !important; padding: 0.45rem 0.75rem !important; font-size: 0.92rem !important; }
 }
 
 /* Sticky topbar */
