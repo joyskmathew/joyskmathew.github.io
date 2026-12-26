@@ -1,0 +1,93 @@
+feeds:
+  - name: The Hacker News
+    url: https://feeds.feedburner.com/TheHackersNews
+    category: General Security
+    enabled: true
+  - name: Krebs on Security
+    url: https://krebsonsecurity.com/feed/
+    category: Threat Intel
+    enabled: true
+  - name: Dark Reading
+    url: https://www.darkreading.com/rss.xml
+    category: General Security
+    enabled: true
+  - name: SecurityWeek
+    url: https://www.securityweek.com/feed/
+    category: General Security
+    enabled: true
+  - name: CyberScoop
+    url: https://cyberscoop.com/feed/
+    category: General Security
+    enabled: true
+  - name: Graham Cluley
+    url: https://grahamcluley.com/feed/
+    category: General Security
+    enabled: true
+  - name: Schneier on Security
+    url: https://www.schneier.com/feed/atom/
+    category: General Security
+    enabled: true
+  - name: CISA Advisories
+    url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+    category: Vulnerabilities & Advisories
+    enabled: true
+  - name: CISA News
+    url: https://www.cisa.gov/news.xml
+    category: Vulnerabilities & Advisories
+    enabled: true
+  - name: Zero Day Initiative (ZDI)
+    url: https://www.zerodayinitiative.com/rss/published/
+    category: Vulnerabilities & Advisories
+    enabled: true
+  - name: Google Project Zero
+    url: https://googleprojectzero.blogspot.com/feeds/posts/default
+    category: Vulnerabilities & Advisories
+    enabled: true
+  - name: Exploit-DB
+    url: https://www.exploit-db.com/rss.xml
+    category: Vulnerabilities & Advisories
+    enabled: true
+  - name: SANS ISC Handler Diaries
+    url: https://isc.sans.edu/rssfeed_full.xml
+    category: Threat Intel
+    enabled: true
+  - name: Unit 42 (Palo Alto)
+    url: https://unit42.paloaltonetworks.com/feed/
+    category: Threat Intel
+    enabled: true
+  - name: Cisco Talos Intelligence
+    url: https://blog.talosintelligence.com/rss/
+    category: Threat Intel
+    enabled: true
+  - name: Microsoft Security Blog
+    url: https://www.microsoft.com/en-us/security/blog/feed/
+    category: Threat Intel
+    enabled: true
+  - name: Recorded Future
+    url: https://www.recordedfuture.com/feed
+    category: Threat Intel
+    enabled: true
+  - name: Trail of Bits Blog
+    url: https://blog.trailofbits.com/feed/
+    category: Malware & Research
+    enabled: true
+  - name: WeLiveSecurity (ESET)
+    url: https://www.welivesecurity.com/en/rss/feed/
+    category: Malware & Research
+    enabled: true
+  - name: Malwarebytes Labs
+    url: https://www.malwarebytes.com/blog/feed/index.xml
+    category: Malware & Research
+    enabled: true
+  - name: Securelist (Kaspersky)
+    url: https://securelist.com/feed/
+    category: Malware & Research
+    enabled: true
+  - name: Google Security Blog
+    url: https://security.googleblog.com/feeds/posts/default
+    category: Cloud & AppSec
+    enabled: true
+  - name: Troy Hunt
+    url: https://www.troyhunt.com/rss/
+    category: Cloud & AppSec
+    enabled: true

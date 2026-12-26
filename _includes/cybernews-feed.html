@@ -1,0 +1,86 @@
+{% assign news_data = site.data.cybernews %}
+{% assign feeds_cfg = site.data.cybernews_feeds.feeds %}
+
+<div id="cybernews-app" class="cn-shell">
+  <div class="tp-terminal cn-terminal">
+    <div class="tp-titlebar">
+      <div class="tp-dots" aria-hidden="true">
+        <span class="tp-dot tp-dot-close"></span>
+        <span class="tp-dot tp-dot-min"></span>
+        <span class="tp-dot tp-dot-max"></span>
+      </div>
+      <div class="tp-titlebar-text">0xCyNj4X@CyberSec: ~/cybernews.rss</div>
+      <div class="cn-status-pill" id="cn-status-pill">
+        <span class="cn-status-dot" aria-hidden="true"></span>
+        <span id="cn-status-text">
+          {{ news_data.sources_active | default: 0 }}/{{ news_data.sources_configured | default: 0 }} feeds · {{ news_data.items.size | default: 0 }} articles
+        </span>
+      </div>
+    </div>
+
+    <div class="cn-controls">
+      <div class="cn-cmd-row">
+        <div class="cn-prompt-prefix" aria-hidden="true">
+          <span class="tp-prompt-user">0xCyNj4X@CyberSec</span><span class="tp-prompt-sep">:</span><span class="tp-prompt-path">~</span><span class="tp-prompt-dollar">$</span>
+          <span class="cn-grep-label">grep -i</span>
+        </div>
+        <div class="cn-search-wrap">
+          <i class="fas fa-search cn-search-icon" aria-hidden="true"></i>
+          <input
+            type="search"
+            id="cn-search-input"
+            class="cn-search-input"
+            placeholder="Filter headlines, CVEs, threat actors, or sources..."
+            aria-label="Filter cyber news articles"
+            autocomplete="off"
+          >
+          <button type="button" id="cn-search-clear" class="cn-search-clear" aria-label="Clear filter" hidden>
+            <i class="fas fa-times" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="cn-source-wrap">
+          <label for="cn-source-select" class="visually-hidden">Filter by source</label>
+          <select id="cn-source-select" class="cn-source-select" aria-label="Filter by RSS source">
+            <option value="">All Sources ({{ news_data.sources_active | default: 0 }})</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cn-toolbar-bottom">
+        <div class="cn-cat-pills" id="cn-cat-pills" role="tablist" aria-label="News categories">
+          <button type="button" class="cn-cat-pill is-active" data-cn-cat="" role="tab" aria-selected="true">All</button>
+        </div>
+        <div class="cn-meta-updated" id="cn-updated-meta">
+          <i class="far fa-clock" aria-hidden="true"></i>
+          <span>Synced: <time id="cn-updated-time">{{ news_data.updated_at | default: "Pending" }}</time></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cn-feed-area">
+      <div class="cn-grid" id="cn-grid" aria-live="polite"></div>
+
+      <div class="cn-empty" id="cn-empty" hidden>
+        <div class="cn-empty-icon"><i class="fas fa-terminal" aria-hidden="true"></i></div>
+        <div class="cn-empty-title">0 matching intelligence items</div>
+        <div class="cn-empty-sub">Try clearing your search query or selecting another category/source.</div>
+        <button type="button" id="cn-reset-btn" class="cn-btn cn-btn-reset">
+          <i class="fas fa-rotate-left" aria-hidden="true"></i>
+          <span>Reset filters</span>
+        </button>
+      </div>
+
+      <div class="cn-load-more-wrap" id="cn-load-more-wrap" hidden>
+        <button type="button" id="cn-load-more" class="cn-btn cn-btn-more">
+          <i class="fas fa-angles-down" aria-hidden="true"></i>
+          <span id="cn-load-more-label">Load more articles</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="application/json" id="cybernews-data">
+{{ news_data | jsonify | replace: '</', '<\/' }}
+</script>

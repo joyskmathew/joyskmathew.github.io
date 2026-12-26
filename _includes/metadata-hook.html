@@ -16,6 +16,9 @@
 <link rel="stylesheet" href="{{ '/assets/css/search.css' | relative_url }}?v={{ asset_v }}">
 <link rel="stylesheet" href="{{ '/assets/css/post.css' | relative_url }}?v={{ asset_v }}">
 <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}?v={{ asset_v }}">
+{% if page.cybernews %}
+<link rel="stylesheet" href="{{ '/assets/css/cybernews.css' | relative_url }}?v={{ asset_v }}">
+{% endif %}
 
 <script src="{{ '/assets/js/theme.js' | relative_url }}?v={{ asset_v }}"></script>
 <script defer src="{{ '/assets/js/site-shell.js' | relative_url }}?v={{ asset_v }}"></script>
@@ -27,4 +30,7 @@
 <script defer src="{{ '/assets/js/post-enhancements.js' | relative_url }}?v={{ asset_v }}"></script>
 {% if page.portfolio %}
 <script defer src="{{ '/assets/js/portfolio.js' | relative_url }}?v={{ asset_v }}"></script>
+{% endif %}
+{% if page.cybernews %}
+<script defer src="{{ '/assets/js/cybernews.js' | relative_url }}?v={{ asset_v }}"></script>
 {% endif %}
