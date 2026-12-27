@@ -1547,16 +1547,38 @@ html[data-bs-theme="light"] .tp-tone-1 {
 
 .tp-box,
 .tp-hero,
+.tp-platforms-box,
 .tp-platform-chip,
+.tp-tl-detail,
 .tp-card,
 .tp-proj-card {
   position: relative;
   overflow: hidden;
 }
 
+.tp-tl-detail {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.tp-hero,
+.tp-platforms-box,
+.tp-tl-detail {
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.tp-hero:hover,
+.tp-platforms-box:hover,
+.tp-tl-detail:hover {
+  border-color: var(--t-accent);
+  box-shadow: 0 0 14px var(--t-accent-glow);
+}
+
 .tp-box::before,
 .tp-hero::before,
+.tp-platforms-box::before,
 .tp-platform-chip::before,
+.tp-tl-detail::before,
 .tp-card::before,
 .tp-proj-card::before {
   content: "";
@@ -1571,7 +1593,9 @@ html[data-bs-theme="light"] .tp-tone-1 {
 
 .tp-box > *,
 .tp-hero > *,
+.tp-platforms-box > *,
 .tp-platform-chip > *,
+.tp-tl-detail > *,
 .tp-card > *,
 .tp-proj-card > * {
   position: relative;
@@ -1584,9 +1608,15 @@ html[data-bs-theme="light"] .tp-tone-1 {
 .tp-hero:hover::before,
 .tp-hero:active::before,
 .tp-hero.is-touch-active::before,
+.tp-platforms-box:hover::before,
+.tp-platforms-box:active::before,
+.tp-platforms-box.is-touch-active::before,
 .tp-platform-chip:hover::before,
 .tp-platform-chip:active::before,
 .tp-platform-chip.is-touch-active::before,
+.tp-tl-detail:hover::before,
+.tp-tl-detail:active::before,
+.tp-tl-detail.is-touch-active::before,
 .tp-card:hover::before,
 .tp-card:active::before,
 .tp-card.is-touch-active::before,
