@@ -316,6 +316,10 @@
   font-size: 0.76rem !important;
 }
 
+.sidebar-subcat-item .sidebar-cat-name {
+  align-items: center;
+}
+
 .sidebar-subcat-item::before {
   content: "";
   position: absolute;
@@ -329,17 +333,19 @@
 
 .sidebar-subcat-item.is-last-sub::before {
   bottom: auto;
-  height: calc(1.02em + 2px);
+  height: calc(50% - 5px);
 }
 
 .sidebar-subcat-item::after {
   content: "";
   position: absolute;
   left: 0.86rem;
-  top: 1em;
+  top: calc(50% - 7px);
   width: 0.66rem;
-  height: 0;
-  border-top: 1px dotted var(--t-accent-border);
+  height: 7px;
+  border-left: 1px dotted var(--t-accent-border);
+  border-bottom: 1px dotted var(--t-accent-border);
+  border-bottom-left-radius: 6px;
   pointer-events: none;
 }
 
