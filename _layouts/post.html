@@ -12,6 +12,16 @@ layout: default
             <i class="far fa-folder fa-fw" aria-hidden="true"></i>{{ cat }}
           </a>
         {% endfor %}
+        {% assign subcat_clean = page.subcategory | default: "" | strip %}
+        {% if subcat_clean != "" %}
+          {% assign first_cat = page.categories | first %}
+          {% assign first_cat_enc = first_cat | url_encode %}
+          {% assign subcat_enc = subcat_clean | url_encode %}
+          {% capture subcat_href %}/?category={{ first_cat_enc }}&subcategory={{ subcat_enc }}{% endcapture %}
+          <a href="{{ subcat_href | relative_url }}" class="header-cat-pill header-subcat-pill">
+            <i class="far fa-folder-open fa-fw" aria-hidden="true"></i>{{ subcat_clean }}
+          </a>
+        {% endif %}
       </div>
     {% endif %}
 

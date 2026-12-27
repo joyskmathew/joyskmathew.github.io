@@ -52,6 +52,11 @@ content:
         list: true
         description: "Add categories not in the dropdown above"
 
+      - name: subcategory
+        label: Subcategory (Optional)
+        type: string
+        description: "Optional nested group under the selected category (e.g. Ethical Hacking under TryHackMe)"
+
       - name: tags
         label: Tags
         type: select

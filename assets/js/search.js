@@ -105,7 +105,7 @@
     var titleLower = (post.title || '').toLowerCase();
     var kindTerms = 'post write-up write-ups writeup blog';
     var urlLower = (post.url || '').toLowerCase();
-    var catsLower = (Array.isArray(post.categories) ? post.categories.join(' ') : '').toLowerCase();
+    var catsLower = ((Array.isArray(post.categories) ? post.categories.join(' ') : '') + ' ' + (post.subcategory || '')).toLowerCase();
     var tagsLower = (Array.isArray(post.tags) ? post.tags.join(' ') : '').toLowerCase();
     var descLower = (post.desc || '').toLowerCase();
     var bodyLower = (bodyContent || '').toLowerCase();

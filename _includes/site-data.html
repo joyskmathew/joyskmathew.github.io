@@ -71,6 +71,7 @@
       "words": {{ post_words }},
       "desc": {{ post_desc | jsonify | replace: '</', '<\/' }},
       "categories": {{ item.categories | jsonify | replace: '</', '<\/' }},
+      "subcategory": {{ item.subcategory | default: "" | strip | jsonify | replace: '</', '<\/' }},
       "tags": {{ item.tags | jsonify | replace: '</', '<\/' }},
       "pin": {% if item.pin %}true{% else %}false{% endif %},
       "image": {{ img_src | default: "" | jsonify }},

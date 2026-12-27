@@ -342,6 +342,12 @@
         catPiece.appendChild(makeClickablePill('card-cat-pill', name, url));
       });
 
+      var subcat = String(post.subcategory || '').trim();
+      if (subcat) {
+        var subUrl = '/?category=' + encodeURIComponent(String(post.categories[0])) + '&subcategory=' + encodeURIComponent(subcat);
+        catPiece.appendChild(makeClickablePill('card-cat-pill card-subcat-pill', subcat, subUrl));
+      }
+
       primaryRow.appendChild(catPiece);
     }
 
@@ -515,7 +521,11 @@
     var list = document.querySelector('#sidebar-categories-box .sidebar-cat-list');
     if (!nav || !box || !list) return;
 
-    var items = list.querySelectorAll('.sidebar-cat-item');
+    var allItems = list.querySelectorAll('.sidebar-cat-item');
+    var items = [];
+    for (var k = 0; k < allItems.length; k++) {
+      if (allItems[k].offsetParent !== null) items.push(allItems[k]);
+    }
     if (!items.length) {
       list.style.maxHeight = '';
       return;
@@ -613,8 +623,12 @@
             return String(v || '').replace(/[\x00-\x1f\x7f\u200B-\u200F\u202A-\u202E\u2066-\u2069]/g, '').trim().slice(0, 100);
           };
           var qCat = cleanParam(qParams.get('category'));
+          var qSubcat = cleanParam(qParams.get('subcategory'));
           var qTag = cleanParam(qParams.get('tag'));
-          if (qCat) {
+          if (qCat && qSubcat) {
+            cmd = 'ls ~/write-ups/categories/"' + qCat + '"/"' + qSubcat + '"/';
+            mobileTitle = qCat + ' / ' + qSubcat;
+          } else if (qCat) {
             cmd = 'ls ~/write-ups/categories/"' + qCat + '"/';
             mobileTitle = 'Category: ' + qCat;
           } else if (qTag) {
@@ -840,6 +854,7 @@
 
     var filterKind = null;
     var filterVal = null;
+    var filterSubcat = null;
     try {
       var qParams = new URLSearchParams(window.location.search);
       var cleanQ = function (v) {
@@ -848,6 +863,7 @@
       if (qParams.get('category')) {
         filterKind = 'categories';
         filterVal = cleanQ(qParams.get('category'));
+        filterSubcat = cleanQ(qParams.get('subcategory'));
       } else if (qParams.get('tag')) {
         filterKind = 'tags';
         filterVal = cleanQ(qParams.get('tag'));
@@ -857,9 +873,14 @@
     var filtered = allPosts.filter(function (item) {
       if (!filterKind || !filterVal) return true;
       var target = String(filterVal).toLowerCase();
-      return Array.isArray(item[filterKind]) && item[filterKind].some(function (v) {
+      var matchesPrimary = Array.isArray(item[filterKind]) && item[filterKind].some(function (v) {
         return String(v).toLowerCase() === target;
       });
+      if (!matchesPrimary) return false;
+      if (filterKind === 'categories' && filterSubcat) {
+        return String(item.subcategory || '').trim().toLowerCase() === filterSubcat.toLowerCase();
+      }
+      return true;
     });
 
     filtered.sort(function (a, b) {
@@ -956,16 +977,16 @@
         var list = document.createElement('div');
         list.className = 'sidebar-cat-list';
 
-        function makeCatRow(name, count, url, active) {
+        function makeCatRow(name, count, url, active, isSub) {
           var a = document.createElement('a');
           a.href = url;
-          a.className = 'sidebar-cat-item' + (active ? ' is-active' : '');
+          a.className = 'sidebar-cat-item' + (isSub ? ' sidebar-subcat-item' : '') + (active ? ' is-active' : '');
 
           var left = document.createElement('span');
           left.className = 'sidebar-cat-name';
           var prefix = document.createElement('span');
           prefix.className = 'sidebar-cat-prefix';
-          prefix.textContent = '>';
+          prefix.textContent = isSub ? '└' : '>';
           left.appendChild(prefix);
           left.appendChild(document.createTextNode(name));
 
@@ -986,13 +1007,21 @@
 
         var extraCounts = {};
         var extraNames = {};
+        var subcatsByCat = {};
         getPostsData().forEach(function (item) {
+          var subName = String(item.subcategory || '').trim();
           if (Array.isArray(item.categories)) {
             item.categories.forEach(function (cn) {
               var lc = String(cn).toLowerCase();
               if (!catSeen[lc]) {
                 extraCounts[lc] = (extraCounts[lc] || 0) + 1;
                 if (!extraNames[lc]) extraNames[lc] = cn;
+              }
+              if (subName) {
+                if (!subcatsByCat[lc]) subcatsByCat[lc] = { names: {}, counts: {} };
+                var subLc = subName.toLowerCase();
+                if (!subcatsByCat[lc].names[subLc]) subcatsByCat[lc].names[subLc] = subName;
+                subcatsByCat[lc].counts[subLc] = (subcatsByCat[lc].counts[subLc] || 0) + 1;
               }
             });
           }
@@ -1008,16 +1037,72 @@
         });
 
         var activeQueryCat = '';
-        try { activeQueryCat = (new URLSearchParams(window.location.search).get('category') || '').toLowerCase(); } catch (err) {}
+        var activeQuerySubcat = '';
+        try {
+          var sq = new URLSearchParams(window.location.search);
+          activeQueryCat = (sq.get('category') || '').toLowerCase();
+          activeQuerySubcat = (sq.get('subcategory') || '').trim().toLowerCase();
+        } catch (err) {}
 
         if (cats.length) {
           cats.forEach(function (cat) {
+            var catLc = String(cat.name).toLowerCase();
             var catPath = normalizePath(cat.url);
             var isCatCtx = postCtx && postCtx.kind === 'categories' &&
-              (postCtx.url === catPath || String(postCtx.name).toLowerCase() === String(cat.name).toLowerCase());
-            var isQueryCat = activeQueryCat && String(cat.name).toLowerCase() === activeQueryCat;
-            var isActive = currentPath === catPath || isCatCtx || isQueryCat;
-            list.appendChild(makeCatRow(cat.name, cat.count, cat.url, isActive));
+              (postCtx.url === catPath || String(postCtx.name).toLowerCase() === catLc);
+            var isQueryCat = activeQueryCat && catLc === activeQueryCat;
+            var isParentActive = (currentPath === catPath || isCatCtx || (isQueryCat && !activeQuerySubcat));
+
+            var subBucket = subcatsByCat[catLc];
+            var subKeys = subBucket ? Object.keys(subBucket.names).sort(function (a, b) {
+              return subBucket.names[a].localeCompare(subBucket.names[b], undefined, { sensitivity: 'base' });
+            }) : [];
+
+            if (!subKeys.length) {
+              list.appendChild(makeCatRow(cat.name, cat.count, cat.url, isParentActive, false));
+              return;
+            }
+
+            var hasActiveSub = !!(isQueryCat && activeQuerySubcat && subBucket.names[activeQuerySubcat]);
+            var group = document.createElement('div');
+            group.className = 'sidebar-cat-group' + ((isParentActive || hasActiveSub) ? ' is-expanded' : '');
+
+            var parentRow = makeCatRow(cat.name, cat.count, cat.url, isParentActive, false);
+            var toggleBtn = document.createElement('button');
+            toggleBtn.type = 'button';
+            toggleBtn.className = 'sidebar-cat-toggle';
+            toggleBtn.setAttribute('aria-label', 'Toggle ' + cat.name + ' subcategories');
+            toggleBtn.setAttribute('aria-expanded', (isParentActive || hasActiveSub) ? 'true' : 'false');
+            toggleBtn.textContent = (isParentActive || hasActiveSub) ? '▾' : '▸';
+            toggleBtn.addEventListener('click', function (e) {
+              e.preventDefault();
+              e.stopPropagation();
+              var expanded = group.classList.toggle('is-expanded');
+              toggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+              toggleBtn.textContent = expanded ? '▾' : '▸';
+              syncCategoryBoxHeight();
+            });
+            var parentBadge = parentRow.querySelector('.sidebar-cat-count');
+            if (parentBadge) {
+              var rightWrap = document.createElement('span');
+              rightWrap.className = 'sidebar-cat-right';
+              parentRow.replaceChild(rightWrap, parentBadge);
+              rightWrap.appendChild(parentBadge);
+              rightWrap.appendChild(toggleBtn);
+            }
+            group.appendChild(parentRow);
+
+            var subList = document.createElement('div');
+            subList.className = 'sidebar-subcat-list';
+            subKeys.forEach(function (subLc) {
+              var subName = subBucket.names[subLc];
+              var subCount = subBucket.counts[subLc];
+              var subUrl = '/?category=' + encodeURIComponent(cat.name) + '&subcategory=' + encodeURIComponent(subName);
+              var isSubActive = !!(isQueryCat && activeQuerySubcat === subLc);
+              subList.appendChild(makeCatRow(subName, subCount, subUrl, isSubActive, true));
+            });
+            group.appendChild(subList);
+            list.appendChild(group);
           });
         } else {
           var empty = document.createElement('div');
