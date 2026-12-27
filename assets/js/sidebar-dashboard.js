@@ -986,7 +986,7 @@
           left.className = 'sidebar-cat-name';
           var prefix = document.createElement('span');
           prefix.className = 'sidebar-cat-prefix';
-          prefix.textContent = isSub ? '└' : '>';
+          prefix.textContent = '>';
           left.appendChild(prefix);
           left.appendChild(document.createTextNode(name));
 
@@ -1063,29 +1063,10 @@
               return;
             }
 
-            var hasActiveSub = !!(isQueryCat && activeQuerySubcat && subBucket.names[activeQuerySubcat]);
             var group = document.createElement('div');
-            group.className = 'sidebar-cat-group' + ((isParentActive || hasActiveSub) ? ' is-expanded' : '');
+            group.className = 'sidebar-cat-group';
 
             var parentRow = makeCatRow(cat.name, cat.count, cat.url, isParentActive, false);
-            var prefixEl = parentRow.querySelector('.sidebar-cat-prefix');
-            if (prefixEl) {
-              var toggleBtn = document.createElement('button');
-              toggleBtn.type = 'button';
-              toggleBtn.className = 'sidebar-cat-prefix sidebar-cat-toggle';
-              toggleBtn.setAttribute('aria-label', 'Toggle ' + cat.name + ' subcategories');
-              toggleBtn.setAttribute('aria-expanded', (isParentActive || hasActiveSub) ? 'true' : 'false');
-              toggleBtn.textContent = (isParentActive || hasActiveSub) ? '▾' : '>';
-              toggleBtn.addEventListener('click', function (e) {
-                e.preventDefault();
-                e.stopPropagation();
-                var expanded = group.classList.toggle('is-expanded');
-                toggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-                toggleBtn.textContent = expanded ? '▾' : '>';
-                syncCategoryBoxHeight();
-              });
-              prefixEl.parentNode.replaceChild(toggleBtn, prefixEl);
-            }
             group.appendChild(parentRow);
 
             var subList = document.createElement('div');
