@@ -12,7 +12,8 @@ layout: default
             <i class="far fa-folder fa-fw" aria-hidden="true"></i>{{ cat }}
           </a>
         {% endfor %}
-        {% assign subcat_clean = page.subcategory | default: "" | strip %}
+        {% assign subcat_clean = page.new_subcategory | default: "" | strip %}
+        {% if subcat_clean == "" %}{% assign subcat_clean = page.subcategory | default: "" | strip %}{% endif %}
         {% if subcat_clean != "" %}
           {% assign first_cat = page.categories | first %}
           {% assign first_cat_enc = first_cat | url_encode %}

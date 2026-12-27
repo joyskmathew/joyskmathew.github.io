@@ -86,6 +86,12 @@ def read_doc_meta(path: Path):
         data["title"] = tm.group(1).strip()
     for k in ("categories", "new_categories", "tags", "new_tags"):
         data[k] = collect_values_fallback(fm_body, k)
+    for k in ("subcategory", "new_subcategory"):
+        sm = re.search(rf'^{k}:\s*["\']?(.+?)["\']?\s*$', fm_body, re.M)
+        if sm:
+            val = sm.group(1).strip()
+            if val and val not in ("''", '""', "null", "~"):
+                data[k] = val
     return data, text
 
 
@@ -232,10 +238,18 @@ def organize_post_images():
 def gather_taxonomy():
     all_cats = {}
     all_tags = {}
+    all_subcats = {}
     all_docs = list(POSTS_DIR.glob("*.md"))
     for doc in sorted(all_docs):
         meta, _ = read_doc_meta(doc)
-        for key, bucket in (("categories", all_cats), ("new_categories", all_cats), ("tags", all_tags), ("new_tags", all_tags)):
+        for key, bucket in (
+            ("categories", all_cats),
+            ("new_categories", all_cats),
+            ("tags", all_tags),
+            ("new_tags", all_tags),
+            ("subcategory", all_subcats),
+            ("new_subcategory", all_subcats),
+        ):
             vals = meta.get(key) or []
             if isinstance(vals, str):
                 vals = [vals]
@@ -245,7 +259,7 @@ def gather_taxonomy():
                 s = str(v).strip()
                 if s and s.lower() not in bucket:
                     bucket[s.lower()] = s
-    return list(all_cats.values()), list(all_tags.values())
+    return list(all_cats.values()), list(all_tags.values()), list(all_subcats.values())
 
 
 def sync_yaml_list_values(yml_text: str, field_name: str, active_values):
@@ -304,11 +318,12 @@ def sync_yaml_list_values(yml_text: str, field_name: str, active_values):
 def sync_pages_yml():
     if not PAGES_YML.is_file():
         return False
-    cats, tags = gather_taxonomy()
+    cats, tags, subcats = gather_taxonomy()
     orig = PAGES_YML.read_text(encoding="utf-8")
     updated, c1 = sync_yaml_list_values(orig, "categories", cats)
     updated, c2 = sync_yaml_list_values(updated, "tags", tags)
-    if (c1 or c2) and updated != orig:
+    updated, c3 = sync_yaml_list_values(updated, "subcategory", subcats)
+    if (c1 or c2 or c3) and updated != orig:
         PAGES_YML.write_text(updated, encoding="utf-8")
         return True
     return False

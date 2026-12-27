@@ -54,8 +54,14 @@ content:
 
       - name: subcategory
         label: Subcategory (Optional)
+        type: select
+        options:
+          values: []
+
+      - name: new_subcategory
+        label: New Subcategory (Optional)
         type: string
-        description: "Optional nested group under the selected category (e.g. Ethical Hacking under TryHackMe)"
+        description: "Add a subcategory not in the dropdown above (e.g. Ethical Hacking under TryHackMe)"
 
       - name: tags
         label: Tags

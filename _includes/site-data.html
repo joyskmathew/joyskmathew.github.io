@@ -59,6 +59,8 @@
       {% assign display_duration = read_mins | append: " mins to read" %}
     {% endif %}
     {% assign extra_search = "" %}
+    {% assign item_subcat = item.new_subcategory | default: "" | strip %}
+    {% if item_subcat == "" %}{% assign item_subcat = item.subcategory | default: "" | strip %}{% endif %}
     {
       "kind": {{ item_kind | jsonify }},
       "title": {{ item.title | jsonify | replace: '</', '<\/' }},
@@ -71,7 +73,7 @@
       "words": {{ post_words }},
       "desc": {{ post_desc | jsonify | replace: '</', '<\/' }},
       "categories": {{ item.categories | jsonify | replace: '</', '<\/' }},
-      "subcategory": {{ item.subcategory | default: "" | strip | jsonify | replace: '</', '<\/' }},
+      "subcategory": {{ item_subcat | jsonify | replace: '</', '<\/' }},
       "tags": {{ item.tags | jsonify | replace: '</', '<\/' }},
       "pin": {% if item.pin %}true{% else %}false{% endif %},
       "image": {{ img_src | default: "" | jsonify }},

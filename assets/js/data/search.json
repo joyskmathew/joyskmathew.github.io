@@ -10,7 +10,7 @@ permalink: /assets/js/data/search.json
     "kind": {{ item.collection | default: 'posts' | jsonify }},
     "url": {{ item.url | relative_url | jsonify }},
     "categories": {{ item.categories | join: ', ' | jsonify }},
-    "subcategory": {{ item.subcategory | default: "" | strip | jsonify }},
+    "subcategory": {{ item.new_subcategory | default: item.subcategory | default: "" | strip | jsonify }},
     "tags": {{ item.tags | join: ', ' | jsonify }},
     "date": {{ item.date | jsonify }},
     "content": {{ item.content | strip_html | strip_newlines | normalize_whitespace | jsonify }}
