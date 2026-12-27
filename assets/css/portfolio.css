@@ -6,11 +6,23 @@
    ========================================================================== */
 
 .tp-root {
+  --tp-grad-cyan: rgba(34, 211, 238, 0.08);
   margin: 0.9rem 0;
   width: 100%;
   max-width: 100%;
   min-width: 0;
   font-family: 'JetBrains Mono', monospace;
+}
+
+html[data-mode="light"] .tp-root,
+html[data-bs-theme="light"] .tp-root {
+  --tp-grad-cyan: rgba(2, 132, 199, 0.08);
+}
+
+@media (prefers-color-scheme: light) {
+  html:not([data-mode="dark"]):not([data-bs-theme="dark"]) .tp-root {
+    --tp-grad-cyan: rgba(2, 132, 199, 0.08);
+  }
 }
 
 .tp-terminal {
@@ -278,6 +290,7 @@ html[data-bs-theme="light"] .tp-body {
   padding: 1.2rem 1.4rem;
   border-radius: 12px;
   background-color: var(--t-bg);
+  background-image: linear-gradient(135deg, var(--t-accent-soft) 0%, transparent 52%, var(--tp-grad-cyan) 100%);
   border: 1.5px dotted var(--t-accent-border);
 }
 
@@ -381,6 +394,7 @@ html[data-bs-theme="light"] .tp-body {
   padding: 1rem 1.25rem;
   border-radius: 10px;
   background-color: var(--t-bg);
+  background-image: linear-gradient(135deg, var(--tp-grad-cyan) 0%, transparent 55%, var(--t-accent-soft) 100%);
   border: 1px solid var(--t-border);
 }
 
@@ -543,9 +557,14 @@ html[data-bs-theme="light"] .tp-body {
   padding: 0.65rem 0.8rem;
   border-radius: 7px;
   background-color: var(--t-bg);
+  background-image: linear-gradient(135deg, var(--t-accent-soft) 0%, transparent 65%);
   border: 1px solid var(--t-border);
   cursor: pointer;
   transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.tp-tl-item:nth-child(even) {
+  background-image: linear-gradient(135deg, var(--tp-grad-cyan) 0%, transparent 65%);
 }
 
 .tp-tl-item::before {
@@ -714,6 +733,7 @@ html[data-bs-theme="light"] .tp-body {
   gap: 0.78rem;
   padding: 1.1rem 1.2rem;
   background-color: var(--t-bg);
+  background-image: linear-gradient(135deg, var(--t-accent-soft) 0%, transparent 52%, var(--tp-grad-cyan) 100%);
   border: 1.5px dotted var(--t-accent-border);
   border-radius: 8px;
   overflow-y: auto;
@@ -1124,8 +1144,13 @@ html[data-bs-theme="light"] .tp-tone-1 {
   padding: 0.78rem 0.9rem;
   border-radius: 8px;
   background-color: var(--t-bg);
+  background-image: linear-gradient(135deg, var(--t-accent-soft) 0%, transparent 62%);
   border: 1.5px dotted var(--t-accent-border);
   transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tp-cred-mini:nth-child(even) {
+  background-image: linear-gradient(135deg, var(--tp-grad-cyan) 0%, transparent 62%);
 }
 
 .tp-cred-mini::before {
@@ -1268,8 +1293,13 @@ html[data-bs-theme="light"] .tp-tone-1 {
   padding: 0.5rem 0.85rem;
   border-radius: 7px;
   background-color: var(--t-bg);
+  background-image: linear-gradient(135deg, var(--t-accent-soft) 0%, transparent 62%);
   border: 1.5px dotted var(--t-accent-border);
   transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tp-skill-box:nth-child(even) {
+  background-image: linear-gradient(135deg, var(--tp-grad-cyan) 0%, transparent 62%);
 }
 
 .tp-skill-box::before {
@@ -1388,9 +1418,14 @@ html[data-bs-theme="light"] .tp-tone-1 {
   padding: 1.5rem 1.75rem;
   border-radius: 10px;
   background-color: var(--t-bg);
+  background-image: linear-gradient(135deg, var(--t-accent-soft) 0%, transparent 56%, var(--tp-grad-cyan) 100%);
   border: 1.5px dotted var(--t-accent-border);
   box-shadow: none;
   transition: border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.tp-proj-card:nth-child(even) {
+  background-image: linear-gradient(135deg, var(--tp-grad-cyan) 0%, transparent 56%, var(--t-accent-soft) 100%);
 }
 
 .tp-proj-card[hidden] {
