@@ -57,7 +57,7 @@ content:
         type: select
         options:
           values:
-            - CompTIA A+ Core 1
+            - CompTIA A+ Core 1 Advent of Cyber 2026
 
       - name: new_subcategory
         label: New Subcategory (Optional)
