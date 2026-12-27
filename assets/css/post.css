@@ -1238,7 +1238,7 @@ article:not(.card-wrapper) .content > :last-child {
 /* Terminal command line displayed inside TOC body */
 .toc-terminal-cmd {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.45rem 0.65rem 0.65rem;
