@@ -650,11 +650,11 @@ article header p.post-desc {
     flex: 1 1 auto !important;
     min-width: 0 !important;
     width: auto !important;
-    font-size: 0.9rem !important;
+    font-size: 0.84rem !important;
     line-height: 1.5 !important;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
-    padding-right: 0.65rem !important;
+    padding-right: 0.5rem !important;
     white-space: normal !important;
     overflow: visible !important;
     overflow-wrap: break-word;
