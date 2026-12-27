@@ -977,10 +977,10 @@
         var list = document.createElement('div');
         list.className = 'sidebar-cat-list';
 
-        function makeCatRow(name, count, url, active, isSub) {
+        function makeCatRow(name, count, url, active, isSub, isLastSub) {
           var a = document.createElement('a');
           a.href = url;
-          a.className = 'sidebar-cat-item' + (isSub ? ' sidebar-subcat-item' : '') + (active ? ' is-active' : '');
+          a.className = 'sidebar-cat-item' + (isSub ? ' sidebar-subcat-item' : '') + (isLastSub ? ' is-last-sub' : '') + (active ? ' is-active' : '');
 
           var left = document.createElement('span');
           left.className = 'sidebar-cat-name';
@@ -1071,12 +1071,13 @@
 
             var subList = document.createElement('div');
             subList.className = 'sidebar-subcat-list';
-            subKeys.forEach(function (subLc) {
+            subKeys.forEach(function (subLc, idx) {
               var subName = subBucket.names[subLc];
               var subCount = subBucket.counts[subLc];
               var subUrl = '/?category=' + encodeURIComponent(cat.name) + '&subcategory=' + encodeURIComponent(subName);
               var isSubActive = !!(isQueryCat && activeQuerySubcat === subLc);
-              subList.appendChild(makeCatRow(subName, subCount, subUrl, isSubActive, true));
+              var isLastSub = idx === subKeys.length - 1;
+              subList.appendChild(makeCatRow(subName, subCount, subUrl, isSubActive, true, isLastSub));
             });
             group.appendChild(subList);
             list.appendChild(group);

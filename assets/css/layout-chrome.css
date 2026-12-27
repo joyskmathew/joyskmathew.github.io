@@ -305,15 +305,47 @@
 .sidebar-subcat-list {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
-  margin: 0.05rem 0 0.2rem 0.86rem;
-  padding-left: 0.52rem;
-  border-left: 1px dotted var(--t-accent-border);
+  gap: 2px;
+  margin: 0;
+  padding: 0;
 }
 
 .sidebar-subcat-item {
-  padding: 0.32rem 0.62rem 0.32rem 0.45rem !important;
+  position: relative;
+  padding: 0.34rem 0.62rem 0.34rem 1.72rem !important;
   font-size: 0.76rem !important;
+}
+
+.sidebar-subcat-item::before {
+  content: "";
+  position: absolute;
+  left: 0.86rem;
+  top: -2px;
+  bottom: -2px;
+  width: 1.5px;
+  background-color: var(--t-accent-border);
+  pointer-events: none;
+}
+
+.sidebar-subcat-item.is-last-sub::before {
+  bottom: auto;
+  height: calc(1.02em + 2px);
+}
+
+.sidebar-subcat-item::after {
+  content: "";
+  position: absolute;
+  left: 0.86rem;
+  top: 1em;
+  width: 0.66rem;
+  height: 1.5px;
+  background-color: var(--t-accent-border);
+  pointer-events: none;
+}
+
+.sidebar-subcat-item.is-active::before,
+.sidebar-subcat-item.is-active::after {
+  background-color: var(--t-accent);
 }
 
 .sidebar-cat-empty {
@@ -603,19 +635,29 @@ article header p.post-desc {
 }
 
 @media (min-width: 850px) {
-  #breadcrumb {
-    display: flex !important;
+  #topbar {
     align-items: center !important;
-    flex-wrap: nowrap !important;
+  }
+
+  #search,
+  #custom-theme-toggle {
+    flex-shrink: 0 !important;
+    align-self: center !important;
+  }
+
+  #breadcrumb {
+    display: block !important;
     flex: 1 1 auto !important;
     min-width: 0 !important;
     width: auto !important;
     font-size: 0.9rem !important;
     line-height: 1.5 !important;
-    padding-top: 0.38rem !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
     padding-right: 1rem !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -649,10 +691,9 @@ article header p.post-desc {
 
 #breadcrumb .term-prompt-cmd {
   color: var(--t-text-strong) !important;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow: visible;
+  overflow-wrap: anywhere;
 }
 
 #breadcrumb .term-cursor {
