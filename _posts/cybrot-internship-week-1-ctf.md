@@ -3,6 +3,8 @@ title: "[Cybrot Internship] Week 1 CTF Write-Ups"
 date: 2026-12-17 11:16:00
 new_categories:
   - Cybrot
+new_subcategory:
+  - Cybrot 1
 new_tags:
   - Internships
   - CTFs
