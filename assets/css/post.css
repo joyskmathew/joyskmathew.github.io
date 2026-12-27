@@ -1318,14 +1318,14 @@ article:not(.card-wrapper) .content > :last-child {
 
 .custom-toc-item.is-sub.is-last-sub::before {
   bottom: auto;
-  height: calc(1.1em + 2px);
+  height: calc(50% + 2px);
 }
 
 .custom-toc-item.is-sub::after {
   content: "";
   position: absolute;
   left: calc(1.1rem + (var(--toc-depth, 1) - 1) * 1.45rem);
-  top: 1.08em;
+  top: 50%;
   width: 0.72rem;
   height: 1.5px;
   background-color: var(--t-accent-border);
@@ -1339,7 +1339,7 @@ article:not(.card-wrapper) .content > :last-child {
 
 .custom-toc-link {
   display: flex !important;
-  align-items: flex-start !important;
+  align-items: center !important;
   gap: 0.48rem !important;
   padding: 0.42rem 0.62rem !important;
   border: 1px solid transparent !important;
