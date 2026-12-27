@@ -59,8 +59,18 @@
       {% assign display_duration = read_mins | append: " mins to read" %}
     {% endif %}
     {% assign extra_search = "" %}
-    {% assign item_subcat = item.new_subcategory | default: "" | strip %}
-    {% if item_subcat == "" %}{% assign item_subcat = item.subcategory | default: "" | strip %}{% endif %}
+    {% if item.new_subcategory.first %}
+      {% assign item_subcat = item.new_subcategory.first | strip %}
+    {% else %}
+      {% assign item_subcat = item.new_subcategory | default: "" | strip %}
+    {% endif %}
+    {% if item_subcat == "" %}
+      {% if item.subcategory.first %}
+        {% assign item_subcat = item.subcategory.first | strip %}
+      {% else %}
+        {% assign item_subcat = item.subcategory | default: "" | strip %}
+      {% endif %}
+    {% endif %}
     {
       "kind": {{ item_kind | jsonify }},
       "title": {{ item.title | jsonify | replace: '</', '<\/' }},

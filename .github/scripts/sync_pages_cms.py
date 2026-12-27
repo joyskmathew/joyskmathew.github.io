@@ -84,7 +84,7 @@ def read_doc_meta(path: Path):
     tm = re.search(r'^title:\s*["\']?(.+?)["\']?\s*$', fm_body, re.M)
     if tm:
         data["title"] = tm.group(1).strip()
-    for k in ("categories", "new_categories", "tags", "new_tags"):
+    for k in ("categories", "new_categories", "tags", "new_tags", "new_subcategory"):
         data[k] = collect_values_fallback(fm_body, k)
     for k in ("subcategory", "new_subcategory"):
         sm = re.search(rf'^{k}:\s*["\']?(.+?)["\']?\s*$', fm_body, re.M)

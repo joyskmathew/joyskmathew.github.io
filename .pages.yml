@@ -61,6 +61,7 @@ content:
       - name: new_subcategory
         label: New Subcategory (Optional)
         type: string
+        list: true
         description: "Add a subcategory not in the dropdown above (e.g. Ethical Hacking under TryHackMe)"
 
       - name: tags
