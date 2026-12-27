@@ -242,10 +242,10 @@
 
 @media (min-width: 850px) {
   #custom-theme-toggle {
-    position: fixed !important;
-    top: 0.52rem !important;
-    right: 15px !important;
-    z-index: 9999 !important;
+    position: static !important;
+    margin-left: 0.65rem !important;
+    flex-shrink: 0 !important;
+    align-self: center !important;
     box-shadow: var(--t-btt-shadow) !important;
   }
 
