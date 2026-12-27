@@ -82,6 +82,18 @@
     return true;
   }
 
+  function postBelongsToSubcategory(postPath, subcat) {
+    var posts = getPostsData();
+    if (!posts.length) return true;
+    var lower = String(subcat || '').trim().toLowerCase();
+    for (var i = 0; i < posts.length; i++) {
+      if (normalizePath(posts[i].url) === postPath) {
+        return String(posts[i].subcategory || '').trim().toLowerCase() === lower;
+      }
+    }
+    return false;
+  }
+
   function getPostArchiveContext(siteData, currentPath) {
     var ref = document.referrer || '';
     if (ref) {
@@ -92,6 +104,20 @@
           var fromArchive = resolveArchiveFromPath(refPath, siteData);
           if (fromArchive && postBelongsToArchive(currentPath, fromArchive.kind, fromArchive.name)) {
             return fromArchive;
+          }
+
+          var qCat = (refUrl.searchParams.get('category') || '').trim();
+          var qSubcat = (refUrl.searchParams.get('subcategory') || '').trim();
+          var qTag = (refUrl.searchParams.get('tag') || '').trim();
+          if (qCat && postBelongsToArchive(currentPath, 'categories', qCat)) {
+            if (qSubcat && postBelongsToSubcategory(currentPath, qSubcat)) {
+              return { kind: 'categories', name: qCat, subcategory: qSubcat, url: refPath };
+            }
+            if (!qSubcat) {
+              return { kind: 'categories', name: qCat, url: refPath };
+            }
+          } else if (qTag && postBelongsToArchive(currentPath, 'tags', qTag)) {
+            return { kind: 'tags', name: qTag, url: refPath };
           }
         }
       } catch (e) {}
@@ -602,7 +628,9 @@
         if (!postTitle && segments.length) {
           postTitle = decodeURIComponent(segments[segments.length - 1]).replace(/[-_]+/g, ' ');
         }
-        if (postCtx && postCtx.name && postCtx.kind) {
+        if (postCtx && postCtx.kind === 'categories' && postCtx.name && postCtx.subcategory) {
+          cmd = 'cat ~/write-ups/categories/"' + postCtx.name + '"/"' + postCtx.subcategory + '"/"' + postTitle + '"';
+        } else if (postCtx && postCtx.name && postCtx.kind) {
           cmd = 'cat ~/write-ups/' + postCtx.kind + '/"' + postCtx.name + '"/"' + postTitle + '"';
         } else {
           cmd = 'cat ~/write-ups/"' + postTitle + '"';
@@ -1056,8 +1084,9 @@
             var catPath = normalizePath(cat.url);
             var isCatCtx = postCtx && postCtx.kind === 'categories' &&
               (postCtx.url === catPath || String(postCtx.name).toLowerCase() === catLc);
+            var ctxSubLc = postCtx && postCtx.subcategory ? String(postCtx.subcategory).trim().toLowerCase() : '';
             var isQueryCat = activeQueryCat && catLc === activeQueryCat;
-            var isParentActive = (currentPath === catPath || isCatCtx || (isQueryCat && !activeQuerySubcat));
+            var isParentActive = (currentPath === catPath || (isCatCtx && !ctxSubLc) || (isQueryCat && !activeQuerySubcat));
 
             var subBucket = subcatsByCat[catLc];
             var subKeys = subBucket ? Object.keys(subBucket.names).sort(function (a, b) {
@@ -1081,7 +1110,7 @@
               var subName = subBucket.names[subLc];
               var subCount = subBucket.counts[subLc];
               var subUrl = '/?category=' + encodeURIComponent(cat.name) + '&subcategory=' + encodeURIComponent(subName);
-              var isSubActive = !!(isQueryCat && activeQuerySubcat === subLc);
+              var isSubActive = !!((isQueryCat && activeQuerySubcat === subLc) || (isCatCtx && ctxSubLc === subLc));
               var isLastSub = idx === subKeys.length - 1;
               subList.appendChild(makeCatRow(subName, subCount, subUrl, isSubActive, true, isLastSub));
             });
