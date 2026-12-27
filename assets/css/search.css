@@ -61,13 +61,13 @@
     display: flex !important;
     margin-left: auto !important;
     margin-right: 0 !important;
-    width: clamp(160px, 20vw, 250px) !important;
-    max-width: 400px !important;
+    width: clamp(150px, 16vw, 210px) !important;
+    max-width: 320px !important;
   }
 
   #topbar search:focus-within,
   #topbar search.has-query {
-    width: clamp(190px, 24vw, 305px) !important;
+    width: clamp(180px, 21vw, 270px) !important;
   }
 }
 
