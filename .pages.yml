@@ -58,6 +58,9 @@ content:
         options:
           values:
             - CompTIA A+ Core 1 Advent of Cyber 2026
+            - Cybrot 1
+            - Cybrot 2
+            - Cybrot 3
 
       - name: new_subcategory
         label: New Subcategory (Optional)
