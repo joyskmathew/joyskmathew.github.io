@@ -322,8 +322,8 @@
   left: 0.86rem;
   top: -2px;
   bottom: -2px;
-  width: 1.5px;
-  background-color: var(--t-accent-border);
+  width: 0;
+  border-left: 1px dotted var(--t-accent-border);
   pointer-events: none;
 }
 
@@ -338,14 +338,14 @@
   left: 0.86rem;
   top: 1em;
   width: 0.66rem;
-  height: 1.5px;
-  background-color: var(--t-accent-border);
+  height: 0;
+  border-top: 1px dotted var(--t-accent-border);
   pointer-events: none;
 }
 
 .sidebar-subcat-item.is-active::before,
 .sidebar-subcat-item.is-active::after {
-  background-color: var(--t-accent);
+  border-color: var(--t-accent);
 }
 
 .sidebar-cat-empty {
