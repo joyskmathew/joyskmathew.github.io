@@ -406,7 +406,8 @@ article:not(.card-wrapper) header .post-meta [data-card-tip] {
     margin: 0;
   }
 
-  #post-list .card-meta-categories {
+  #post-list .card-meta-categories,
+  #post-list .card-meta-subcategories {
     justify-content: flex-start;
     text-align: left;
   }

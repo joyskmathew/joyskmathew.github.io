@@ -365,7 +365,7 @@
       var catPiece = document.createElement('span');
       catPiece.className = 'card-meta-piece card-meta-categories';
       var folderIcon = document.createElement('i');
-      folderIcon.className = 'far fa-folder-open fa-fw';
+      folderIcon.className = 'far fa-folder fa-fw';
       catPiece.appendChild(folderIcon);
 
       post.categories.forEach(function (c) {
@@ -374,13 +374,20 @@
         catPiece.appendChild(makeClickablePill('card-cat-pill', name, url));
       });
 
+      primaryRow.appendChild(catPiece);
+
       var subcat = String(post.subcategory || '').trim();
       if (subcat) {
+        var subPiece = document.createElement('span');
+        subPiece.className = 'card-meta-piece card-meta-subcategories';
+        var subIcon = document.createElement('i');
+        subIcon.className = 'far fa-folder-open fa-fw';
+        subIcon.setAttribute('aria-hidden', 'true');
+        subPiece.appendChild(subIcon);
         var subUrl = '/?category=' + encodeURIComponent(String(post.categories[0])) + '&subcategory=' + encodeURIComponent(subcat);
-        catPiece.appendChild(makeClickablePill('card-cat-pill card-subcat-pill', subcat, subUrl, 'far fa-folder-open fa-fw'));
+        subPiece.appendChild(makeClickablePill('card-cat-pill card-subcat-pill', subcat, subUrl));
+        primaryRow.appendChild(subPiece);
       }
-
-      primaryRow.appendChild(catPiece);
     }
 
     meta.appendChild(primaryRow);
