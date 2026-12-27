@@ -56,7 +56,8 @@ content:
         label: Subcategory (Optional)
         type: select
         options:
-          values: []
+          values:
+            - CompTIA A+ Core 1
 
       - name: new_subcategory
         label: New Subcategory (Optional)
