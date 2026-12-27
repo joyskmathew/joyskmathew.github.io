@@ -100,10 +100,16 @@
     return null;
   }
 
-  function makeClickablePill(className, label, href) {
+  function makeClickablePill(className, label, href, iconClass) {
     var pill = document.createElement('span');
     pill.className = className;
-    pill.textContent = label;
+    if (iconClass) {
+      var ico = document.createElement('i');
+      ico.className = iconClass;
+      ico.setAttribute('aria-hidden', 'true');
+      pill.appendChild(ico);
+    }
+    pill.appendChild(document.createTextNode(label));
     pill.setAttribute('role', 'link');
     pill.setAttribute('tabindex', '0');
     pill.setAttribute('data-href', href);
@@ -345,7 +351,7 @@
       var subcat = String(post.subcategory || '').trim();
       if (subcat) {
         var subUrl = '/?category=' + encodeURIComponent(String(post.categories[0])) + '&subcategory=' + encodeURIComponent(subcat);
-        catPiece.appendChild(makeClickablePill('card-cat-pill card-subcat-pill', subcat, subUrl));
+        catPiece.appendChild(makeClickablePill('card-cat-pill card-subcat-pill', subcat, subUrl, 'far fa-folder-open fa-fw'));
       }
 
       primaryRow.appendChild(catPiece);

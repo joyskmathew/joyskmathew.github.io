@@ -370,6 +370,7 @@ article:not(.card-wrapper) header .post-meta [data-card-tip] {
   z-index: 3;
   display: inline-flex;
   align-items: center;
+  gap: 0.32rem;
   padding: 0.12rem 0.48rem;
   font-size: 0.74rem;
   line-height: 1.35;
