@@ -20,6 +20,8 @@ platforms:
     url: https://codelivly.com/profile/0xcynj4x
   - name: SOC Simulator
     url: https://www.socsimulator.com/u/0xcynj4x
+  - name: Infoseclabs
+    url: https://infoseclabs.io/user/0xCyNj4X
 summary: >-
   Blue-team defender who enjoys untangling real-world alerts, tracing attacker
   footprints from initial lure to root cause, and turning complex investigations
