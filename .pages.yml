@@ -176,14 +176,15 @@ content:
     path: _data/festive.yml
     fields:
       - name: enabled
-        label: Enable Festive Decorations
+        label: Show Festive Decorations
         type: boolean
         default: true
+        description: "Turn all seasonal and festival effects on or off."
       - name: mode
-        label: Season / Festival Mode
+        label: Active Festival / Season
         type: select
         default: auto
-        description: "Keep 'auto' to detect by date, or pick any festival to override manually."
+        description: "Use 'auto' to match today's date (India timezone), or pick one to preview/override."
         options:
           values:
             - auto
@@ -200,43 +201,23 @@ content:
             - summer
             - autumn
             - winter
-            - none
-      - name: country
-        label: Primary Region
-        type: select
-        default: India
-        options:
-          values:
-            - India
-            - Global
       - name: festivals
-        label: Festivals & Events
+        label: Festival Schedule & Effects
         type: object
+        description: "Toggle individual festivals on/off, adjust MM-DD dates, or change their visual effect."
         list:
           collapsible:
             collapsed: true
             summary: "{name} ({start} to {end})"
         fields:
-          - name: id
-            label: Festival ID (matches Mode override)
-            type: string
-            required: true
           - name: name
-            label: Display Name
+            label: Festival Name
             type: string
             required: true
           - name: enabled
             label: Enabled
             type: boolean
             default: true
-          - name: region
-            label: Region
-            type: select
-            default: All
-            options:
-              values:
-                - All
-                - India
           - name: start
             label: Start Date (MM-DD or auto)
             type: string
@@ -246,24 +227,22 @@ content:
             type: string
             required: true
           - name: effect
-            label: Particle Effect
+            label: Visual Effect
             type: select
-            default: confetti
+            default: snowflakes
             options:
               values:
-                - snow
-                - confetti
-                - petals
-                - embers
-                - stars
-          - name: colors
-            label: Particle Colors (Hex)
-            type: string
-            list: true
-          - name: bulb_colors
-            label: Garland Bulb Colors (Optional Hex)
-            type: string
-            list: true
+                - snowflakes
+                - easter_eggs
+                - tricolour_ribbons
+                - fireworks
+                - peace_doves
+                - hearts
+                - eco_leaves
+                - halloween_bats
+                - spring_blossoms
+                - summer_fireflies
+                - autumn_leaves
 
   - name: about
     label: About / Whoami Page
