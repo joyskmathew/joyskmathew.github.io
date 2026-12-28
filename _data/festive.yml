@@ -1,5 +1,5 @@
 enabled: true
-mode: autumn
+mode: auto
 festivals:
   - name: Christmas
     enabled: true
