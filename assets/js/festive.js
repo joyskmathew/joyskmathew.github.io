@@ -3,18 +3,24 @@
 
   var EFFECT_PALETTES = {
     snowflakes: ['#ffffff', '#e0f2fe', '#bae6fd'],
-    fireworks: ['#fbbf24', '#22d3ee', '#4ade80', '#f472b6', '#ffffff'],
-    confetti: ['#ff9933', '#ffffff', '#138808', '#60a5fa'],
-    hearts: ['#f43f5e', '#fb7185', '#f472b6', '#fda4af'],
-    easter_eggs: ['#fde68a', '#f9a8d4', '#a7f3d0', '#c4b5fd', '#7dd3fc'],
-    bats: ['#f97316', '#a855f7', '#fbbf24'],
+    sparkles: ['#fbbf24', '#38bdf8', '#4ade80', '#ffffff'],
     blossoms: ['#f9a8d4', '#fbcfe8', '#fce7f3', '#fde68a'],
     leaves: ['#f97316', '#ef4444', '#eab308', '#d97706']
   };
 
+  var FESTIVAL_PALETTES = {
+    republic_day: ['#ff9933', '#ffffff', '#138808'],
+    independence_day: ['#ff9933', '#ffffff', '#138808'],
+    valentines: ['#f43f5e', '#fb7185', '#f472b6'],
+    easter: ['#fde68a', '#f9a8d4', '#a7f3d0', '#c4b5fd'],
+    new_year: ['#4ade80', '#22d3ee', '#fbbf24', '#ffffff']
+  };
+
   var GARLAND_BY_ID = {
     christmas: ['#ef4444', '#22c55e', '#fbbf24', '#38bdf8'],
-    new_year: ['#4ade80', '#22d3ee', '#fbbf24', '#f472b6']
+    new_year: ['#4ade80', '#22d3ee', '#fbbf24', '#f472b6'],
+    republic_day: ['#ff9933', '#ffffff', '#138808'],
+    independence_day: ['#ff9933', '#ffffff', '#138808']
   };
 
   var NAME_TO_ID = {
@@ -27,14 +33,13 @@
     'good friday & easter': 'easter',
     'easter': 'easter',
     'independence day (india)': 'independence_day',
-    'independence day': 'independence_day',
-    'halloween': 'halloween'
+    'independence day': 'independence_day'
   };
 
   var SEASON_DEFAULTS = {
-    spring: { id: 'spring', effect: 'blossoms', count: 24 },
-    autumn: { id: 'autumn', effect: 'leaves', count: 24 },
-    winter: { id: 'winter', effect: 'snowflakes', count: 28 }
+    spring: { id: 'spring', effect: 'blossoms', count: 16 },
+    autumn: { id: 'autumn', effect: 'leaves', count: 16 },
+    winter: { id: 'winter', effect: 'snowflakes', count: 18 }
   };
 
   // Christian Easter (Good Friday through Easter Sunday) dates for 2025-2029 when start/end is "auto"
@@ -132,9 +137,7 @@
 
   function resolvePalette(theme, id, effect) {
     if (Array.isArray(theme.colors) && theme.colors.length) return theme.colors;
-    if (id === 'independence_day' && effect === 'fireworks') {
-      return ['#ff9933', '#ffffff', '#138808', '#60a5fa'];
-    }
+    if (FESTIVAL_PALETTES[id]) return FESTIVAL_PALETTES[id];
     return EFFECT_PALETTES[effect] || EFFECT_PALETTES.snowflakes;
   }
 
@@ -143,20 +146,20 @@
     var bar = document.createElement('div');
     bar.id = 'festive-garland';
     bar.setAttribute('aria-hidden', 'true');
-    var count = window.innerWidth < 640 ? 14 : 24;
+    var count = window.innerWidth < 640 ? 12 : 20;
     for (var i = 0; i < count; i++) {
       var bulb = document.createElement('span');
       bulb.className = 'festive-bulb';
       var col = colors[i % colors.length];
       bulb.style.backgroundColor = col;
-      bulb.style.boxShadow = '0 0 8px ' + col;
+      bulb.style.boxShadow = '0 0 6px ' + col;
       bar.appendChild(bulb);
     }
     document.body.appendChild(bar);
   }
 
   function drawSnowflake(ctx, r) {
-    ctx.lineWidth = 1.25;
+    ctx.lineWidth = 1.1;
     ctx.lineCap = 'round';
     for (var a = 0; a < 6; a++) {
       ctx.save();
@@ -165,54 +168,20 @@
       ctx.moveTo(0, 0);
       ctx.lineTo(0, -r);
       ctx.moveTo(0, -r * 0.55);
-      ctx.lineTo(-r * 0.25, -r * 0.78);
+      ctx.lineTo(-r * 0.24, -r * 0.78);
       ctx.moveTo(0, -r * 0.55);
-      ctx.lineTo(r * 0.25, -r * 0.78);
+      ctx.lineTo(r * 0.24, -r * 0.78);
       ctx.stroke();
       ctx.restore();
     }
   }
 
-  function drawEasterEgg(ctx, r, color) {
-    var rx = r * 0.78;
-    var ry = r * 1.1;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
-    ctx.fillStyle = color;
-    ctx.fill();
-    ctx.save();
-    ctx.clip();
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-    ctx.fillRect(-rx, -ry * 0.22, rx * 2, ry * 0.22);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
-    ctx.beginPath();
-    ctx.arc(-rx * 0.32, ry * 0.35, r * 0.14, 0, Math.PI * 2);
-    ctx.arc(rx * 0.32, ry * 0.35, r * 0.14, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.restore();
-  }
-
-  function drawHeart(ctx, r) {
-    var s = r * 0.9;
-    ctx.beginPath();
-    ctx.moveTo(0, s * 0.4);
-    ctx.bezierCurveTo(-s * 1.2, -s * 0.35, -s * 0.55, -s * 1.25, 0, -s * 0.45);
-    ctx.bezierCurveTo(s * 0.55, -s * 1.25, s * 1.2, -s * 0.35, 0, s * 0.4);
-    ctx.fill();
-  }
-
   function drawLeaf(ctx, r) {
     ctx.beginPath();
-    ctx.moveTo(0, -r * 1.15);
-    ctx.quadraticCurveTo(r * 0.95, -r * 0.2, 0, r * 1.15);
-    ctx.quadraticCurveTo(-r * 0.95, -r * 0.2, 0, -r * 1.15);
+    ctx.moveTo(0, -r * 1.1);
+    ctx.quadraticCurveTo(r * 0.85, -r * 0.2, 0, r * 1.1);
+    ctx.quadraticCurveTo(-r * 0.85, -r * 0.2, 0, -r * 1.1);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
-    ctx.lineWidth = 0.8;
-    ctx.beginPath();
-    ctx.moveTo(0, -r * 0.85);
-    ctx.lineTo(0, r * 0.85);
-    ctx.stroke();
   }
 
   function drawBlossom(ctx, r) {
@@ -220,101 +189,10 @@
       ctx.save();
       ctx.rotate((Math.PI * 2 * i) / 5);
       ctx.beginPath();
-      ctx.ellipse(0, -r * 0.55, r * 0.34, r * 0.52, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, -r * 0.5, r * 0.3, r * 0.48, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
-    ctx.fillStyle = '#fde047';
-    ctx.beginPath();
-    ctx.arc(0, 0, r * 0.22, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  function drawBat(ctx, r, flap) {
-    var wingLift = Math.sin(flap * 2) * r * 0.4;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, r * 0.34, r * 0.48, 0, 0, Math.PI * 2);
-    ctx.moveTo(-r * 0.25, -r * 0.1);
-    ctx.quadraticCurveTo(-r * 1.1, -r * 0.9 + wingLift, -r * 1.55, -r * 0.15 + wingLift);
-    ctx.quadraticCurveTo(-r * 1.0, r * 0.25, -r * 0.25, r * 0.2);
-    ctx.moveTo(r * 0.25, -r * 0.1);
-    ctx.quadraticCurveTo(r * 1.1, -r * 0.9 + wingLift, r * 1.55, -r * 0.15 + wingLift);
-    ctx.quadraticCurveTo(r * 1.0, r * 0.25, r * 0.25, r * 0.2);
-    ctx.fill();
-  }
-
-  function startFireworks(canvas, ctx, colors) {
-    var w = 0;
-    var h = 0;
-    var dpr = 1;
-
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      w = window.innerWidth;
-      h = window.innerHeight;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
-
-    var sparks = [];
-    var burstTimer = 0;
-
-    function spawnBurst() {
-      var cx = w * (0.12 + Math.random() * 0.76);
-      var cy = h * (0.12 + Math.random() * 0.48);
-      var col = colors[Math.floor(Math.random() * colors.length)];
-      var count = window.innerWidth < 640 ? 16 : 24;
-      for (var i = 0; i < count; i++) {
-        var angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
-        var speed = 0.8 + Math.random() * 1.8;
-        sparks.push({
-          x: cx,
-          y: cy,
-          vx: Math.cos(angle) * speed,
-          vy: Math.sin(angle) * speed,
-          life: 1,
-          decay: 0.012 + Math.random() * 0.01,
-          size: 1.6 + Math.random() * 1.8,
-          color: Math.random() < 0.35 ? colors[Math.floor(Math.random() * colors.length)] : col
-        });
-      }
-    }
-
-    spawnBurst();
-
-    function frame() {
-      ctx.clearRect(0, 0, w, h);
-      burstTimer++;
-      if (burstTimer % 65 === 0) spawnBurst();
-
-      for (var i = sparks.length - 1; i >= 0; i--) {
-        var s = sparks[i];
-        s.x += s.vx;
-        s.y += s.vy;
-        s.vy += 0.018;
-        s.vx *= 0.985;
-        s.life -= s.decay;
-        if (s.life <= 0) {
-          sparks.splice(i, 1);
-          continue;
-        }
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, s.life * 0.75);
-        ctx.fillStyle = s.color;
-        ctx.shadowColor = s.color;
-        ctx.shadowBlur = 6;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-      window.requestAnimationFrame(frame);
-    }
-
-    window.requestAnimationFrame(frame);
   }
 
   function startParticles(theme, id) {
@@ -330,11 +208,6 @@
     document.body.appendChild(canvas);
 
     var ctx = canvas.getContext('2d');
-    if (effect === 'fireworks') {
-      startFireworks(canvas, ctx, colors);
-      return;
-    }
-
     var w = 0;
     var h = 0;
     var dpr = 1;
@@ -350,31 +223,22 @@
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    var baseCount = Number(theme.count) || (effect === 'easter_eggs' || effect === 'bats' ? 18 : 26);
-    var total = window.innerWidth < 640 ? Math.round(baseCount * 0.65) : baseCount;
-    var upward = effect === 'hearts';
-    var horizontal = effect === 'bats';
+    var baseCount = Number(theme.count) || 16;
+    var total = window.innerWidth < 640 ? Math.round(baseCount * 0.6) : baseCount;
     var particles = [];
 
     function makeParticle(randomPos) {
       var color = colors[Math.floor(Math.random() * colors.length)];
-      var size = (effect === 'easter_eggs' || effect === 'bats')
-        ? (6 + Math.random() * 4)
-        : (effect === 'snowflakes' || effect === 'blossoms' || effect === 'leaves' || effect === 'hearts')
-          ? (4.5 + Math.random() * 3.5)
-          : (2.5 + Math.random() * 3);
-
+      var size = effect === 'sparkles' ? (1.6 + Math.random() * 1.4) : (3.8 + Math.random() * 2.6);
       return {
-        x: horizontal ? (randomPos ? Math.random() * w : -24) : Math.random() * w,
-        y: horizontal
-          ? (h * (0.08 + Math.random() * 0.78))
-          : (randomPos ? Math.random() * h : (upward ? h + 16 : -16)),
-        vx: horizontal ? (0.55 + Math.random() * 0.85) : ((Math.random() - 0.5) * 0.55),
-        vy: horizontal ? ((Math.random() - 0.5) * 0.2) : (upward ? -(0.45 + Math.random() * 0.8) : (0.5 + Math.random() * 0.95)),
+        x: Math.random() * w,
+        y: randomPos ? Math.random() * h : -14,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: 0.35 + Math.random() * 0.45,
         size: size,
         rot: Math.random() * Math.PI * 2,
-        vrot: (Math.random() - 0.5) * 0.035,
-        alpha: 0.35 + Math.random() * 0.45,
+        vrot: (Math.random() - 0.5) * 0.02,
+        alpha: 0.18 + Math.random() * 0.18,
         color: color,
         phase: Math.random() * Math.PI * 2
       };
@@ -389,18 +253,12 @@
 
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
-        p.phase += 0.03;
-        p.x += p.vx + (horizontal ? 0 : Math.sin(p.phase) * 0.35);
-        p.y += p.vy + (horizontal ? Math.sin(p.phase) * 0.3 : 0);
+        p.phase += 0.02;
+        p.x += p.vx + Math.sin(p.phase) * 0.25;
+        p.y += p.vy;
         p.rot += p.vrot;
 
-        if (horizontal && p.x > w + 28) {
-          particles[i] = makeParticle(false);
-          continue;
-        } else if (upward && p.y < -20) {
-          particles[i] = makeParticle(false);
-          continue;
-        } else if (!horizontal && !upward && p.y > h + 20) {
+        if (p.y > h + 16) {
           particles[i] = makeParticle(false);
           continue;
         }
@@ -414,27 +272,14 @@
         if (effect === 'snowflakes') {
           ctx.rotate(p.rot);
           drawSnowflake(ctx, p.size);
-        } else if (effect === 'easter_eggs') {
-          ctx.rotate(Math.sin(p.phase) * 0.25);
-          drawEasterEgg(ctx, p.size, p.color);
-        } else if (effect === 'confetti') {
-          ctx.rotate(p.rot);
-          ctx.fillRect(-p.size * 1.4, -p.size * 0.45, p.size * 2.8, p.size * 0.9);
-        } else if (effect === 'hearts') {
-          ctx.rotate(Math.sin(p.phase) * 0.15);
-          drawHeart(ctx, p.size);
         } else if (effect === 'leaves') {
           ctx.rotate(p.rot);
           drawLeaf(ctx, p.size);
         } else if (effect === 'blossoms') {
           ctx.rotate(p.rot);
           drawBlossom(ctx, p.size);
-        } else if (effect === 'bats') {
-          ctx.fillStyle = '#0f172a';
-          ctx.shadowColor = p.color;
-          ctx.shadowBlur = 7;
-          drawBat(ctx, p.size, p.phase * 1.8);
         } else {
+          ctx.globalAlpha = p.alpha * (0.45 + 0.55 * Math.sin(p.phase * 2));
           ctx.beginPath();
           ctx.arc(0, 0, p.size, 0, Math.PI * 2);
           ctx.fill();

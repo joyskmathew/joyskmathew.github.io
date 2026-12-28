@@ -24,12 +24,12 @@
 }
 
 .festive-bulb {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   margin-top: 1px;
-  opacity: 0.85;
-  animation: festive-twinkle 2.4s ease-in-out infinite alternate;
+  opacity: 0.55;
+  animation: festive-twinkle 2.8s ease-in-out infinite alternate;
 }
 
 .festive-bulb:nth-child(even) {
@@ -41,8 +41,8 @@
 }
 
 @keyframes festive-twinkle {
-  0% { opacity: 0.38; transform: scale(0.86); }
-  100% { opacity: 0.95; transform: scale(1.1); }
+  0% { opacity: 0.22; transform: scale(0.85); }
+  100% { opacity: 0.62; transform: scale(1.04); }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,38 +1,38 @@
 enabled: true
-mode: valentines
+mode: auto
 festivals:
   - name: Christmas
     enabled: true
-    start: 12-18
-    end: 12-30
+    start: "12-18"
+    end: "12-30"
     effect: snowflakes
+
   - name: New Year
     enabled: true
-    start: 12-31
-    end: 01-02
-    effect: fireworks
+    start: "12-31"
+    end: "01-02"
+    effect: sparkles
+
   - name: Republic Day (India)
     enabled: true
-    start: 01-25
-    end: 01-26
-    effect: confetti
+    start: "01-25"
+    end: "01-26"
+    effect: sparkles
+
   - name: Valentine's Day
     enabled: true
-    start: 02-14
-    end: 02-14
-    effect: hearts
+    start: "02-14"
+    end: "02-14"
+    effect: sparkles
+
   - name: Good Friday & Easter
     enabled: true
-    start: auto
-    end: auto
-    effect: easter_eggs
+    start: "auto"
+    end: "auto"
+    effect: sparkles
+
   - name: Independence Day (India)
     enabled: true
-    start: 08-14
-    end: 08-15
-    effect: fireworks
-  - name: Halloween
-    enabled: true
-    start: 10-29
-    end: 10-31
-    effect: bats
+    start: "08-14"
+    end: "08-15"
+    effect: sparkles

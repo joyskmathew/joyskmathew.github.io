@@ -194,7 +194,6 @@ content:
             - valentines
             - easter
             - independence_day
-            - halloween
             - spring
             - autumn
             - winter
@@ -230,11 +229,7 @@ content:
             options:
               values:
                 - snowflakes
-                - fireworks
-                - confetti
-                - hearts
-                - easter_eggs
-                - bats
+                - sparkles
                 - blossoms
                 - leaves
 
