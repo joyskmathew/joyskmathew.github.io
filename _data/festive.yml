@@ -1,5 +1,5 @@
 enabled: true
-mode: easter
+mode: republic_day
 country: India
 festivals:
   - id: christmas
