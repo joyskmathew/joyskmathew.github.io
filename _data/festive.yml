@@ -1,5 +1,5 @@
 enabled: true
-mode: auto
+mode: easter
 country: India
 festivals:
   - id: christmas
