@@ -189,16 +189,13 @@ content:
           values:
             - auto
             - christmas
-            - easter
-            - republic_day
-            - independence_day
-            - gandhi_jayanti
             - new_year
+            - republic_day
             - valentines
-            - earth_day
+            - easter
+            - independence_day
             - halloween
             - spring
-            - summer
             - autumn
             - winter
       - name: festivals
@@ -233,16 +230,13 @@ content:
             options:
               values:
                 - snowflakes
-                - easter_eggs
-                - tricolour_ribbons
                 - fireworks
-                - peace_doves
+                - confetti
                 - hearts
-                - eco_leaves
-                - halloween_bats
-                - spring_blossoms
-                - summer_fireflies
-                - autumn_leaves
+                - easter_eggs
+                - bats
+                - blossoms
+                - leaves
 
   - name: about
     label: About / Whoami Page

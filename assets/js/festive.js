@@ -3,16 +3,13 @@
 
   var EFFECT_PALETTES = {
     snowflakes: ['#ffffff', '#e0f2fe', '#bae6fd'],
-    easter_eggs: ['#fde68a', '#f9a8d4', '#a7f3d0', '#c4b5fd', '#7dd3fc'],
-    tricolour_ribbons: ['#ff9933', '#ffffff', '#138808', '#60a5fa'],
     fireworks: ['#fbbf24', '#22d3ee', '#4ade80', '#f472b6', '#ffffff'],
-    peace_doves: ['#ffffff', '#f8fafc', '#e2e8f0', '#fde68a'],
+    confetti: ['#ff9933', '#ffffff', '#138808', '#60a5fa'],
     hearts: ['#f43f5e', '#fb7185', '#f472b6', '#fda4af'],
-    eco_leaves: ['#22c55e', '#4ade80', '#86efac', '#34d399'],
-    halloween_bats: ['#f97316', '#a855f7', '#fbbf24', '#cbd5e1'],
-    spring_blossoms: ['#f9a8d4', '#fbcfe8', '#fce7f3', '#fde68a'],
-    summer_fireflies: ['#fbbf24', '#fde047', '#fb923c'],
-    autumn_leaves: ['#f97316', '#ef4444', '#eab308', '#d97706']
+    easter_eggs: ['#fde68a', '#f9a8d4', '#a7f3d0', '#c4b5fd', '#7dd3fc'],
+    bats: ['#f97316', '#a855f7', '#fbbf24'],
+    blossoms: ['#f9a8d4', '#fbcfe8', '#fce7f3', '#fde68a'],
+    leaves: ['#f97316', '#ef4444', '#eab308', '#d97706']
   };
 
   var GARLAND_BY_ID = {
@@ -22,26 +19,22 @@
 
   var NAME_TO_ID = {
     'christmas': 'christmas',
-    'good friday & easter': 'easter',
-    'easter': 'easter',
+    'new year': 'new_year',
     'republic day (india)': 'republic_day',
     'republic day': 'republic_day',
-    'independence day (india)': 'independence_day',
-    'independence day': 'independence_day',
-    'gandhi jayanti (india)': 'gandhi_jayanti',
-    'gandhi jayanti': 'gandhi_jayanti',
-    'new year': 'new_year',
     "valentine's day": 'valentines',
     'valentines day': 'valentines',
-    'earth day': 'earth_day',
+    'good friday & easter': 'easter',
+    'easter': 'easter',
+    'independence day (india)': 'independence_day',
+    'independence day': 'independence_day',
     'halloween': 'halloween'
   };
 
   var SEASON_DEFAULTS = {
-    spring: { id: 'spring', effect: 'spring_blossoms', count: 26 },
-    summer: { id: 'summer', effect: 'summer_fireflies', count: 28 },
-    autumn: { id: 'autumn', effect: 'autumn_leaves', count: 26 },
-    winter: { id: 'winter', effect: 'snowflakes', count: 30 }
+    spring: { id: 'spring', effect: 'blossoms', count: 24 },
+    autumn: { id: 'autumn', effect: 'leaves', count: 24 },
+    winter: { id: 'winter', effect: 'snowflakes', count: 28 }
   };
 
   // Christian Easter (Good Friday through Easter Sunday) dates for 2025-2029 when start/end is "auto"
@@ -187,7 +180,6 @@
     ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
     ctx.fillStyle = color;
     ctx.fill();
-    // Decorative pastel band across the egg
     ctx.save();
     ctx.clip();
     ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
@@ -238,36 +230,13 @@
     ctx.fill();
   }
 
-  function drawDove(ctx, r, flap) {
-    var wingY = Math.sin(flap) * r * 0.55;
-    ctx.beginPath();
-    // Body
-    ctx.ellipse(0, 0, r * 0.85, r * 0.32, -0.15, 0, Math.PI * 2);
-    ctx.fill();
-    // Upper wing
-    ctx.beginPath();
-    ctx.moveTo(-r * 0.2, 0);
-    ctx.quadraticCurveTo(-r * 0.6, -r * 1.1 + wingY, r * 0.35, -r * 0.9 + wingY * 0.7);
-    ctx.quadraticCurveTo(r * 0.1, -r * 0.25, r * 0.15, 0);
-    ctx.fill();
-    // Tail
-    ctx.beginPath();
-    ctx.moveTo(-r * 0.75, 0.1 * r);
-    ctx.lineTo(-r * 1.35, -r * 0.2);
-    ctx.lineTo(-r * 1.25, r * 0.35);
-    ctx.closePath();
-    ctx.fill();
-  }
-
   function drawBat(ctx, r, flap) {
     var wingLift = Math.sin(flap * 2) * r * 0.4;
     ctx.beginPath();
     ctx.ellipse(0, 0, r * 0.34, r * 0.48, 0, 0, Math.PI * 2);
-    // Left wing
     ctx.moveTo(-r * 0.25, -r * 0.1);
     ctx.quadraticCurveTo(-r * 1.1, -r * 0.9 + wingLift, -r * 1.55, -r * 0.15 + wingLift);
     ctx.quadraticCurveTo(-r * 1.0, r * 0.25, -r * 0.25, r * 0.2);
-    // Right wing
     ctx.moveTo(r * 0.25, -r * 0.1);
     ctx.quadraticCurveTo(r * 1.1, -r * 0.9 + wingLift, r * 1.55, -r * 0.15 + wingLift);
     ctx.quadraticCurveTo(r * 1.0, r * 0.25, r * 0.25, r * 0.2);
@@ -381,17 +350,17 @@
     resize();
     window.addEventListener('resize', resize, { passive: true });
 
-    var baseCount = Number(theme.count) || (effect === 'easter_eggs' || effect === 'peace_doves' ? 18 : 26);
+    var baseCount = Number(theme.count) || (effect === 'easter_eggs' || effect === 'bats' ? 18 : 26);
     var total = window.innerWidth < 640 ? Math.round(baseCount * 0.65) : baseCount;
     var upward = effect === 'hearts';
-    var horizontal = effect === 'peace_doves' || effect === 'halloween_bats';
+    var horizontal = effect === 'bats';
     var particles = [];
 
     function makeParticle(randomPos) {
       var color = colors[Math.floor(Math.random() * colors.length)];
-      var size = (effect === 'easter_eggs' || effect === 'peace_doves' || effect === 'halloween_bats')
+      var size = (effect === 'easter_eggs' || effect === 'bats')
         ? (6 + Math.random() * 4)
-        : (effect === 'snowflakes' || effect === 'spring_blossoms' || effect === 'eco_leaves' || effect === 'autumn_leaves' || effect === 'hearts')
+        : (effect === 'snowflakes' || effect === 'blossoms' || effect === 'leaves' || effect === 'hearts')
           ? (4.5 + Math.random() * 3.5)
           : (2.5 + Math.random() * 3);
 
@@ -448,32 +417,23 @@
         } else if (effect === 'easter_eggs') {
           ctx.rotate(Math.sin(p.phase) * 0.25);
           drawEasterEgg(ctx, p.size, p.color);
-        } else if (effect === 'tricolour_ribbons') {
+        } else if (effect === 'confetti') {
           ctx.rotate(p.rot);
           ctx.fillRect(-p.size * 1.4, -p.size * 0.45, p.size * 2.8, p.size * 0.9);
         } else if (effect === 'hearts') {
           ctx.rotate(Math.sin(p.phase) * 0.15);
           drawHeart(ctx, p.size);
-        } else if (effect === 'eco_leaves' || effect === 'autumn_leaves') {
+        } else if (effect === 'leaves') {
           ctx.rotate(p.rot);
           drawLeaf(ctx, p.size);
-        } else if (effect === 'spring_blossoms') {
+        } else if (effect === 'blossoms') {
           ctx.rotate(p.rot);
           drawBlossom(ctx, p.size);
-        } else if (effect === 'peace_doves') {
-          drawDove(ctx, p.size, p.phase * 1.4);
-        } else if (effect === 'halloween_bats') {
+        } else if (effect === 'bats') {
           ctx.fillStyle = '#0f172a';
           ctx.shadowColor = p.color;
           ctx.shadowBlur = 7;
           drawBat(ctx, p.size, p.phase * 1.8);
-        } else if (effect === 'summer_fireflies') {
-          ctx.globalAlpha = p.alpha * (0.45 + 0.55 * Math.sin(p.phase * 2));
-          ctx.shadowColor = p.color;
-          ctx.shadowBlur = 10;
-          ctx.beginPath();
-          ctx.arc(0, 0, p.size, 0, Math.PI * 2);
-          ctx.fill();
         } else {
           ctx.beginPath();
           ctx.arc(0, 0, p.size, 0, Math.PI * 2);
