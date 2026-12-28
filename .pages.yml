@@ -170,6 +170,45 @@ content:
         type: string
         required: true
 
+  - name: festive_decorations
+    label: Festive Decorations
+    type: file
+    path: _data/festive.yml
+    fields:
+      - name: enabled
+        label: Enable Festive Decorations
+        type: boolean
+        default: true
+      - name: mode
+        label: Season / Festival Mode
+        type: select
+        default: auto
+        description: "Keep 'auto' to detect by date, or pick any festival to override manually."
+        options:
+          values:
+            - auto
+            - new_year
+            - pongal_sankranti
+            - republic_day
+            - holi
+            - eid
+            - independence_day
+            - onam
+            - ganesh_chaturthi
+            - navratri_dussehra
+            - diwali
+            - halloween
+            - christmas
+            - none
+      - name: country
+        label: Primary Region
+        type: select
+        default: India
+        options:
+          values:
+            - India
+            - Global
+
   - name: about
     label: About / Whoami Page
     type: file

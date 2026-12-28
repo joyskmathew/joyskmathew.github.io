@@ -26,6 +26,14 @@
 }
 </script>
 
+<script type="application/json" id="festive-config-data">
+{
+  "enabled": {% if site.data.festive.enabled == false %}false{% else %}true{% endif %},
+  "mode": {{ site.data.festive.mode | default: "auto" | jsonify }},
+  "country": {{ site.data.festive.country | default: "India" | jsonify }}
+}
+</script>
+
 <script type="application/json" id="sidebar-posts-data">
 [
   {% for item in all_study_items %}
