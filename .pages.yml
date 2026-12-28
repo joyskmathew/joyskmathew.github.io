@@ -209,6 +209,61 @@ content:
           values:
             - India
             - Global
+      - name: festivals
+        label: Festivals & Events
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name} ({start} to {end})"
+        fields:
+          - name: id
+            label: Festival ID (matches Mode override)
+            type: string
+            required: true
+          - name: name
+            label: Display Name
+            type: string
+            required: true
+          - name: enabled
+            label: Enabled
+            type: boolean
+            default: true
+          - name: region
+            label: Region
+            type: select
+            default: All
+            options:
+              values:
+                - All
+                - India
+          - name: start
+            label: Start Date (MM-DD or auto)
+            type: string
+            required: true
+          - name: end
+            label: End Date (MM-DD or auto)
+            type: string
+            required: true
+          - name: effect
+            label: Particle Effect
+            type: select
+            default: confetti
+            options:
+              values:
+                - snow
+                - confetti
+                - petals
+                - embers
+                - stars
+          - name: colors
+            label: Particle Colors (Hex)
+            type: string
+            list: true
+          - name: bulb_colors
+            label: Garland Bulb Colors (Optional Hex)
+            type: string
+            list: true
 
   - name: about
     label: About / Whoami Page
