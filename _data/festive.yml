@@ -6,8 +6,8 @@ festivals:
     name: Christmas
     enabled: true
     region: All
-    start: "12-18"
-    end: "12-30"
+    start: 12-1
+    end: 12-30
     effect: snow
     colors:
       - "#ffffff"
@@ -19,13 +19,12 @@ festivals:
       - "#22c55e"
       - "#fbbf24"
       - "#38bdf8"
-
   - id: easter
     name: Good Friday & Easter
     enabled: true
     region: All
-    start: "auto"
-    end: "auto"
+    start: auto
+    end: auto
     effect: stars
     colors:
       - "#fde68a"
@@ -33,50 +32,46 @@ festivals:
       - "#a7f3d0"
       - "#c4b5fd"
       - "#ffffff"
-
   - id: republic_day
     name: Republic Day (India)
     enabled: true
     region: India
-    start: "01-25"
-    end: "01-26"
+    start: 01-25
+    end: 01-26
     effect: confetti
     colors:
       - "#ff9933"
       - "#ffffff"
       - "#138808"
-
   - id: independence_day
     name: Independence Day (India)
     enabled: true
     region: India
-    start: "08-14"
-    end: "08-15"
+    start: 08-14
+    end: 08-15
     effect: confetti
     colors:
       - "#ff9933"
       - "#ffffff"
       - "#138808"
-
   - id: gandhi_jayanti
     name: Gandhi Jayanti (India)
     enabled: true
     region: India
-    start: "10-02"
-    end: "10-02"
+    start: 10-02
+    end: 10-02
     effect: stars
     colors:
       - "#ff9933"
       - "#ffffff"
       - "#138808"
       - "#93c5fd"
-
   - id: new_year
     name: New Year
     enabled: true
     region: All
-    start: "12-31"
-    end: "01-02"
+    start: 12-31
+    end: 01-02
     effect: confetti
     colors:
       - "#4ade80"
@@ -84,39 +79,36 @@ festivals:
       - "#fbbf24"
       - "#f472b6"
       - "#ffffff"
-
   - id: valentines
     name: Valentine's Day
     enabled: true
     region: All
-    start: "02-14"
-    end: "02-14"
+    start: 02-14
+    end: 02-14
     effect: embers
     colors:
       - "#f43f5e"
       - "#fb7185"
       - "#f472b6"
       - "#fda4af"
-
   - id: earth_day
     name: Earth Day
     enabled: true
     region: All
-    start: "04-22"
-    end: "04-22"
+    start: 04-22
+    end: 04-22
     effect: petals
     colors:
       - "#22c55e"
       - "#4ade80"
       - "#38bdf8"
       - "#a3e635"
-
   - id: halloween
     name: Halloween
     enabled: true
     region: All
-    start: "10-29"
-    end: "10-31"
+    start: 10-29
+    end: 10-31
     effect: embers
     colors:
       - "#f97316"
