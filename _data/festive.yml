@@ -1,5 +1,5 @@
 enabled: true
-mode: spring
+mode: autumn
 festivals:
   - name: Christmas
     enabled: true
