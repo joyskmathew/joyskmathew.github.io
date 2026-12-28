@@ -187,18 +187,19 @@ content:
         options:
           values:
             - auto
-            - new_year
-            - pongal_sankranti
-            - republic_day
-            - holi
-            - eid
-            - independence_day
-            - onam
-            - ganesh_chaturthi
-            - navratri_dussehra
-            - diwali
-            - halloween
             - christmas
+            - easter
+            - republic_day
+            - independence_day
+            - gandhi_jayanti
+            - new_year
+            - valentines
+            - earth_day
+            - halloween
+            - spring
+            - summer
+            - autumn
+            - winter
             - none
       - name: country
         label: Primary Region
